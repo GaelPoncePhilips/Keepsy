@@ -30,7 +30,7 @@ function grupoDe(iso: string, ahora: number): Grupo {
 function Miniatura({ to, url, onNavigate }: { to: string; url: string | null; onNavigate?: () => void }) {
   return (
     <Link to={to} onClick={onNavigate} aria-label="Ver contenido" className="block size-11 shrink-0 overflow-hidden rounded-xs bg-surface-container-highest">
-      {url && <img src={url} alt="" className="size-full object-cover" loading="lazy" />}
+      {url && <img decoding="async" src={url} alt="" className="size-full object-cover" loading="lazy" />}
     </Link>
   )
 }

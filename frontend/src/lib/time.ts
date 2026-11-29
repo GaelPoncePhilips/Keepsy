@@ -4,20 +4,30 @@ const MIN = 60_000
 const H = 60 * MIN
 const D = 24 * H
 
+/**
+ * El backend serializa fechas UTC sin zona ("2026-11-29T15:00:00").
+ * JS las tomaría como hora local y el contador se correría horas/días,
+ * así que si no traen zona las forzamos a UTC.
+ */
+export function parseFecha(iso: string): Date {
+  const tieneZona = /([zZ]|[+-]\d{2}:?\d{2})$/.test(iso)
+  return new Date(tieneZona || !iso.includes('T') ? iso : iso + 'Z')
+}
+
 /** "ahora", "5 min", "3 h", "2 d", "4 sem" o fecha corta. */
 export function tiempoCorto(iso: string, now = Date.now()): string {
-  const diff = Math.max(0, now - new Date(iso).getTime())
+  const diff = Math.max(0, now - parseFecha(iso).getTime())
   if (diff < MIN) return 'ahora'
   if (diff < H) return `${Math.floor(diff / MIN)} min`
   if (diff < D) return `${Math.floor(diff / H)} h`
   if (diff < 7 * D) return `${Math.floor(diff / D)} d`
   if (diff < 30 * D) return `${Math.floor(diff / (7 * D))} sem`
-  return new Date(iso).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })
+  return parseFecha(iso).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })
 }
 
 /** "hace 5 minutos", "hace 3 horas", "hace 2 días", "12 de marzo". */
 export function tiempoLargo(iso: string, now = Date.now()): string {
-  const diff = Math.max(0, now - new Date(iso).getTime())
+  const diff = Math.max(0, now - parseFecha(iso).getTime())
   if (diff < MIN) return 'justo ahora'
   if (diff < H) {
     const n = Math.floor(diff / MIN)
@@ -35,12 +45,12 @@ export function tiempoLargo(iso: string, now = Date.now()): string {
 }
 
 export function fechaLarga(iso: string): string {
-  return new Date(iso).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })
+  return parseFecha(iso).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 /** Separador de día en el chat: "Hoy", "Ayer", "lunes", "12 mar 2026". */
 export function etiquetaDia(iso: string, now = new Date()): string {
-  const d = new Date(iso)
+  const d = parseFecha(iso)
   const a = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
   const b = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
   const dias = Math.round((a - b) / D)
@@ -51,7 +61,7 @@ export function etiquetaDia(iso: string, now = new Date()): string {
 }
 
 export function horaCorta(iso: string): string {
-  return new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
+  return parseFecha(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
 }
 
 /** 1234 → "1234", 12345 → "12,3 mil", 1.2M → "1,2 M" */

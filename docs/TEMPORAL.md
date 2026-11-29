@@ -118,3 +118,10 @@ No es un parche: las formas de respuesta se tomaron de los DTOs Pydantic (`backe
 - Flag: `VITE_TEMPORAL_ALBUM_SOCIAL`.
 - Falta: `AlbumItem` no tiene likes ni comentarios. Hoy se guardan en `localStorage` (`services/temporal/albumSocial.ts`), solo visibles en ese dispositivo.
 - Propuesta: `POST|DELETE /albums/{id}/items/{item_id}/like`, `GET|POST /albums/{id}/items/{item_id}/comentarios`.
+
+## 16. Publicidad en el feed
+
+- Flag: `VITE_TEMPORAL_ANUNCIOS`.
+- `src/services/temporal/anuncios.ts`: catálogo fijo de anuncios en el cliente; se intercala uno cada `ANUNCIO_CADA` (5) publicaciones en el inicio (`features/feed/AdCard.tsx`).
+- "Ocultar anuncio" se guarda en `localStorage` del dispositivo.
+- Para el backend: `GET /anuncios?limit` → `Anuncio[]` (`id, anunciante, logo, url_imagen, titulo, texto, cta, url_destino`) y, opcional, `POST /anuncios/{id}/ocultar` y métricas de impresión/clic.

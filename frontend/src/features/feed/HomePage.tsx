@@ -8,11 +8,13 @@ import { Icon } from '../../components/ui/Icon'
 import { useAsync, useInfinite, useIsMobile, useMediaQuery } from '../../lib/hooks'
 import { useFlechasPublicaciones } from '../../lib/useFlechas'
 import { repostsDelFeed } from '../../services/temporal'
+import { ANUNCIO_CADA, anunciosActivos } from '../../services/temporal/anuncios'
 import * as postsApi from '../../services/posts'
 import * as usuariosApi from '../../services/usuarios'
 import { useYo } from '../../stores/session'
 import type { Sugerencia } from '../../types/api'
 import { PostCard } from '../post/PostCard'
+import { AdCard } from './AdCard'
 import { StoriesTray } from './StoriesTray'
 
 function subtituloSugerencia(s: Sugerencia): string {
@@ -113,6 +115,7 @@ export function HomePage() {
   const yo = useYo()
   const isMobile = useIsMobile()
   const xl = useMediaQuery('(min-width: 1280px)')
+  const [anuncios, setAnuncios] = useState(anunciosActivos)
   const { items, error, loading, done, reload, setItems, sentinelRef } = useInfinite(
     (offset, limit) => postsApi.feed(yo.id, { limit, offset }),
     [yo.id],
@@ -161,6 +164,10 @@ export function HomePage() {
               <Fragment key={p.id}>
                 <PostCard post={p} onDeleted={() => quitar(p.id, p.usuario_id)} />
                 {isMobile && i === 3 && <CarruselSugerencias />}
+                {anuncios.length > 0 && (i + 1) % ANUNCIO_CADA === 0 && (() => {
+                  const ad = anuncios[((i + 1) / ANUNCIO_CADA - 1) % anuncios.length]
+                  return <AdCard key={`ad-${i}`} anuncio={ad} onHide={() => setAnuncios(anunciosActivos())} />
+                })()}
               </Fragment>
             ))}
             {!done && <div ref={sentinelRef} aria-hidden="true" className="h-1" />}

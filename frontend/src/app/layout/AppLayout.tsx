@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from 'react'
+import { Suspense, useEffect, useMemo } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { ErrorBoundary } from '../../components/ErrorBoundary'
 import { GooFilters } from '../../components/ui/Blobs'
-import { Snackbars } from '../../components/ui/Feedback'
+import { CenteredLoader, Snackbars } from '../../components/ui/Feedback'
 import { IconButton } from '../../components/ui/IconButton'
 import { NotificationsList } from '../../features/notifications/NotificationsList'
 import { SearchPanelContent } from '../../features/search/SearchPanel'
@@ -91,7 +91,9 @@ export function AppLayout() {
         {esInicio && <MobileTopBar />}
         <ErrorBoundary key={claveRuta(pathname)}>
           <div key={claveRuta(pathname)} className={cn(!sinBarraInferior && 'anim-page', !sinBarraInferior && dirAlMontar === 'atras' && 'anim-page-atras')}>
-            <Outlet />
+            <Suspense fallback={<CenteredLoader />}>
+              <Outlet />
+            </Suspense>
           </div>
         </ErrorBoundary>
       </main>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { subirSiLocal } from '../../services/media'
 import { navegarConZoom } from '../../lib/transicion'
 import { Link, useNavigate, useParams } from 'react-router'
 import { ScreenHeader } from '../../components/shared'
@@ -126,7 +127,7 @@ export function AlbumPage() {
       <section className="flex flex-col gap-5 px-4 pt-5 md:flex-row md:items-start md:gap-10 md:px-8 md:pt-8">
         <div className="mx-auto aspect-square w-full max-w-[260px] shrink-0 overflow-hidden rounded-xs bg-tertiary-container text-on-tertiary-container md:mx-0 md:w-[220px]">
           {portada ? (
-            <img src={portada} alt={`Portada de ${a.titulo}`} className="size-full object-cover" />
+            <img decoding="async" src={portada} alt={`Portada de ${a.titulo}`} className="size-full object-cover" />
           ) : (
             <span className="flex size-full items-center justify-center">
               <Icon name="photo_album" size={64} />
@@ -296,7 +297,7 @@ function ItemTile({ item, miembros, onOpen }: { item: AlbumItem; miembros: Usuar
       className="group relative block aspect-square overflow-hidden rounded-xs bg-surface-container-highest"
       aria-label={`${item.tipo === 'video' ? 'Video' : 'Foto'} de ${autor?.username ?? 'un participante'}`}
     >
-      <img src={item.url_imagen} alt={item.descripcion ?? ''} loading="lazy" className="size-full object-cover" />
+      <img decoding="async" src={item.url_imagen} alt={item.descripcion ?? ''} loading="lazy" className="size-full object-cover" />
       {item.tipo === 'video' && (
         <span className="absolute top-2 right-2 text-white drop-shadow">
           <Icon name="play_arrow" fill size={22} />
@@ -375,7 +376,7 @@ function ItemViewer({
           {item.tipo === 'video' && item.url_video ? (
             <video src={item.url_video} poster={item.url_imagen} controls playsInline className="max-h-[70dvh] w-full" />
           ) : (
-            <img src={item.url_imagen} alt={item.descripcion ?? `Foto de ${autor?.username ?? 'un participante'}`} className="max-h-[70dvh] w-full object-contain" />
+            <img decoding="async" src={item.url_imagen} alt={item.descripcion ?? `Foto de ${autor?.username ?? 'un participante'}`} className="max-h-[70dvh] w-full object-contain" />
           )}
           </div>
           {corazon > 0 && (
@@ -584,10 +585,10 @@ function UploadDialog({ albumId, onClose, onUploaded }: { albumId: number; onClo
     setSubiendo(true)
     try {
       const it = await albumsApi.subirItem(albumId, {
-        url_imagen: media.url_imagen,
+        url_imagen: await subirSiLocal(media.url_imagen),
         descripcion: descripcion.trim() || null,
         tipo: media.tipo,
-        url_video: media.url_video,
+        url_video: await subirSiLocal(media.url_video),
       })
       onUploaded(it)
       setSubidos((n) => n + 1)
@@ -686,7 +687,7 @@ function EditDialog({ album, items, onClose, onSaved }: { album: Album; items: A
                     onClick={() => setPortada(i.url_imagen)}
                     className="relative aspect-square overflow-hidden rounded-xs"
                   >
-                    <img src={i.url_imagen} alt="" className="size-full object-cover" />
+                    <img decoding="async" src={i.url_imagen} alt="" className="size-full object-cover" />
                     {portada === i.url_imagen && (
                       <span className="absolute inset-0 flex items-center justify-center bg-primary/40 text-on-primary">
                         <Icon name="check_circle" fill size={28} />

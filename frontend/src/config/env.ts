@@ -35,4 +35,5 @@ export const temporal = {
   comentariosExtra: bool(e.VITE_TEMPORAL_COMENTARIOS_EXTRA, true),
   albumSocial: bool(e.VITE_TEMPORAL_ALBUM_SOCIAL, true),
   dmInvitacion: bool(e.VITE_TEMPORAL_DM_INVITACION, true),
+  anuncios: bool(e.VITE_TEMPORAL_ANUNCIOS, true),
 } as const

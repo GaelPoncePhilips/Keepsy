@@ -118,7 +118,7 @@ export function StickerPicker({
               Usar
             </Button>
           </div>
-          {valida && <img src={url.trim()} alt="Vista previa del GIF" className="max-h-40 w-fit max-w-full rounded-md" />}
+          {valida && <img decoding="async" src={url.trim()} alt="Vista previa del GIF" className="max-h-40 w-fit max-w-full rounded-md" />}
           {recientes.length > 0 && (
             <>
               <h3 className="type-label-l emphasized text-on-surface-variant">Recientes</h3>
@@ -131,7 +131,7 @@ export function StickerPicker({
                     className="state aspect-square overflow-hidden rounded-sm"
                     onClick={() => elegirGif(u)}
                   >
-                    <img src={u} alt="" loading="lazy" className="size-full object-cover" />
+                    <img decoding="async" src={u} alt="" loading="lazy" className="size-full object-cover" />
                   </button>
                 ))}
               </div>

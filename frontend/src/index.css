@@ -831,3 +831,28 @@ select:focus-visible {
   border-radius: 30% !important;
   corner-shape: squircle;
 }
+
+/* ---------- Mobile: transiciones livianas (escalar una página entera con fotos traba en celulares) */
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 767px) {
+  .anim-page,
+  .anim-page.anim-page-atras {
+    animation: page-fade 180ms ease-out both;
+  }
+  /* Fondo de manchas: sin filtro goo ni animación continua */
+  .goo {
+    filter: none;
+  }
+  .blob-drift-a,
+  .blob-drift-b,
+  .blob-drift-c {
+    animation: none !important;
+  }
+}

@@ -122,7 +122,7 @@ function AlbumCard({ album, items, pendiente, onRespondida }: AlbumConItems & { 
         aria-label={`Álbum ${album.titulo}`}
       >
         {portada ? (
-          <img src={portada} alt="" loading="lazy" className="size-full object-cover transition-transform spring-spatial group-hover:scale-[1.03]" />
+          <img decoding="async" src={portada} alt="" loading="lazy" className="size-full object-cover transition-transform spring-spatial group-hover:scale-[1.03]" />
         ) : (
           <span className="flex size-full items-center justify-center bg-tertiary-container text-on-tertiary-container">
             <Icon name="photo_album" size={48} />

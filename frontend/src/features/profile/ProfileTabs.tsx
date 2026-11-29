@@ -148,7 +148,7 @@ export function ArchivoTab({ usuarioId, onDestacada }: { usuarioId: number; onDe
       )}
       <Dialog open={!!viendo} onClose={() => setViendo(null)} title={viendo ? fechaStory(viendo.fecha_publicacion) : ''} width={420}>
         {viendo && (
-          <img src={viendo.url_imagen} alt={`Story del ${fechaStory(viendo.fecha_publicacion)}`} className="w-full object-cover" style={{ aspectRatio: '9 / 16' }} />
+          <img decoding="async" src={viendo.url_imagen} alt={`Story del ${fechaStory(viendo.fecha_publicacion)}`} className="w-full object-cover" style={{ aspectRatio: '9 / 16' }} />
         )}
       </Dialog>
       <HighlightEditor

@@ -40,7 +40,7 @@ export function MediaAdjunta({ media, className }: { media: MediaComentario; cla
     )
   }
   return (
-    <img
+    <img decoding="async"
       src={media.valor}
       alt={media.tipo === 'gif' ? 'GIF' : 'Imagen adjunta'}
       loading="lazy"

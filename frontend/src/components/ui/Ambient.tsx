@@ -8,7 +8,7 @@ import { cn } from '../../lib/hooks'
 export function Ambient({ src, active = true, className }: { src: string; active?: boolean; className?: string }) {
   return (
     <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 z-0 overflow-hidden', className)}>
-      <img
+      <img decoding="async"
         src={src}
         alt=""
         draggable={false}

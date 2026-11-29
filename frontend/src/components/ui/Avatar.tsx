@@ -51,7 +51,7 @@ export function Avatar({ username, size = 32, anillo = 'ninguno', className, alt
       style={{ width: size, height: size, ...clip }}
     >
       {url && !fallo ? (
-        <img
+        <img decoding="async"
           src={url}
           alt={alt ?? `Foto de perfil de ${username}`}
           width={size}

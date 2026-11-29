@@ -1,4 +1,5 @@
 /** Grilla 9:16 de stories del archivo (fecha encima), seleccionable con check numerado. */
+import { parseFecha } from '../../lib/time'
 import { Icon } from '../../components/ui/Icon'
 import { cn } from '../../lib/hooks'
 import type { Story } from '../../types/api'
@@ -32,9 +33,9 @@ export function StoryPickGrid({
             className="state relative block overflow-hidden rounded-xs bg-surface-container-highest"
             style={{ aspectRatio: '9 / 16' }}
           >
-            <img src={s.url_imagen} alt="" loading="lazy" className={cn('size-full object-cover', idx >= 0 && 'opacity-70')} />
+            <img decoding="async" src={s.url_imagen} alt="" loading="lazy" className={cn('size-full object-cover', idx >= 0 && 'opacity-70')} />
             <span className="absolute top-1.5 left-1.5 rounded-xs bg-surface/90 px-1.5 py-0.5 type-label-s emphasized text-on-surface">
-              {new Date(s.fecha_publicacion).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })}
+              {parseFecha(s.fecha_publicacion).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })}
             </span>
             {s.solo_mejores_amigos && (
               <span className="absolute bottom-1.5 left-1.5 flex size-5 items-center justify-center rounded-full bg-amigos text-white">

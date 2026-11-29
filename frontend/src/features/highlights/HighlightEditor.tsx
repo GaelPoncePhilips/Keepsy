@@ -54,7 +54,7 @@ function Portadas({ stories, portada, onPick }: { stories: Story[]; portada: str
             aria-label="Usar como portada"
             className={cn('size-16 shrink-0 overflow-hidden rounded-full border-2', portada === s.url_imagen ? 'border-primary' : 'border-transparent')}
           >
-            <img src={s.url_imagen} alt="" className="size-full object-cover" />
+            <img decoding="async" src={s.url_imagen} alt="" className="size-full object-cover" />
           </button>
         ))}
       </div>
@@ -189,7 +189,7 @@ function Editar({ d, onSaved, onClose }: { d: Destacada; onSaved: () => void; on
       <ul className="flex flex-col gap-2">
         {stories.map((s, i) => (
           <li key={s.id} className="flex items-center gap-2">
-            <img src={s.url_imagen} alt="" className="h-16 w-9 rounded-xs object-cover" />
+            <img decoding="async" src={s.url_imagen} alt="" className="h-16 w-9 rounded-xs object-cover" />
             <span className="type-body-m flex-1 text-on-surface-variant">{fechaStory(s.fecha_publicacion)}</span>
             <IconButton icon="arrow_upward" label="Subir" disabled={busy || i === 0} onClick={() => mover(i, -1)} />
             <IconButton icon="arrow_downward" label="Bajar" disabled={busy || i === stories.length - 1} onClick={() => mover(i, 1)} />

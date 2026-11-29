@@ -67,7 +67,7 @@ export function HuecoPost({ avatar, encabezado, children, fondo }: Props) {
     <div className="relative isolate mx-2">
       {fondo && (
         // La foto sigue por detrás del vidrio: se derrama difusa más allá del hueco (el blob la recorta).
-        <img
+        <img decoding="async"
           src={fondo}
           alt=""
           aria-hidden="true"

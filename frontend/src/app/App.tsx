@@ -1,29 +1,37 @@
-import { useEffect } from 'react'
+import { lazy, useEffect } from 'react'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, type Location } from 'react-router'
 import { ErrorBoundary } from '../components/ErrorBoundary'
 import { CenteredLoader } from '../components/ui/Feedback'
-import { AlbumPage } from '../features/albums/AlbumPage'
-import { CreateAlbumPage } from '../features/albums/CreateAlbumPage'
 import { LoginPage } from '../features/auth/LoginPage'
 import { RegisterPage } from '../features/auth/RegisterPage'
-import { CreatePostPage } from '../features/create/CreatePostPage'
-import { CreateReelPage } from '../features/create/CreateReelPage'
-import { DirectPage } from '../features/dm/DirectPage'
-import { ExplorePage } from '../features/explore/ExplorePage'
 import { HomePage } from '../features/feed/HomePage'
-import { HashtagPage } from '../features/hashtags/HashtagPage'
-import { NotificationsPage } from '../features/notifications/NotificationsPage'
-import { PostModal, PostPage } from '../features/post/PostPage'
-import { EditProfilePage } from '../features/profile/EditProfilePage'
-import { FollowListPage } from '../features/profile/FollowListPage'
 import { ProfilePage } from '../features/profile/ProfilePage'
-import { ReelsPage } from '../features/reels/ReelsPage'
-import { SearchPage } from '../features/search/SearchPage'
-import { BestFriendsPage, BlockedPage, NotFollowingPage, RequestsPage, SettingsPage, StatsPage } from '../features/settings/SettingsPages'
-import { CreateStoryPage } from '../features/stories/CreateStoryPage'
-import { StoryViewerPage } from '../features/stories/StoryViewer'
 import { useSession } from '../stores/session'
 import { AppLayout } from './layout/AppLayout'
+
+// Pantallas secundarias en chunks aparte: la primera carga en mobile baja mucho.
+const AlbumPage = lazy(() => import('../features/albums/AlbumPage').then((m) => ({ default: m.AlbumPage })))
+const CreateAlbumPage = lazy(() => import('../features/albums/CreateAlbumPage').then((m) => ({ default: m.CreateAlbumPage })))
+const CreatePostPage = lazy(() => import('../features/create/CreatePostPage').then((m) => ({ default: m.CreatePostPage })))
+const CreateReelPage = lazy(() => import('../features/create/CreateReelPage').then((m) => ({ default: m.CreateReelPage })))
+const DirectPage = lazy(() => import('../features/dm/DirectPage').then((m) => ({ default: m.DirectPage })))
+const ExplorePage = lazy(() => import('../features/explore/ExplorePage').then((m) => ({ default: m.ExplorePage })))
+const HashtagPage = lazy(() => import('../features/hashtags/HashtagPage').then((m) => ({ default: m.HashtagPage })))
+const NotificationsPage = lazy(() => import('../features/notifications/NotificationsPage').then((m) => ({ default: m.NotificationsPage })))
+const PostModal = lazy(() => import('../features/post/PostPage').then((m) => ({ default: m.PostModal })))
+const PostPage = lazy(() => import('../features/post/PostPage').then((m) => ({ default: m.PostPage })))
+const EditProfilePage = lazy(() => import('../features/profile/EditProfilePage').then((m) => ({ default: m.EditProfilePage })))
+const FollowListPage = lazy(() => import('../features/profile/FollowListPage').then((m) => ({ default: m.FollowListPage })))
+const ReelsPage = lazy(() => import('../features/reels/ReelsPage').then((m) => ({ default: m.ReelsPage })))
+const SearchPage = lazy(() => import('../features/search/SearchPage').then((m) => ({ default: m.SearchPage })))
+const BestFriendsPage = lazy(() => import('../features/settings/SettingsPages').then((m) => ({ default: m.BestFriendsPage })))
+const BlockedPage = lazy(() => import('../features/settings/SettingsPages').then((m) => ({ default: m.BlockedPage })))
+const NotFollowingPage = lazy(() => import('../features/settings/SettingsPages').then((m) => ({ default: m.NotFollowingPage })))
+const RequestsPage = lazy(() => import('../features/settings/SettingsPages').then((m) => ({ default: m.RequestsPage })))
+const SettingsPage = lazy(() => import('../features/settings/SettingsPages').then((m) => ({ default: m.SettingsPage })))
+const StatsPage = lazy(() => import('../features/settings/SettingsPages').then((m) => ({ default: m.StatsPage })))
+const CreateStoryPage = lazy(() => import('../features/stories/CreateStoryPage').then((m) => ({ default: m.CreateStoryPage })))
+const StoryViewerPage = lazy(() => import('../features/stories/StoryViewer').then((m) => ({ default: m.StoryViewerPage })))
 
 function RequireAuth() {
   const estado = useSession((s) => s.estado)

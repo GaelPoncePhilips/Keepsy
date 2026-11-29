@@ -37,7 +37,7 @@ function Hueco({ username, forma: formaVariada, anillo }: { username: string; fo
     <span className="relative isolate flex items-center justify-center">
     {/* La foto sigue "detrás" del vidrio: se ve difusa alrededor del hueco */}
     {url && !fallo && (
-      <img
+      <img decoding="async"
         src={url}
         alt=""
         aria-hidden="true"
@@ -60,7 +60,7 @@ function Hueco({ username, forma: formaVariada, anillo }: { username: string; fo
       >
         <span className="relative block bg-surface-container-highest" style={{ width: HUECO, height: HUECO, clipPath: forma }}>
           {url && !fallo ? (
-            <img
+            <img decoding="async"
               src={url}
               alt={`Foto de perfil de ${username}`}
               width={HUECO}

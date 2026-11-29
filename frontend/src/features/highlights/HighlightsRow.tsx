@@ -264,7 +264,7 @@ export function HighlightsRow({ usuarioId, esPropio }: { usuarioId: number; esPr
                 aria-label={`Destacada ${d.titulo}`}
               >
                 <span className="block size-[77px] overflow-hidden rounded-full bg-surface-container-highest">
-                  {portada && <img src={portada} alt="" draggable={false} className="pointer-events-none size-full object-cover" />}
+                  {portada && <img decoding="async" src={portada} alt="" draggable={false} className="pointer-events-none size-full object-cover" />}
                 </span>
               </button>
               <span className="type-label-m w-full truncate text-center">{d.titulo}</span>

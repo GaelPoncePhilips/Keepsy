@@ -157,7 +157,7 @@ export function PostMedia({ post, onDoubleLike, onOpen, fill }: { post: Post; on
           aria-label={post.descripcion ?? `Reel de ${post.autor_username}`}
         />
       ) : (
-        <img
+        <img decoding="async"
           src={post.url_imagen}
           alt={post.descripcion ?? `Publicación de ${post.autor_username}`}
           loading="lazy"

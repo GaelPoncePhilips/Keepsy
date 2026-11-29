@@ -52,7 +52,7 @@ function PostCard({ postId, mio }: { postId: number; mio: boolean }) {
         <Avatar username={post.autor_username} size={24} />
         <span className="type-label-l emphasized truncate">{post.autor_username}</span>
       </span>
-      <img src={post.url_imagen} alt={`Publicación de ${post.autor_username}`} className="aspect-square w-full object-cover" loading="lazy" />
+      <img decoding="async" src={post.url_imagen} alt={`Publicación de ${post.autor_username}`} className="aspect-square w-full object-cover" loading="lazy" />
     </Link>
   )
 }
@@ -101,7 +101,7 @@ function InvitacionAlbumCard({ albumId, mio }: { albumId: number; mio: boolean }
     <div className="w-64 overflow-hidden rounded-lg border border-outline-variant bg-surface-container-low text-on-surface">
       <div className="relative aspect-square bg-tertiary-container text-on-tertiary-container">
         {album.portada_url ? (
-          <img src={album.portada_url} alt={`Portada de ${album.titulo}`} className="size-full object-cover" loading="lazy" />
+          <img decoding="async" src={album.portada_url} alt={`Portada de ${album.titulo}`} className="size-full object-cover" loading="lazy" />
         ) : (
           <span className="flex size-full items-center justify-center">
             <Icon name="photo_album" size={56} />

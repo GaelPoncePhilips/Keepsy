@@ -241,7 +241,7 @@ function Visor({ cola, onCerrar }: { cola: Cola; onCerrar: () => void }) {
           isDesktop ? 'aspect-[9/16] h-[92vh] rounded-md' : 'h-full w-full md:aspect-[9/16] md:h-[92vh] md:w-auto md:rounded-md',
         )}
       >
-        <img
+        <img decoding="async"
           key={story.id}
           src={story.url_imagen}
           alt={`Story de ${grupo.usuario.username}`}

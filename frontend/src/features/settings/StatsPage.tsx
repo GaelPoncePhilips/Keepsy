@@ -94,7 +94,7 @@ export function StatsPage() {
             <div className="flex flex-col gap-3">
               <p className="type-title-m">Tu publicación con más Me gusta</p>
               <Link to={`/p/${s.post_con_mas_likes.id}`} className="state flex items-center gap-4 rounded-md p-2">
-                <img src={s.post_con_mas_likes.url_imagen} alt="Publicación con más Me gusta" className="size-24 rounded-xs object-cover" />
+                <img decoding="async" src={s.post_con_mas_likes.url_imagen} alt="Publicación con más Me gusta" className="size-24 rounded-xs object-cover" />
                 <span className="type-title-l emphasized">{numeroCorto(s.post_con_mas_likes.likes)} Me gusta</span>
               </Link>
             </div>

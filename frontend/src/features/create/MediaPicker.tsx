@@ -108,7 +108,7 @@ export function MediaPicker({
           {value.tipo === 'video' && value.url_video ? (
             <video src={value.url_video} poster={value.url_imagen} muted loop autoPlay playsInline className="size-full object-cover" />
           ) : (
-            <img src={value.url_imagen} alt="Vista previa de lo elegido" className="size-full object-cover" />
+            <img decoding="async" src={value.url_imagen} alt="Vista previa de lo elegido" className="size-full object-cover" />
           )}
           <IconButton
             icon="close"

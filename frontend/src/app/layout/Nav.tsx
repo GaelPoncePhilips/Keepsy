@@ -17,7 +17,7 @@ function Wordmark({ className }: { className?: string }) {
 }
 
 export function Logo({ size = 28 }: { size?: number }) {
-  return <img src="/logo.svg" alt="Keepsy" width={size} height={size} />
+  return <img decoding="async" src="/logo.svg" alt="Keepsy" width={size} height={size} />
 }
 
 /**

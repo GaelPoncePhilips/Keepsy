@@ -147,7 +147,7 @@ function GridTile({ post, aspect, linkState }: { post: Post; aspect: 'square' | 
       style={{ aspectRatio: aspect === 'reel' ? '9 / 16' : 'var(--grid-ratio)' }}
       aria-label={`Publicación de ${post.autor_username}${post.descripcion ? `: ${post.descripcion.slice(0, 60)}` : ''}`}
     >
-      <img src={post.url_imagen} alt={post.descripcion ?? `Publicación de ${post.autor_username}`} loading="lazy" className="size-full object-cover" />
+      <img decoding="async" src={post.url_imagen} alt={post.descripcion ?? `Publicación de ${post.autor_username}`} loading="lazy" className="size-full object-cover" />
       {post.tipo === 'reel' && (
         <span className="absolute top-2 right-2 text-white drop-shadow">
           <Icon name={aspect === 'reel' ? 'play_arrow' : 'movie'} fill size={20} />

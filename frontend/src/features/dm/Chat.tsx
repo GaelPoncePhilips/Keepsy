@@ -8,7 +8,7 @@ import { IconButton } from '../../components/ui/IconButton'
 import { ActionMenu, Confirm } from '../../components/ui/Overlay'
 import { vibrar } from '../../lib/haptics'
 import { useAsync } from '../../lib/hooks'
-import { etiquetaDia, horaCorta } from '../../lib/time'
+import { etiquetaDia, horaCorta, parseFecha } from '../../lib/time'
 import { mensajeDeError } from '../../services/client'
 import {
   aceptarConversacion,
@@ -317,10 +317,10 @@ function ChatView({
         {msgs.map((m, i) => {
           const prev = msgs[i - 1]
           const next = msgs[i + 1]
-          const dia = new Date(m.fecha).toDateString()
-          const nuevoDia = !prev || new Date(prev.fecha).toDateString() !== dia
+          const dia = parseFecha(m.fecha).toDateString()
+          const nuevoDia = !prev || parseFecha(prev.fecha).toDateString() !== dia
           const conPrev = !!prev && !nuevoDia && prev.emisor_id === m.emisor_id
-          const conNext = !!next && new Date(next.fecha).toDateString() === dia && next.emisor_id === m.emisor_id
+          const conNext = !!next && parseFecha(next.fecha).toDateString() === dia && next.emisor_id === m.emisor_id
           return (
             <div key={m.id}>
               {nuevoDia && (

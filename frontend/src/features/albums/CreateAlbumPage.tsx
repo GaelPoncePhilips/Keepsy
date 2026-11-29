@@ -96,7 +96,7 @@ export function CreateAlbumPage() {
             <div className="flex gap-4">
               <div className="size-28 shrink-0 overflow-hidden rounded-xs bg-tertiary-container text-on-tertiary-container">
                 {portada ? (
-                  <img src={portada.url_imagen} alt="Portada elegida" className="size-full object-cover" />
+                  <img decoding="async" src={portada.url_imagen} alt="Portada elegida" className="size-full object-cover" />
                 ) : (
                   <span className="flex size-full items-center justify-center">
                     <Icon name="photo_album" size={40} />
