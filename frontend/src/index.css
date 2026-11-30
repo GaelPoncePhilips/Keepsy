@@ -52,10 +52,7 @@
 }
 
 :root {
-  /* Paleta de marca */
-  --keepsy-amigos: #e3746e;
-  --keepsy-nav-icono: #ecc457;
-  --keepsy-logo: #a72720;
+  /* Los colores de marca (--keepsy-*) dependen de la paleta: los define theme/paletas.ts */
   --nav-h: 50px;
   --feed-w: 470px;
   --grid-ratio: 1 / 1;
@@ -64,14 +61,6 @@
   --sidebar-w-collapsed: 72px;
   --panel-w: 397px;
   --bar-bg: var(--md-sys-color-surface);
-}
-:root[data-tema='oscuro'] {
-  --keepsy-logo: #d12c23;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema='claro']) {
-    --keepsy-logo: #d12c23;
-  }
 }
 @media (max-width: 767px) {
   :root {
@@ -668,7 +657,7 @@ select:focus-visible {
 /* Móvil: el fondo base es el de la barra inferior; la lámina-blob (NavBlob) pinta la pantalla encima. */
 @media (max-width: 767px) {
   [data-estilo='blob'] body {
-    background: #080810; /* hueco entre el blob y la barra */
+    background: var(--keepsy-hueco); /* hueco entre el blob y la barra */
   }
 }
 /* Menú Crear: las gotas nacen desde la esquina superior izquierda */

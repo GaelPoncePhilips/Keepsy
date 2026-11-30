@@ -1,46 +1,38 @@
 /**
- * Esquema de color dinámico M3 Expressive (HCT) a partir del color semilla.
+ * Esquema de color M3 Expressive (HCT) según la paleta elegida (ver paletas.ts).
  * Se expone como variables CSS --md-sys-color-<rol> que consume Tailwind (ver index.css).
  */
-import {
-  Hct,
-  MaterialDynamicColors,
-  SchemeTonalSpot,
-  argbFromHex,
-  hexFromArgb,
-} from '@material/material-color-utilities'
-
-/** Rojo de marca. Tonal Spot da superficies cálidas y tranquilas (Expressive viraba a marrón + cian). */
-export const SEED = '#D12C23'
+import { PALETA_DEF, variables, type PaletaId } from './paletas'
 
 export type Tema = 'claro' | 'oscuro' | 'sistema'
 
-function schemeCss(dark: boolean): string {
-  const scheme = new SchemeTonalSpot(Hct.fromInt(argbFromHex(SEED)), dark, 0, '2025')
-  const mdc = new MaterialDynamicColors()
-  const lines: string[] = []
-  for (const color of mdc.allColors) {
-    const name = color.name.replace(/_/g, '-')
-    lines.push(`--md-sys-color-${name}: ${hexFromArgb(color.getArgb(scheme))};`)
-  }
-  return lines.join('\n')
+function schemeCss(paleta: PaletaId, dark: boolean): string {
+  return Object.entries(variables(paleta, dark))
+    .map(([nombre, valor]) => `--${nombre}: ${valor};`)
+    .join('\n')
 }
 
 let styleEl: HTMLStyleElement | null = null
 
-/** Inyecta ambos esquemas una vez; el tema activo lo decide data-tema en <html>. */
-export function instalarEsquema(): void {
-  if (styleEl) return
-  styleEl = document.createElement('style')
-  styleEl.id = 'md-sys-color'
-  const light = schemeCss(false)
-  const dark = schemeCss(true)
+/** Inyecta (o reemplaza) los esquemas claro y oscuro; el tema activo lo decide data-tema en <html>. */
+export function instalarEsquema(paleta: PaletaId = PALETA_DEF): void {
+  if (!styleEl) {
+    styleEl = document.createElement('style')
+    styleEl.id = 'md-sys-color'
+    document.head.appendChild(styleEl)
+  }
+  const light = schemeCss(paleta, false)
+  const dark = schemeCss(paleta, true)
   styleEl.textContent = `
 :root, :root[data-tema="claro"] { ${light} color-scheme: light; }
 :root[data-tema="oscuro"] { ${dark} color-scheme: dark; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { ${dark} color-scheme: dark; } }
 `
-  document.head.appendChild(styleEl)
+}
+
+export function aplicarPaleta(paleta: PaletaId): void {
+  instalarEsquema(paleta)
+  sincronizarBarras()
 }
 
 export function aplicarTema(tema: Tema): void {
