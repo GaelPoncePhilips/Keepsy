@@ -1,0 +1,708 @@
+[
+ {
+  "id": "pampapay",
+  "nombre": "Pampa Pay",
+  "username": "pampapay",
+  "rubro": "fintech",
+  "sector": "finanzas",
+  "fundacion": 2019,
+  "ciudad": "Palermo, CABA",
+  "fundador": "caminakamura",
+  "descripcion": "Billetera virtual y tarjeta prepaga con cashback. Unicornio argentino.",
+  "reputacion": {
+   "score": 3.6,
+   "nota": "Querida por los usuarios jóvenes, criticada por bloqueos de cuenta sin aviso."
+  },
+  "productos": [
+   "Tarjeta Pampa Black",
+   "Pampa Invest (FCI en 1 click)",
+   "Pagos con QR sin comisión"
+  ],
+  "empleados": [
+   18,
+   25,
+   64,
+   187,
+   235,
+   453
+  ],
+  "ceo": 6,
+  "empleados_ficticios_totales": 120,
+  "empleados_en_keepsy": 7
+ },
+ {
+  "id": "supercielo",
+  "nombre": "Super Cielo",
+  "username": "supercielo",
+  "rubro": "supermercados",
+  "sector": "retail",
+  "fundacion": 1998,
+  "ciudad": "Recoleta, CABA",
+  "fundador": "rmontenegro",
+  "descripcion": "Cadena de supermercados de barrio con 140 sucursales.",
+  "reputacion": {
+   "score": 2.4,
+   "nota": "Precios competitivos, pero conflictos sindicales y quejas por fruta podrida."
+  },
+  "productos": [
+   "Miércoles de Cielo -30%",
+   "Marca propia Celeste",
+   "Delivery en 30 minutos"
+  ],
+  "empleados": [
+   31,
+   107,
+   432
+  ],
+  "ceo": 5,
+  "empleados_ficticios_totales": 900,
+  "empleados_en_keepsy": 4
+ },
+ {
+  "id": "altura",
+  "nombre": "Altura Desarrollos",
+  "username": "altura.desarrollos",
+  "rubro": "inmobiliaria",
+  "sector": "construccion",
+  "fundacion": 2005,
+  "ciudad": "Recoleta, CABA",
+  "fundador": "rmontenegro",
+  "descripcion": "Desarrolladora de torres premium con amenities.",
+  "reputacion": {
+   "score": 1.8,
+   "nota": "Caso del derrumbe parcial en Núñez. Compradores con obras paradas."
+  },
+  "productos": [
+   "Torre Altura Libertador",
+   "Lofts Altura Villa Crespo"
+  ],
+  "empleados": [
+   41,
+   44,
+   68,
+   86,
+   117,
+   181,
+   208,
+   242,
+   289,
+   365,
+   394,
+   411,
+   413,
+   447,
+   468,
+   484
+  ],
+  "ceo": 5,
+  "empleados_ficticios_totales": 60,
+  "empleados_en_keepsy": 17
+ },
+ {
+  "id": "brasabianchi",
+  "nombre": "Brasa Bianchi",
+  "username": "brasabianchi",
+  "rubro": "restaurante",
+  "sector": "gastronomia",
+  "fundacion": 2017,
+  "ciudad": "San Isidro",
+  "fundador": "lubianchi.cocina",
+  "descripcion": "Restaurante de fuegos de la chef Lucía Bianchi. Reservas con 2 meses de espera.",
+  "reputacion": {
+   "score": 4.1,
+   "nota": "Comida espectacular; denuncias laborales en 2025."
+  },
+  "productos": [
+   "Menú de pasos 'Ceniza'",
+   "Provoleta ahumada",
+   "Brunch de domingos"
+  ],
+  "empleados": [
+   24,
+   36,
+   164,
+   203,
+   213,
+   223,
+   317,
+   340,
+   382,
+   384,
+   396,
+   446
+  ],
+  "ceo": 7,
+  "empleados_ficticios_totales": 35,
+  "empleados_en_keepsy": 13
+ },
+ {
+  "id": "forja",
+  "nombre": "Forja Nutrition",
+  "username": "forja.nutrition",
+  "rubro": "suplementos",
+  "sector": "deporte",
+  "fundacion": 2021,
+  "ciudad": "Mar del Plata",
+  "fundador": "ezeweber.fit",
+  "descripcion": "Suplementos deportivos 'hechos en Argentina'.",
+  "reputacion": {
+   "score": 2.9,
+   "nota": "Lote clausurado por ANMAT. Fans leales igual."
+  },
+  "productos": [
+   "Whey Forja Dulce de Leche",
+   "Pre-entreno Volcán",
+   "Creatina Pura"
+  ],
+  "empleados": [
+   49,
+   403
+  ],
+  "ceo": 14,
+  "empleados_ficticios_totales": 25,
+  "empleados_en_keepsy": 3
+ },
+ {
+  "id": "trama",
+  "nombre": "Trama",
+  "username": "trama.ropa",
+  "rubro": "moda",
+  "sector": "retail",
+  "fundacion": 2012,
+  "ciudad": "Palermo, CABA",
+  "fundador": null,
+  "descripcion": "Marca de ropa urbana con locales en shoppings. Cara: Abril Rossi.",
+  "reputacion": {
+   "score": 3.2,
+   "nota": "Diseños lindos; acusada de copiarle a Sasha Moreau."
+  },
+  "productos": [
+   "Colección Invierno 'Niebla'",
+   "Campera puffer Trama Oversize",
+   "Jeans Barrio"
+  ],
+  "empleados": [
+   17
+  ],
+  "ceo": 196,
+  "empleados_ficticios_totales": 80,
+  "empleados_en_keepsy": 2
+ },
+ {
+  "id": "nebula",
+  "nombre": "Nébula Esports",
+  "username": "nebula.gg",
+  "rubro": "esports",
+  "sector": "entretenimiento",
+  "fundacion": 2020,
+  "ciudad": "Belgrano, CABA",
+  "fundador": "ambarkim",
+  "descripcion": "Club de esports con equipos de Valorant, LoL y FIFA.",
+  "reputacion": {
+   "score": 3.8,
+   "nota": "Referente en esports femenino."
+  },
+  "productos": [
+   "Camiseta oficial 2027",
+   "Bootcamp Nébula Academy"
+  ],
+  "empleados": [
+   111,
+   463
+  ],
+  "ceo": 4,
+  "empleados_ficticios_totales": 18,
+  "empleados_en_keepsy": 3
+ },
+ {
+  "id": "mate",
+  "nombre": "Mate&Code",
+  "username": "mateandcode",
+  "rubro": "software factory",
+  "sector": "tech",
+  "fundacion": 2014,
+  "ciudad": "Córdoba",
+  "fundador": null,
+  "descripcion": "Software factory que exporta servicios a USA y Europa.",
+  "reputacion": {
+   "score": 3.9,
+   "nota": "Buen ambiente, sueldos en dólares, pero crunch en cada entrega."
+  },
+  "productos": [
+   "Bootcamp Junior gratuito",
+   "Mate&Code Cloud"
+  ],
+  "empleados": [
+   438,
+   479
+  ],
+  "ceo": 100,
+  "empleados_ficticios_totales": 150,
+  "empleados_en_keepsy": 3
+ },
+ {
+  "id": "ribera",
+  "nombre": "Club Atlético Ribera",
+  "username": "clubribera",
+  "rubro": "club de fútbol",
+  "sector": "deporte",
+  "fundacion": 1911,
+  "ciudad": "Rosario",
+  "fundador": null,
+  "descripcion": "Club de fútbol de primera división con 110 años de historia.",
+  "reputacion": {
+   "score": 3.5,
+   "nota": "Hinchada fiel, dirigencia polémica."
+  },
+  "productos": [
+   "Camiseta Centenario",
+   "Socio Digital Ribera"
+  ],
+  "empleados": [],
+  "ceo": 10,
+  "empleados_ficticios_totales": 200,
+  "empleados_en_keepsy": 1
+ },
+ {
+  "id": "cafeorbita",
+  "nombre": "Café Órbita",
+  "username": "cafeorbita",
+  "rubro": "cafetería de especialidad",
+  "sector": "gastronomia",
+  "fundacion": 2018,
+  "ciudad": "Villa Crespo, CABA",
+  "fundador": null,
+  "descripcion": "Cadena de cafeterías de especialidad con tostadero propio.",
+  "reputacion": {
+   "score": 4.4,
+   "nota": "La favorita de los que trabajan remoto."
+  },
+  "productos": [
+   "Blend Galaxia",
+   "Alfajor de pistacho",
+   "Cold brew de lata"
+  ],
+  "empleados": [
+   209,
+   221,
+   254,
+   315,
+   344,
+   378,
+   383,
+   402,
+   415
+  ],
+  "ceo": 21,
+  "empleados_ficticios_totales": 40,
+  "empleados_en_keepsy": 10
+ },
+ {
+  "id": "vialactea",
+  "nombre": "Vía Láctea",
+  "username": "vialactea.ar",
+  "rubro": "lácteos",
+  "sector": "agro",
+  "fundacion": 1952,
+  "ciudad": "Córdoba",
+  "fundador": null,
+  "descripcion": "Láctea tradicional de Córdoba. Su dulce de leche está en todas las alacenas.",
+  "reputacion": {
+   "score": 4.0,
+   "nota": "Marca de confianza; criticada por subir precios por encima de la inflación."
+  },
+  "productos": [
+   "Dulce de leche Repostero",
+   "Yogur Proteico Vía+",
+   "Leche Larga Vida Familiar"
+  ],
+  "empleados": [
+   155
+  ],
+  "ceo": 173,
+  "empleados_ficticios_totales": 600,
+  "empleados_en_keepsy": 2
+ },
+ {
+  "id": "rayo",
+  "nombre": "Rayo Delivery",
+  "username": "rayo.delivery",
+  "rubro": "app de delivery",
+  "sector": "logistica",
+  "fundacion": 2020,
+  "ciudad": "Caballito, CABA",
+  "fundador": null,
+  "descripcion": "App de delivery y mandados.",
+  "reputacion": {
+   "score": 2.1,
+   "nota": "Repartidores en conflicto por las tarifas. Envíos rápidos, eso sí."
+  },
+  "productos": [
+   "Rayo Plus (envíos gratis)",
+   "Rayo Farmacia 24h"
+  ],
+  "empleados": [
+   78,
+   366,
+   473
+  ],
+  "ceo": 460,
+  "empleados_ficticios_totales": 300,
+  "empleados_en_keepsy": 4
+ },
+ {
+  "id": "noctambulo",
+  "nombre": "Noctámbulo Records",
+  "username": "noctambulo.records",
+  "rubro": "sello discográfico",
+  "sector": "entretenimiento",
+  "fundacion": 2010,
+  "ciudad": "Córdoba",
+  "fundador": null,
+  "descripcion": "Sello de cuarteto y pop. Lanzó a Renata Sosa.",
+  "reputacion": {
+   "score": 2.7,
+   "nota": "Contratos leoninos, según varios artistas."
+  },
+  "productos": [
+   "Gira 'Fernet y Lágrimas'",
+   "Vinilo edición limitada"
+  ],
+  "empleados": [
+   9,
+   186,
+   301
+  ],
+  "ceo": 81,
+  "empleados_ficticios_totales": 22,
+  "empleados_en_keepsy": 4
+ },
+ {
+  "id": "canal9",
+  "nombre": "Señal Urbana TV",
+  "username": "senalurbana",
+  "rubro": "canal de TV y streaming",
+  "sector": "medios",
+  "fundacion": 1989,
+  "ciudad": "Palermo, CABA",
+  "fundador": null,
+  "descripcion": "Canal de TV abierta que se reinventó como streaming. Produce 'Medianoche en Boedo'.",
+  "reputacion": {
+   "score": 3.0,
+   "nota": "Buenas series, programas de chimentos tóxicos."
+  },
+  "productos": [
+   "Medianoche en Boedo T3",
+   "Fuego Lento T5",
+   "Urbana+ (suscripción)"
+  ],
+  "empleados": [
+   1,
+   2,
+   40,
+   70,
+   109,
+   152,
+   220,
+   239,
+   245,
+   249,
+   256,
+   274,
+   307,
+   356,
+   381,
+   423,
+   429,
+   474
+  ],
+  "ceo": 180,
+  "empleados_ficticios_totales": 250,
+  "empleados_en_keepsy": 19
+ },
+ {
+  "id": "verdeurbano",
+  "nombre": "Verde Urbano",
+  "username": "verdeurbano.vivero",
+  "rubro": "vivero",
+  "sector": "retail",
+  "fundacion": 2016,
+  "ciudad": "Almagro, CABA",
+  "fundador": null,
+  "descripcion": "Vivero de plantas de interior y talleres de huerta.",
+  "reputacion": {
+   "score": 4.7,
+   "nota": "Atención impecable. Los dueños son un amor."
+  },
+  "productos": [
+   "Monstera variegata",
+   "Kit huerta de balcón",
+   "Taller de kokedamas"
+  ],
+  "empleados": [
+   145,
+   236,
+   458
+  ],
+  "ceo": 398,
+  "empleados_ficticios_totales": 12,
+  "empleados_en_keepsy": 4
+ },
+ {
+  "id": "hospitalsur",
+  "nombre": "Hospital Privado del Sur",
+  "username": "hospitaldelsur",
+  "rubro": "salud",
+  "sector": "salud",
+  "fundacion": 1976,
+  "ciudad": "Quilmes",
+  "fundador": null,
+  "descripcion": "Hospital privado de alta complejidad del sur del conurbano.",
+  "reputacion": {
+   "score": 3.4,
+   "nota": "Buenos médicos, guardia colapsada."
+  },
+  "productos": [
+   "Plan de chequeos anuales",
+   "Telemedicina 24h"
+  ],
+  "empleados": [
+   69,
+   130,
+   141,
+   142,
+   176,
+   184,
+   192,
+   194,
+   199,
+   204,
+   207,
+   219,
+   234,
+   263,
+   270,
+   278,
+   294,
+   297,
+   306,
+   309,
+   320,
+   328,
+   389,
+   392,
+   409,
+   416,
+   439
+  ],
+  "ceo": 143,
+  "empleados_ficticios_totales": 400,
+  "empleados_en_keepsy": 28
+ },
+ {
+  "id": "escuelaalba",
+  "nombre": "Colegio Alba",
+  "username": "colegioalba",
+  "rubro": "educación",
+  "sector": "educacion",
+  "fundacion": 1964,
+  "ciudad": "Caballito, CABA",
+  "fundador": null,
+  "descripcion": "Colegio bilingüe de jornada completa.",
+  "reputacion": {
+   "score": 3.7,
+   "nota": "Exigente. Los padres del grupo de WhatsApp son otra historia."
+  },
+  "productos": [
+   "Inscripciones 2027 abiertas",
+   "Campamento de 5to año"
+  ],
+  "empleados": [
+   115,
+   150,
+   174,
+   206,
+   222,
+   286,
+   302,
+   350,
+   352,
+   361,
+   442,
+   452,
+   465
+  ],
+  "ceo": 218,
+  "empleados_ficticios_totales": 90,
+  "empleados_en_keepsy": 14
+ },
+ {
+  "id": "andes",
+  "nombre": "Aerolíneas Andes",
+  "username": "aerolineas.andes",
+  "rubro": "aerolínea low cost",
+  "sector": "logistica",
+  "fundacion": 2017,
+  "ciudad": "Mendoza",
+  "fundador": null,
+  "descripcion": "Low cost con vuelos a todo el país y Chile.",
+  "reputacion": {
+   "score": 2.6,
+   "nota": "Barata, pero cobra hasta por respirar. Demoras frecuentes."
+  },
+  "productos": [
+   "Pasajes desde $19.999",
+   "Ruta nueva Mendoza–Florianópolis"
+  ],
+  "empleados": [
+   129,
+   227,
+   257,
+   347,
+   374,
+   449
+  ],
+  "ceo": 459,
+  "empleados_ficticios_totales": 350,
+  "empleados_en_keepsy": 7
+ },
+ {
+  "id": "bodegaluna",
+  "nombre": "Bodega Luna Alta",
+  "username": "bodegalunaalta",
+  "rubro": "bodega",
+  "sector": "agro",
+  "fundacion": 1931,
+  "ciudad": "Mendoza",
+  "fundador": null,
+  "descripcion": "Bodega familiar de cuarta generación. Malbec de altura.",
+  "reputacion": {
+   "score": 4.5,
+   "nota": "Premiada internacionalmente."
+  },
+  "productos": [
+   "Malbec Luna Alta Reserva",
+   "Espumante Eclipse",
+   "Visitas con almuerzo"
+  ],
+  "empleados": [
+   39,
+   139,
+   247,
+   275,
+   308
+  ],
+  "ceo": 414,
+  "empleados_ficticios_totales": 70,
+  "empleados_en_keepsy": 6
+ },
+ {
+  "id": "pixelforge",
+  "nombre": "Pixel Forge Games",
+  "username": "pixelforge.games",
+  "rubro": "estudio de videojuegos",
+  "sector": "tech",
+  "fundacion": 2015,
+  "ciudad": "La Plata",
+  "fundador": null,
+  "descripcion": "Estudio indie. Su juego 'Pampa Noir' ganó premios en festivales.",
+  "reputacion": {
+   "score": 4.2,
+   "nota": "Comunidad muy fan; crunch en los lanzamientos."
+  },
+  "productos": [
+   "Pampa Noir 2 (preventa)",
+   "DLC 'La Cumbre'"
+  ],
+  "empleados": [
+   75,
+   110,
+   279,
+   303,
+   329,
+   376,
+   410,
+   471,
+   475
+  ],
+  "ceo": 114,
+  "empleados_ficticios_totales": 45,
+  "empleados_en_keepsy": 10
+ },
+ {
+  "id": "taller",
+  "nombre": "Taller Mecánico Ponce Hnos.",
+  "username": "ponce.hnos",
+  "rubro": "taller mecánico",
+  "sector": "servicios",
+  "fundacion": 1984,
+  "ciudad": "Lanús",
+  "fundador": null,
+  "descripcion": "Taller familiar de barrio. 'Si no lo arreglamos, no se cobra'.",
+  "reputacion": {
+   "score": 4.6,
+   "nota": "Honestos, lentos, imprescindibles."
+  },
+  "productos": [
+   "Service completo",
+   "Revisión pre-VTV"
+  ],
+  "empleados": [
+   35,
+   140,
+   147,
+   157,
+   292,
+   305,
+   364,
+   386,
+   435,
+   441
+  ],
+  "ceo": 154,
+  "empleados_ficticios_totales": 8,
+  "empleados_en_keepsy": 11
+ },
+ {
+  "id": "glow",
+  "nombre": "Glow Lab",
+  "username": "glowlab.skin",
+  "rubro": "cosmética",
+  "sector": "belleza",
+  "fundacion": 2022,
+  "ciudad": "Palermo, CABA",
+  "fundador": "palomalombardi",
+  "descripcion": "Skincare 'clean' de Paloma Lombardi.",
+  "reputacion": {
+   "score": 2.8,
+   "nota": "Packaging divino, precios inflados y dudas sobre los resultados."
+  },
+  "productos": [
+   "Sérum Rocío",
+   "Protector Solar Brisa FPS 50",
+   "Kit Glow de 3 pasos"
+  ],
+  "empleados": [
+   32,
+   47,
+   94,
+   95,
+   103,
+   104,
+   125,
+   131,
+   161,
+   191,
+   293,
+   345,
+   353,
+   371,
+   377,
+   390,
+   485
+  ],
+  "ceo": 11,
+  "empleados_ficticios_totales": 20,
+  "empleados_en_keepsy": 18
+ }
+]

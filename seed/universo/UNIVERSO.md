@@ -1,0 +1,212 @@
+# El universo de Keepsy
+
+485 personas · 4523 vínculos · 22 empresas
+
+## Famosos
+
+- **Valentina Ferraro (@valeferraro)** — actriz, 4,200,000 seguidores. Protagonista de la serie 'Medianoche en Boedo'. Ganó un Martín Fierro a los 24. Vive bajo el ojo de los paparazzi. *Polémica:* Rumores de romance con su coprotagonista casado, Tomás Reyes.
+- **Tomás Reyes (@tomasreyes.ok)** — actor, 2,100,000 seguidores. Galán de telenovelas de los 2010, hoy actor de cine independiente. Casado con la chef Lucía Bianchi. *Polémica:* Las fotos con Valentina Ferraro en Punta del Este.
+- **Bruno Galli (@brunoplays)** — streamer, 3,600,000 seguidores. Streamer de variedades y Minecraft. Organiza 'La Isla de Bruno', un evento con 40 creadores. Hijo de un taxista de Lanús. *Polémica:* Promocionó un casino online y después pidió perdón llorando en vivo.
+- **Ámbar Kim (@ambarkim)** — streamer, 1,800,000 seguidores. Streamer de esports y cosplay. Capitana del equipo femenino de Valorant 'Nébula'. *Polémica:* Pelea pública eterna con Bruno Galli por un torneo amañado en 2024.
+- **Ricardo Montenegro (@rmontenegro)** — empresario, 650,000 seguidores. Fundador de Grupo Montenegro (inmobiliaria Altura y cadena Super Cielo). Hizo su primera fortuna con lavaderos de autos. *Polémica:* Investigado por despidos masivos y un edificio sin habilitación que se derrumbó parcialmente.
+- **Camila Nakamura (@caminakamura)** — empresaria, 900,000 seguidores. CEO y cofundadora de Pampa Pay, la fintech unicornio. Ex ITBA, dio una TED sobre fracasar rápido. *Polémica:* Ex socios la acusan de haberlos sacado de la empresa con una cláusula oculta.
+- **Lucía Bianchi (@lubianchi.cocina)** — chef, 1,300,000 seguidores. Chef con programa propio 'Fuego Lento' y restaurante Brasa Bianchi. Esposa de Tomás Reyes. *Polémica:* Ex empleados denunciaron jornadas de 14 horas en su restaurante.
+- **Dante Ojeda (@dante.ojeda)** — polémico, 1,100,000 seguidores. Ex panelista de TV convertido en 'opinólogo' digital. Sus videos indignados son tendencia cada semana. *Polémica:* Fue suspendido de dos plataformas. Tiene juicios con media farándula.
+- **Renata Sosa (@renatasosa)** — cantante, 5,000,000 seguidores. Cantante de cuarteto-pop. Su tema 'Fernet y Lágrimas' fue el más escuchado del año. *Polémica:* Su ex productor dice que él escribió todos sus hits.
+- **Lisandro Paz (@lichapaz10)** — futbolista, 2,800,000 seguidores. Volante de Atlético Rosario Central... perdón, del Club Atlético Ribera. Convocado a la selección sub-23. *Polémica:* Video en un boliche la noche antes de la final perdida.
+- **Paloma Lombardi (@palomalombardi)** — influencer, 2,400,000 seguidores. Influencer de lifestyle y maternidad. Muestra su casa en Nordelta y a sus mellizos. *Polémica:* Le descubrieron fotos retocadas y una 'rutina natural' patrocinada por cirugías.
+- **Hernán Castillo (@hernancastillo.periodista)** — periodista, 780,000 seguidores. Periodista de investigación. Destapó el caso de los edificios de Montenegro. *Polémica:* Lo acusan de operar para un partido político.
+- **Graciela Medina (@gracemedina.oficial)** — política, 430,000 seguidores. Concejala y precandidata a intendenta. Ex maestra rural. Tiene fama de incorruptible. *Polémica:* Su sobrino trabaja en el municipio y la oposición no lo suelta.
+- **Ezequiel Weber (@ezeweber.fit)** — fitness, 1,500,000 seguidores. Coach fitness y dueño de la marca de suplementos Forja. Rutinas a las 5 AM. *Polémica:* ANMAT clausuró un lote de su proteína por contener cafeína no declarada.
+- **Sasha Moreau (@sasha.moreau)** — artista, 620,000 seguidores. Ilustradore y artista digital. Sus murales están en medio Buenos Aires. Activista de diversidad. *Polémica:* Una marca grande le copió un diseño y le ganó el juicio.
+- **Federico Haddad (@fedehaddad)** — comediante, 1,900,000 seguidores. Stand-up con especial en streaming 'Mi Vieja Tenía Razón'. Hace giras por todo el país. *Polémica:* Un chiste sobre los cordobeses le costó un boicot de dos semanas.
+- **Abril Rossi (@abrilrossi.moda)** — modelo, 1,200,000 seguidores. Modelo y cara de la marca de ropa Trama. Hija de un ex futbolista. *Polémica:* Se peleó en vivo con Paloma Lombardi en una gala.
+- **Martín Kowalski (@martinkowalski.dev)** — tech influencer, 450,000 seguidores. Programador y divulgador. Videos de IA y 'cómo conseguí trabajo remoto en USD'. Trabaja en Pampa Pay. *Polémica:* Vendía un curso de 'trading con IA' que nadie terminó.
+- **Norma Fontana (@abuela.norma)** — influencer, 980,000 seguidores. Abuela viral que cocina y reta a sus nietos en cámara. Su frase 'eso no es masa, querido' es meme. *Polémica:* Ninguna. Todo el mundo la ama. Salvo Dante Ojeda.
+- **Iván Ivanov (@ivan.ivanov.dj)** — DJ, 870,000 seguidores. DJ de techno nacido en Mar del Plata, residente en Berlín. Toca en festivales de Europa. *Polémica:* Canceló una fecha en Buenos Aires con las entradas vendidas.
+
+## Empresas
+
+- **Pampa Pay** (@pampapay) — fintech, Palermo, CABA, fundada en 2019. Billetera virtual y tarjeta prepaga con cashback. Unicornio argentino. Reputación 3.6/5: Querida por los usuarios jóvenes, criticada por bloqueos de cuenta sin aviso. CEO: Camila Nakamura (@caminakamura). 7 empleados en Keepsy de 120. Productos: Tarjeta Pampa Black, Pampa Invest (FCI en 1 click), Pagos con QR sin comisión.
+- **Super Cielo** (@supercielo) — supermercados, Recoleta, CABA, fundada en 1998. Cadena de supermercados de barrio con 140 sucursales. Reputación 2.4/5: Precios competitivos, pero conflictos sindicales y quejas por fruta podrida. CEO: Ricardo Montenegro (@rmontenegro). 4 empleados en Keepsy de 900. Productos: Miércoles de Cielo -30%, Marca propia Celeste, Delivery en 30 minutos.
+- **Altura Desarrollos** (@altura.desarrollos) — inmobiliaria, Recoleta, CABA, fundada en 2005. Desarrolladora de torres premium con amenities. Reputación 1.8/5: Caso del derrumbe parcial en Núñez. Compradores con obras paradas. CEO: Ricardo Montenegro (@rmontenegro). 17 empleados en Keepsy de 60. Productos: Torre Altura Libertador, Lofts Altura Villa Crespo.
+- **Brasa Bianchi** (@brasabianchi) — restaurante, San Isidro, fundada en 2017. Restaurante de fuegos de la chef Lucía Bianchi. Reservas con 2 meses de espera. Reputación 4.1/5: Comida espectacular; denuncias laborales en 2025. CEO: Lucía Bianchi (@lubianchi.cocina). 13 empleados en Keepsy de 35. Productos: Menú de pasos 'Ceniza', Provoleta ahumada, Brunch de domingos.
+- **Forja Nutrition** (@forja.nutrition) — suplementos, Mar del Plata, fundada en 2021. Suplementos deportivos 'hechos en Argentina'. Reputación 2.9/5: Lote clausurado por ANMAT. Fans leales igual. CEO: Ezequiel Weber (@ezeweber.fit). 3 empleados en Keepsy de 25. Productos: Whey Forja Dulce de Leche, Pre-entreno Volcán, Creatina Pura.
+- **Trama** (@trama.ropa) — moda, Palermo, CABA, fundada en 2012. Marca de ropa urbana con locales en shoppings. Cara: Abril Rossi. Reputación 3.2/5: Diseños lindos; acusada de copiarle a Sasha Moreau. CEO: Andrea Cardozo (@cardozo.andrea). 2 empleados en Keepsy de 80. Productos: Colección Invierno 'Niebla', Campera puffer Trama Oversize, Jeans Barrio.
+- **Nébula Esports** (@nebula.gg) — esports, Belgrano, CABA, fundada en 2020. Club de esports con equipos de Valorant, LoL y FIFA. Reputación 3.8/5: Referente en esports femenino. CEO: Ámbar Kim (@ambarkim). 3 empleados en Keepsy de 18. Productos: Camiseta oficial 2027, Bootcamp Nébula Academy.
+- **Mate&Code** (@mateandcode) — software factory, Córdoba, fundada en 2014. Software factory que exporta servicios a USA y Europa. Reputación 3.9/5: Buen ambiente, sueldos en dólares, pero crunch en cada entrega. CEO: Victoria Esposito (@soyvictoriaesp). 3 empleados en Keepsy de 150. Productos: Bootcamp Junior gratuito, Mate&Code Cloud.
+- **Club Atlético Ribera** (@clubribera) — club de fútbol, Rosario, fundada en 1911. Club de fútbol de primera división con 110 años de historia. Reputación 3.5/5: Hinchada fiel, dirigencia polémica. CEO: Lisandro Paz (@lichapaz10). 1 empleados en Keepsy de 200. Productos: Camiseta Centenario, Socio Digital Ribera.
+- **Café Órbita** (@cafeorbita) — cafetería de especialidad, Villa Crespo, CABA, fundada en 2018. Cadena de cafeterías de especialidad con tostadero propio. Reputación 4.4/5: La favorita de los que trabajan remoto. CEO: Sergio Ferrari (@sergio.ferrari54). 10 empleados en Keepsy de 40. Productos: Blend Galaxia, Alfajor de pistacho, Cold brew de lata.
+- **Vía Láctea** (@vialactea.ar) — lácteos, Córdoba, fundada en 1952. Láctea tradicional de Córdoba. Su dulce de leche está en todas las alacenas. Reputación 4.0/5: Marca de confianza; criticada por subir precios por encima de la inflación. CEO: Marta Molina (@martamolina). 2 empleados en Keepsy de 600. Productos: Dulce de leche Repostero, Yogur Proteico Vía+, Leche Larga Vida Familiar.
+- **Rayo Delivery** (@rayo.delivery) — app de delivery, Caballito, CABA, fundada en 2020. App de delivery y mandados. Reputación 2.1/5: Repartidores en conflicto por las tarifas. Envíos rápidos, eso sí. CEO: Laura Rinaldi (@laura.fuego). 4 empleados en Keepsy de 300. Productos: Rayo Plus (envíos gratis), Rayo Farmacia 24h.
+- **Noctámbulo Records** (@noctambulo.records) — sello discográfico, Córdoba, fundada en 2010. Sello de cuarteto y pop. Lanzó a Renata Sosa. Reputación 2.7/5: Contratos leoninos, según varios artistas. CEO: Jazmín Longo (@jazmin.real). 4 empleados en Keepsy de 22. Productos: Gira 'Fernet y Lágrimas', Vinilo edición limitada.
+- **Señal Urbana TV** (@senalurbana) — canal de TV y streaming, Palermo, CABA, fundada en 1989. Canal de TV abierta que se reinventó como streaming. Produce 'Medianoche en Boedo'. Reputación 3.0/5: Buenas series, programas de chimentos tóxicos. CEO: Gonzalo Popescu (@gonzalo_popescu). 19 empleados en Keepsy de 250. Productos: Medianoche en Boedo T3, Fuego Lento T5, Urbana+ (suscripción).
+- **Verde Urbano** (@verdeurbano.vivero) — vivero, Almagro, CABA, fundada en 2016. Vivero de plantas de interior y talleres de huerta. Reputación 4.7/5: Atención impecable. Los dueños son un amor. CEO: Salvador Saab (@salvadorsaab). 4 empleados en Keepsy de 12. Productos: Monstera variegata, Kit huerta de balcón, Taller de kokedamas.
+- **Hospital Privado del Sur** (@hospitaldelsur) — salud, Quilmes, fundada en 1976. Hospital privado de alta complejidad del sur del conurbano. Reputación 3.4/5: Buenos médicos, guardia colapsada. CEO: Ciro Ivanov (@ciro.ivanov). 28 empleados en Keepsy de 400. Productos: Plan de chequeos anuales, Telemedicina 24h.
+- **Colegio Alba** (@colegioalba) — educación, Caballito, CABA, fundada en 1964. Colegio bilingüe de jornada completa. Reputación 3.7/5: Exigente. Los padres del grupo de WhatsApp son otra historia. CEO: Lorena Gentile (@lorenagentile). 14 empleados en Keepsy de 90. Productos: Inscripciones 2027 abiertas, Campamento de 5to año.
+- **Aerolíneas Andes** (@aerolineas.andes) — aerolínea low cost, Mendoza, fundada en 2017. Low cost con vuelos a todo el país y Chile. Reputación 2.6/5: Barata, pero cobra hasta por respirar. Demoras frecuentes. CEO: Constanza Acosta (@constanzaacosta). 7 empleados en Keepsy de 350. Productos: Pasajes desde $19.999, Ruta nueva Mendoza–Florianópolis.
+- **Bodega Luna Alta** (@bodegalunaalta) — bodega, Mendoza, fundada en 1931. Bodega familiar de cuarta generación. Malbec de altura. Reputación 4.5/5: Premiada internacionalmente. CEO: Hernán Sánchez (@hernansanchez260). 6 empleados en Keepsy de 70. Productos: Malbec Luna Alta Reserva, Espumante Eclipse, Visitas con almuerzo.
+- **Pixel Forge Games** (@pixelforge.games) — estudio de videojuegos, La Plata, fundada en 2015. Estudio indie. Su juego 'Pampa Noir' ganó premios en festivales. Reputación 4.2/5: Comunidad muy fan; crunch en los lanzamientos. CEO: Mía Murphy (@mia_ok). 10 empleados en Keepsy de 45. Productos: Pampa Noir 2 (preventa), DLC 'La Cumbre'.
+- **Taller Mecánico Ponce Hnos.** (@ponce.hnos) — taller mecánico, Lanús, fundada en 1984. Taller familiar de barrio. 'Si no lo arreglamos, no se cobra'. Reputación 4.6/5: Honestos, lentos, imprescindibles. CEO: Inés Murphy (@ines.luz). 11 empleados en Keepsy de 8. Productos: Service completo, Revisión pre-VTV.
+- **Glow Lab** (@glowlab.skin) — cosmética, Palermo, CABA, fundada en 2022. Skincare 'clean' de Paloma Lombardi. Reputación 2.8/5: Packaging divino, precios inflados y dudas sobre los resultados. CEO: Paloma Lombardi (@palomalombardi). 18 empleados en Keepsy de 20. Productos: Sérum Rocío, Protector Solar Brisa FPS 50, Kit Glow de 3 pasos.
+
+## Vínculos por tipo
+
+- amigos: 1546
+- compañeros_trabajo: 542
+- fan: 486
+- mejores_amigos: 483
+- jefe: 168
+- padre: 165
+- madre: 165
+- hermanos: 117
+- tio: 117
+- casados: 96
+- suegra: 78
+- hater: 75
+- abuela: 67
+- abuelo: 64
+- ex_pareja: 51
+- enemigos: 47
+- se_odian: 45
+- crush: 44
+- vecinos: 39
+- primos: 35
+- mentor: 31
+- rivales: 26
+- novios: 24
+- amantes: 8
+- sospecha: 4
+
+## Dramas destacados
+
+- rivales: Victoria Levy (@victoria.levy) ↔ Claudio Mansilla (@claudio_mansilla) — disputa por un perro tras una separación
+- enemigos: Benjamín Ojeda (@benjamin_ojeda) ↔ Mariano Flores (@mariano_ar) — pelea eterna por una deuda de $40.000 que Benjamín jura que pagó
+- enemigos: Luciano Ponce (@luciponce) ↔ Tomás Figueroa (@tomas.chill) — Tomás le ganó el puesto a Luciano y Luciano cree que fue por acomodo
+- se_odian: Valentín Saab (@saab.valentin) ↔ Lisandro Bustos (@lisandro.real) — Valentín cree que Lisandro le hizo trabajo de brujería
+- se_odian: Inés Álvarez (@alvarez.ines) ↔ Joaquín Kelly (@joaquinkelly841) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- enemigos: Maximiliano Dubois (@maximiliano_dubois) ↔ Candela Navarro (@candelanavarro896) — Maximiliano filtró capturas de un grupo y Candela nunca lo perdonó
+- se_odian: Marcos Cáceres (@marccaceres) ↔ Marcelo Romero (@marceloromero624) — Marcelo le robó la novia a Marcos en 2019
+- enemigos: Renzo Navarro (@renzo_ar) ↔ Magdalena Marino (@soymagdalenamar) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- rivales: Milagros Khoury (@milagros.mate) ↔ Cami Godoy (@cami.real) — Cami le ganó el puesto a Milagros y Milagros cree que fue por acomodo
+- se_odian: Ciro Ivanov (@ciro.ivanov) ↔ Silvia Benítez (@silvia.nube) — Silvia se quedó con la herencia del abuelo
+- rivales: Mariano Gentile (@gentile.mariano) ↔ Andrea Tanaka (@soyandreatan) — Mariano cree que Andrea le hizo trabajo de brujería
+- enemigos: Andrés Álvarez (@soyandresalv) ↔ Thiago Caruso (@thiago_caruso) — Thiago le dejó de seguir a Andrés el día de su cumpleaños
+- enemigos: Mateo Arias (@mateo_arias) ↔ Daniel Santos (@santos.daniel) — Mateo habló mal de Daniel en un podcast
+- rivales: Diego Molina (@soydiegomol) ↔ Beatriz Santos (@beatsantos) — Beatriz le dejó de seguir a Diego el día de su cumpleaños
+- enemigos: Tobías Kelly (@tobikelly) ↔ Oscar Longo (@oscarlongo) — Oscar se quedó con la herencia del abuelo
+- enemigos: Claudio Mansilla (@claudio_mansilla) ↔ Sasha Moreau (@sasha.moreau) — Sasha le copió el emprendimiento a Claudio punto por punto
+- enemigos: Guadalupe Durand (@guadalupe.durand09) ↔ Hugo Ramírez (@hugo.ramirez10) — Guadalupe cree que Hugo le hizo trabajo de brujería
+- enemigos: Josefina Laurent (@josefina.real) ↔ Juana Becker (@juanabecker) — pelea eterna por una deuda de $40.000 que Josefina jura que pagó
+- enemigos: Thiago Ledesma (@soythiagoled) ↔ Antonella Oliveira (@antonella.pampa) — Thiago cree que Antonella le hizo trabajo de brujería
+- rivales: Maximiliano Souza (@maximiliano.souza) ↔ Héctor Cáceres (@hector_caceres) — Maximiliano le contó un secreto de Héctor a toda la familia
+- enemigos: Ximena Álvarez (@ximena.alvarez) ↔ Lorena Ricci (@lorena.ricci95) — Ximena y Lorena se pelearon en un partido de fútbol 5 y terminó en comisaría
+- enemigos: Oscar Leone (@oscar.oficial) ↔ Salvador Mancini (@salvadormancini268) — Oscar filtró capturas de un grupo y Salvador nunca lo perdonó
+- enemigos: Bianca Popescu (@biancapopescu228) ↔ Ricardo Montenegro (@rmontenegro) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- rivales: Luz Carrizo (@soyluzcar) ↔ Rocío Dubois (@rocio_dubois) — disputa por un perro tras una separación
+- rivales: Catalina Ríos (@catalina.vibes) ↔ Lucas Benítez (@lucasbenitez898) — Catalina le contó un secreto de Lucas a toda la familia
+- enemigos: Benjamín Peralta (@benjamin_peralta) ↔ Lorena Gentile (@lorenagentile) — Lorena le copió el emprendimiento a Benjamín punto por punto
+- rivales: María Petit (@maria.luz) ↔ Victoria Schmidt (@victoria.schmidt98) — Victoria le ganó el puesto a María y María cree que fue por acomodo
+- rivales: Celeste Park (@celepark) ↔ Antonella Dubois (@antodubois) — Antonella le ganó el puesto a Celeste y Celeste cree que fue por acomodo
+- enemigos: Andrea Costa (@andrea.costa) ↔ Marcelo Godoy (@marcelo.godoy49) — Andrea denunció a Marcelo por ruidos molestos 14 veces
+- enemigos: Emiliano Friedman (@emiliano.friedman) ↔ Norberto Moreau (@norbmoreau) — Emiliano filtró capturas de un grupo y Norberto nunca lo perdonó
+- rivales: Martín Kowalski (@martinkowalski.dev) ↔ Gael Vargas (@gael.vargas11) — Martín le contó un secreto de Gael a toda la familia
+- enemigos: Valentín Saab (@saab.valentin) ↔ Gabriela Souza (@gabrielasouza) — disputa por un perro tras una separación
+- enemigos: Josefina Gentile (@josefinagentile846) ↔ Ignacio Arias (@ignacioxx) — Josefina le arruinó el casamiento a Ignacio con un discurso borracho
+- enemigos: Beatriz González (@beatriz.real) ↔ Roberto Tanaka (@roberto.tanaka92) — Beatriz le arruinó el casamiento a Roberto con un discurso borracho
+- se_odian: Ailén Domínguez (@ailen.dominguez) ↔ Jazmín Colombo (@jazmincolombo157) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- rivales: Silvia Galli (@soysilviagal) ↔ Lautaro Martini (@lautaromartini447) — Silvia habló mal de Lautaro en un podcast
+- rivales: Ámbar Kim (@ambarkim) ↔ Damián Greco (@greco.damian) — Damián le dejó de seguir a Ámbar el día de su cumpleaños
+- enemigos: Ámbar Ojeda (@ambaojeda) ↔ Paula Rodríguez (@rodriguez.paula) — Paula se quedó con la herencia del abuelo
+- enemigos: Julieta Santos (@julieta.santos02) ↔ Daniela Benítez (@daniela.benitez) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- enemigos: Maximiliano Moreau (@maximiliano.ok) ↔ Octavio Navarro (@octavionavarro647) — Octavio le copió el emprendimiento a Maximiliano punto por punto
+- se_odian: Lola Ponce (@soylolapon) ↔ Maximiliano Ivanov (@ivanov.maximiliano) — Maximiliano le robó la novia a Lola en 2019
+- enemigos: Lorena Gentile (@lorenagentile) ↔ Sasha Ortiz (@sasha.vibes) — Sasha le ganó el puesto a Lorena y Lorena cree que fue por acomodo
+- se_odian: Manuel Flores (@manuflores) ↔ Luciano Flores (@luciano.sur) — Luciano le dejó de seguir a Manuel el día de su cumpleaños
+- rivales: Marta Ortiz (@marta_ortiz) ↔ Gastón Cardozo (@gaston_ok) — pelea eterna por una deuda de $40.000 que Marta jura que pagó
+- se_odian: Bruno Galli (@brunoplays) ↔ Simón Costa (@simon.costa) — Bruno le arruinó el casamiento a Simón con un discurso borracho
+- enemigos: Tamara Popescu (@tamara.popescu) ↔ Mateo Arias (@mateo_arias) — Tamara le contó un secreto de Mateo a toda la familia
+- rivales: Andrea Tanaka (@soyandreatan) ↔ Isabella Álvarez (@isabellaalvarez) — Andrea cree que Isabella le hizo trabajo de brujería
+- enemigos: Octavio Lombardi (@soyoctaviolom) ↔ Salvador Mancini (@salvadormancini268) — Salvador se quedó con la herencia del abuelo
+- se_odian: Sofía Ruiz (@ruiz.sofia) ↔ Renata Sosa (@renatasosa) — Sofía y Renata se pelearon en un partido de fútbol 5 y terminó en comisaría
+- enemigos: Federico Haddad (@fedehaddad) ↔ Salvador Kim (@salvkim) — Salvador le robó la novia a Federico en 2019
+- se_odian: Beatriz Santos (@beatsantos) ↔ Pilar Núñez (@pilar.vibes) — Beatriz denunció a Pilar por ruidos molestos 14 veces
+- enemigos: Pablo Romano (@pablo.fuego) ↔ Camila Levy (@levy.camila) — Camila le robó la novia a Pablo en 2019
+- rivales: Sebastián Gentile (@gentile.sebastian) ↔ Mariana Saab (@mariana.sur) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- enemigos: Maximiliano Ivanov (@ivanov.maximiliano) ↔ Iván Tanaka (@tanaka.ivan) — Maximiliano cree que Iván le hizo trabajo de brujería
+- enemigos: Martín Domínguez (@martindominguez) ↔ María Petit (@maria.luz) — pelea eterna por una deuda de $40.000 que Martín jura que pagó
+- rivales: Abril Kim (@abril.kim94) ↔ Iván Ivanov (@ivan.ivanov.dj) — Abril le contó un secreto de Iván a toda la familia
+- enemigos: Micaela Gentile (@micaela.gentile73) ↔ Liliana Luna (@liliana_luna) — Micaela y Liliana se pelearon en un partido de fútbol 5 y terminó en comisaría
+- rivales: Silvia Nakamura (@silvia_nakamura) ↔ Josefina Gentile (@josefinagentile846) — Silvia y Josefina se pelearon en un partido de fútbol 5 y terminó en comisaría
+- rivales: Mariano Mansilla (@mariano_mansilla) ↔ Ezequiel Weber (@ezeweber.fit) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- rivales: Lola Haddad (@lola.haddad00) ↔ Jeremías Rinaldi (@soyjeremiasrin) — pelea eterna por una deuda de $40.000 que Lola jura que pagó
+- se_odian: Pablo Bianchi (@soypablobia) ↔ Roberto Tanaka (@roberto.tanaka92) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- rivales: Ignacio Friedman (@friedman.ignacio) ↔ Eduardo Arias (@eduaarias) — Ignacio habló mal de Eduardo en un podcast
+- enemigos: Rocío Giménez (@rociogimenez) ↔ Marta Molina (@martamolina) — Marta le robó la novia a Rocío en 2019
+- enemigos: Silvia Nakamura (@silvia_nakamura) ↔ Milagros Colombo (@colombo.milagros) — Silvia le contó un secreto de Milagros a toda la familia
+- se_odian: Santiago Wagner (@santiagowagner47) ↔ Benjamín Luna (@benjluna) — Benjamín le dejó de seguir a Santiago el día de su cumpleaños
+- enemigos: Mariano Goldberg (@mariano.real) ↔ Beatriz Santos (@beatsantos) — Mariano denunció a Beatriz por ruidos molestos 14 veces
+- enemigos: Renzo Navarro (@renzo_ar) ↔ Agustina Katz (@agustinakatz) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- rivales: Andrea Costa (@andrea.costa) ↔ Milagros Álvarez (@milagros.alvarez91) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- se_odian: Patricio Cardozo (@patricio.cardozo78) ↔ Joaquín Friedman (@joaquin_friedman) — Patricio habló mal de Joaquín en un podcast
+- enemigos: Constanza Lefebvre (@constanzalefebvre) ↔ Iván Cabrera (@ivancabrera606) — Constanza filtró capturas de un grupo y Iván nunca lo perdonó
+- enemigos: Inés Álvarez (@alvarez.ines) ↔ Norberto Navarro (@norberto.pampa) — pelea eterna por una deuda de $40.000 que Inés jura que pagó
+- enemigos: Mónica Haddad (@monica.chill) ↔ Florencia Ferrari (@ferrari.florencia) — rivalidad desde el secundario que nadie recuerda cómo empezó
+- enemigos: Paula Nasser (@paula_nasser) ↔ Norberto Giménez (@norberto_gimenez) — Paula cree que Norberto le hizo trabajo de brujería
+- rivales: Lara Gallo (@laragallo) ↔ Lautaro Martini (@lautaromartini447) — Lara le contó un secreto de Lautaro a toda la familia
+- enemigos: Alex Tanaka (@alextanaka) ↔ Hernán Castillo (@hernancastillo.periodista) — disputa por un perro tras una separación
+- se_odian: Martín Domínguez (@martindominguez) ↔ Malena Romano (@malena.sur) — Malena le robó la novia a Martín en 2019
+- enemigos: Patricia Goldberg (@soypatriciagol) ↔ Natalia Goldberg (@nataliaxx) — Patricia cree que Natalia le hizo trabajo de brujería
+- se_odian: Camila Vázquez (@camila.mate) ↔ Tamara Colombo (@tamara_colombo) — Camila denunció a Tamara por ruidos molestos 14 veces
+- rivales: Nina Cardozo (@ninacardozo316) ↔ Sergio Ricci (@sergricci) — Nina cree que Sergio le hizo trabajo de brujería
+- enemigos: Ciro Carrizo (@cirocarrizo592) ↔ Rubén Caruso (@ruben.caruso) — pelea eterna por una deuda de $40.000 que Ciro jura que pagó
+- se_odian: Vanesa Ivanov (@vanesaivanov986) ↔ Natalia Ivanov (@natalia.chill) — la herencia de la abuela
+- se_odian: Vanesa Ivanov (@vanesaivanov986) ↔ Candela Ivanov (@candivanov) — la herencia de la abuela
+- se_odian: Patricio Santos (@patriciosantos) ↔ Manuel Santos (@manusantos) — la herencia de la abuela
+- se_odian: Manuel Santos (@manusantos) ↔ Malena Santos (@malesantos) — la herencia de la abuela
+- se_odian: Martín Moreau (@martinmoreau318) ↔ Vicente Moreau (@soyvicentemor) — la herencia de la abuela
+- se_odian: Maximiliano Moreau (@maximilianomoreau) ↔ Emilia Moreau (@emiliamoreau110) — la herencia de la abuela
+- se_odian: Lara Gallo (@laragallo) ↔ Damián Gallo (@damiangallo726) — la herencia de la abuela
+- se_odian: Elena Godoy (@godoy.elena) ↔ Vera Godoy (@vera_godoy) — la herencia de la abuela
+- se_odian: Elena Godoy (@godoy.elena) ↔ Cami Godoy (@cami.real) — la herencia de la abuela
+- se_odian: Gael Vargas (@gael.vargas11) ↔ Emilia Vargas (@vargas.emilia) — la herencia de la abuela
+- se_odian: Iván Tanaka (@tanaka.ivan) ↔ Osvaldo Tanaka (@osvaldo.tanaka) — la herencia de la abuela
+- se_odian: Daniela Benítez (@daniela.benitez) ↔ Florencia Benítez (@florencia.benitez) — la herencia de la abuela
+- se_odian: Roberto Popescu (@roberto_ok) ↔ Morena Popescu (@morena.popescu93) — la herencia de la abuela
+- se_odian: Bianca Popescu (@biancapopescu228) ↔ Morena Popescu (@morena.popescu93) — la herencia de la abuela
+- se_odian: Nina Cardozo (@ninacardozo316) ↔ Gastón Cardozo (@gaston_ok) — la herencia de la abuela
+- se_odian: Salvador Mancini (@salvadormancini268) ↔ Olivia Mancini (@oliviamancini964) — la herencia de la abuela
+- se_odian: Victoria Figueroa (@victoriafigueroa) ↔ Constanza Figueroa (@constanza_figueroa) — la herencia de la abuela
+- se_odian: Ámbar Santos (@ambar.santos) ↔ Luz Santos (@luzsantos325) — la herencia de la abuela
+- se_odian: Damián Friedman (@friedman.damian) ↔ Ignacio Friedman (@friedman.ignacio) — la herencia de la abuela
+- se_odian: Renzo Leone (@renzoleone) ↔ Zoe Leone (@soyzoeleo) — la herencia de la abuela
+- se_odian: Andy Saab (@saab.andy) ↔ Patricio Saab (@soypatriciosaa) — la herencia de la abuela
+- se_odian: Liliana Benítez (@liliana.benitez) ↔ Cristian Benítez (@crisbenitez) — la herencia de la abuela
+- se_odian: Cristian Benítez (@crisbenitez) ↔ Verónica Benítez (@benitez.veronica) — la herencia de la abuela
+- se_odian: Pilar Rinaldi (@pilarinaldi) ↔ Daniela Rinaldi (@soydanielarin) — la herencia de la abuela
+- se_odian: Camila Martini (@camila.oficial) ↔ Juana Martini (@juana.vibes) — la herencia de la abuela
+- se_odian: María Giménez (@gimenez.maria) ↔ Norberto Giménez (@norberto_gimenez) — la herencia de la abuela
+- se_odian: Isabella Gentile (@isabella.gentile08) ↔ Raúl Gentile (@raul.gentile) — la herencia de la abuela
+- amantes: Pilar Núñez (@pilanunez) ↔ Damián Dubois (@soydamiandub) — relación secreta; nadie sabe... por ahora
+- sospecha: Andrés Álvarez (@soyandresalv) ↔ Damián Dubois (@soydamiandub) — Andrés sospecha de Damián
+- amantes: Florencia Benítez (@florencia.benitez) ↔ Tamara Colombo (@tamara_colombo) — relación secreta; nadie sabe... por ahora
+- amantes: Benjamín Ojeda (@benjamin_ojeda) ↔ Bruno Martínez (@bruno.martinez89) — relación secreta; nadie sabe... por ahora
+- amantes: Ámbar Castro (@ambar.castro) ↔ Victoria Schmidt (@victoria.schmidt98) — relación secreta; nadie sabe... por ahora
+- amantes: Fernando Ponce (@fernando.ponce53) ↔ Esteban Gentile (@gentile.esteban) — relación secreta; nadie sabe... por ahora
+- sospecha: Ursula Fernández (@ursula_fernandez) ↔ Esteban Gentile (@gentile.esteban) — Ursula sospecha de Esteban
+- amantes: Florencia Núñez (@florencia.mate) ↔ Bianca Nasser (@biancanasser979) — relación secreta; nadie sabe... por ahora
+- sospecha: Mariana Ivanov (@marianaivanov) ↔ Bianca Nasser (@biancanasser979) — Mariana sospecha de Bianca
+- amantes: Vicente Domínguez (@vicente.real) ↔ Salvador Martini (@salvador.chill) — relación secreta; nadie sabe... por ahora
+- sospecha: Luz Santos (@luzsantos325) ↔ Salvador Martini (@salvador.chill) — Luz sospecha de Salvador
+- amantes: Valentina Ferraro (@valeferraro) ↔ Tomás Reyes (@tomasreyes.ok) — las fotos de Punta del Este. Lo niegan en público.
+- se_odian: Lucía Bianchi (@lubianchi.cocina) ↔ Valentina Ferraro (@valeferraro) — Lucía sabe. Se cruzaron en los Martín Fierro y no se miraron.
+- enemigos: Bruno Galli (@brunoplays) ↔ Ámbar Kim (@ambarkim) — el torneo amañado de 2024; se tiran indirectas en cada stream
+- enemigos: Dante Ojeda (@dante.ojeda) ↔ Norma Fontana (@abuela.norma) — Dante dijo que la abuela era 'un producto armado' y medio país lo odió
+- rivales: Dante Ojeda (@dante.ojeda) ↔ Hernán Castillo (@hernancastillo.periodista) — se pelearon al aire en 2019 y siguen
+- enemigos: Hernán Castillo (@hernancastillo.periodista) ↔ Ricardo Montenegro (@rmontenegro) — Hernán destapó lo de los edificios; Montenegro lo demandó
+- se_odian: Abril Rossi (@abrilrossi.moda) ↔ Paloma Lombardi (@palomalombardi) — la pelea en la gala de Trama
+- rivales: Sasha Moreau (@sasha.moreau) ↔ Abril Rossi (@abrilrossi.moda) — Abril es la cara de la marca que le copió el diseño
+- rivales: Camila Nakamura (@caminakamura) ↔ Ricardo Montenegro (@rmontenegro) — Montenegro quiso comprar Pampa Pay y ella le cortó el teléfono
+- enemigos: Federico Haddad (@fedehaddad) ↔ Dante Ojeda (@dante.ojeda) — Federico lo imita en su especial y Dante lo demandó
+- enemigos: Graciela Medina (@gracemedina.oficial) ↔ Ricardo Montenegro (@rmontenegro) — ella frenó una torre de Altura en La Plata
+- se_odian: Renata Sosa (@renatasosa) ↔ Federico Haddad (@fedehaddad) — el chiste sobre los cordobeses

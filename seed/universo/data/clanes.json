@@ -1,0 +1,882 @@
+[
+ {
+  "apellido": "Ferrari",
+  "abuelos": [
+   21,
+   22
+  ],
+  "ramas": [
+   {
+    "hijo": 23,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 24,
+    "pareja": 25,
+    "nietos": [
+     26
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Ivanov",
+  "abuelos": [
+   27,
+   28
+  ],
+  "ramas": [
+   {
+    "hijo": 29,
+    "pareja": 32,
+    "nietos": []
+   },
+   {
+    "hijo": 30,
+    "pareja": 33,
+    "nietos": []
+   },
+   {
+    "hijo": 31,
+    "pareja": null,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Santos",
+  "abuelos": [
+   34,
+   35
+  ],
+  "ramas": [
+   {
+    "hijo": 36,
+    "pareja": 39,
+    "nietos": [
+     40
+    ]
+   },
+   {
+    "hijo": 37,
+    "pareja": 41,
+    "nietos": [
+     42
+    ]
+   },
+   {
+    "hijo": 38,
+    "pareja": 43,
+    "nietos": [
+     44
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Moreau",
+  "abuelos": [
+   45,
+   46
+  ],
+  "ramas": [
+   {
+    "hijo": 47,
+    "pareja": 50,
+    "nietos": []
+   },
+   {
+    "hijo": 48,
+    "pareja": 51,
+    "nietos": [
+     52,
+     53
+    ]
+   },
+   {
+    "hijo": 49,
+    "pareja": null,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Navarro",
+  "abuelos": [
+   54,
+   55
+  ],
+  "ramas": [
+   {
+    "hijo": 56,
+    "pareja": 60,
+    "nietos": []
+   },
+   {
+    "hijo": 57,
+    "pareja": 61,
+    "nietos": [
+     62
+    ]
+   },
+   {
+    "hijo": 58,
+    "pareja": 63,
+    "nietos": []
+   },
+   {
+    "hijo": 59,
+    "pareja": 64,
+    "nietos": [
+     65
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Gallo",
+  "abuelos": [
+   66,
+   67
+  ],
+  "ramas": [
+   {
+    "hijo": 68,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 69,
+    "pareja": 71,
+    "nietos": [
+     72
+    ]
+   },
+   {
+    "hijo": 70,
+    "pareja": 73,
+    "nietos": [
+     74,
+     75
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Godoy",
+  "abuelos": [
+   76,
+   77
+  ],
+  "ramas": [
+   {
+    "hijo": 78,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 79,
+    "pareja": 81,
+    "nietos": [
+     82
+    ]
+   },
+   {
+    "hijo": 80,
+    "pareja": 83,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Martini",
+  "abuelos": [
+   84,
+   85
+  ],
+  "ramas": [
+   {
+    "hijo": 86,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 87,
+    "pareja": 88,
+    "nietos": [
+     89,
+     90
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Gentile",
+  "abuelos": [
+   91,
+   92
+  ],
+  "ramas": [
+   {
+    "hijo": 93,
+    "pareja": 96,
+    "nietos": []
+   },
+   {
+    "hijo": 94,
+    "pareja": 97,
+    "nietos": [
+     98,
+     99
+    ]
+   },
+   {
+    "hijo": 95,
+    "pareja": 100,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Popescu",
+  "abuelos": [
+   101,
+   102
+  ],
+  "ramas": [
+   {
+    "hijo": 103,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 104,
+    "pareja": 107,
+    "nietos": [
+     108
+    ]
+   },
+   {
+    "hijo": 105,
+    "pareja": 109,
+    "nietos": [
+     110
+    ]
+   },
+   {
+    "hijo": 106,
+    "pareja": 111,
+    "nietos": [
+     112
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Cáceres",
+  "abuelos": [
+   113,
+   114
+  ],
+  "ramas": [
+   {
+    "hijo": 115,
+    "pareja": 117,
+    "nietos": []
+   },
+   {
+    "hijo": 116,
+    "pareja": 118,
+    "nietos": [
+     119
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Ferraro",
+  "abuelos": [
+   120,
+   121
+  ],
+  "ramas": [
+   {
+    "hijo": 122,
+    "pareja": 124,
+    "nietos": []
+   },
+   {
+    "hijo": 123,
+    "pareja": 125,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Dubois",
+  "abuelos": [
+   126,
+   127
+  ],
+  "ramas": [
+   {
+    "hijo": 128,
+    "pareja": 131,
+    "nietos": [
+     132
+    ]
+   },
+   {
+    "hijo": 129,
+    "pareja": 133,
+    "nietos": [
+     134,
+     135
+    ]
+   },
+   {
+    "hijo": 130,
+    "pareja": 136,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Benítez",
+  "abuelos": [
+   137,
+   138
+  ],
+  "ramas": [
+   {
+    "hijo": 139,
+    "pareja": 141,
+    "nietos": []
+   },
+   {
+    "hijo": 140,
+    "pareja": 142,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Ivanov",
+  "abuelos": [
+   143,
+   144
+  ],
+  "ramas": [
+   {
+    "hijo": 145,
+    "pareja": 147,
+    "nietos": [
+     148
+    ]
+   },
+   {
+    "hijo": 146,
+    "pareja": 149,
+    "nietos": [
+     150,
+     151,
+     152
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Dubois",
+  "abuelos": [
+   153,
+   154
+  ],
+  "ramas": [
+   {
+    "hijo": 155,
+    "pareja": 157,
+    "nietos": [
+     158
+    ]
+   },
+   {
+    "hijo": 156,
+    "pareja": 159,
+    "nietos": [
+     160,
+     161
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Ricci",
+  "abuelos": [
+   162,
+   163
+  ],
+  "ramas": [
+   {
+    "hijo": 164,
+    "pareja": 167,
+    "nietos": []
+   },
+   {
+    "hijo": 165,
+    "pareja": 168,
+    "nietos": [
+     169
+    ]
+   },
+   {
+    "hijo": 166,
+    "pareja": 170,
+    "nietos": [
+     171
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Goldberg",
+  "abuelos": [
+   172,
+   173
+  ],
+  "ramas": [
+   {
+    "hijo": 174,
+    "pareja": 176,
+    "nietos": []
+   },
+   {
+    "hijo": 175,
+    "pareja": 177,
+    "nietos": [
+     178,
+     179
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Popescu",
+  "abuelos": [
+   180,
+   181
+  ],
+  "ramas": [
+   {
+    "hijo": 182,
+    "pareja": 185,
+    "nietos": []
+   },
+   {
+    "hijo": 183,
+    "pareja": 186,
+    "nietos": []
+   },
+   {
+    "hijo": 184,
+    "pareja": 187,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Cardozo",
+  "abuelos": [
+   188,
+   189
+  ],
+  "ramas": [
+   {
+    "hijo": 190,
+    "pareja": 192,
+    "nietos": [
+     193,
+     194
+    ]
+   },
+   {
+    "hijo": 191,
+    "pareja": 195,
+    "nietos": [
+     196
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Flores",
+  "abuelos": [
+   197,
+   198
+  ],
+  "ramas": [
+   {
+    "hijo": 199,
+    "pareja": 201,
+    "nietos": [
+     202
+    ]
+   },
+   {
+    "hijo": 200,
+    "pareja": 203,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Mancini",
+  "abuelos": [
+   204,
+   205
+  ],
+  "ramas": [
+   {
+    "hijo": 206,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 207,
+    "pareja": 210,
+    "nietos": []
+   },
+   {
+    "hijo": 208,
+    "pareja": 211,
+    "nietos": [
+     212
+    ]
+   },
+   {
+    "hijo": 209,
+    "pareja": 213,
+    "nietos": [
+     214,
+     215,
+     216
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Santos",
+  "abuelos": [
+   217,
+   218
+  ],
+  "ramas": [
+   {
+    "hijo": 219,
+    "pareja": 222,
+    "nietos": []
+   },
+   {
+    "hijo": 220,
+    "pareja": 223,
+    "nietos": []
+   },
+   {
+    "hijo": 221,
+    "pareja": 224,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Friedman",
+  "abuelos": [
+   225,
+   226
+  ],
+  "ramas": [
+   {
+    "hijo": 227,
+    "pareja": 230,
+    "nietos": []
+   },
+   {
+    "hijo": 228,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 229,
+    "pareja": null,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Leone",
+  "abuelos": [
+   231,
+   232
+  ],
+  "ramas": [
+   {
+    "hijo": 233,
+    "pareja": 236,
+    "nietos": [
+     237,
+     238
+    ]
+   },
+   {
+    "hijo": 234,
+    "pareja": 239,
+    "nietos": [
+     240,
+     241
+    ]
+   },
+   {
+    "hijo": 235,
+    "pareja": 242,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Cabrera",
+  "abuelos": [
+   243,
+   244
+  ],
+  "ramas": [
+   {
+    "hijo": 245,
+    "pareja": 247,
+    "nietos": [
+     248,
+     249
+    ]
+   },
+   {
+    "hijo": 246,
+    "pareja": 250,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Saab",
+  "abuelos": [
+   251,
+   252
+  ],
+  "ramas": [
+   {
+    "hijo": 253,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 254,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 255,
+    "pareja": 257,
+    "nietos": [
+     258
+    ]
+   },
+   {
+    "hijo": 256,
+    "pareja": null,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Benítez",
+  "abuelos": [
+   259,
+   260
+  ],
+  "ramas": [
+   {
+    "hijo": 261,
+    "pareja": 265,
+    "nietos": [
+     266
+    ]
+   },
+   {
+    "hijo": 262,
+    "pareja": 267,
+    "nietos": [
+     268,
+     269
+    ]
+   },
+   {
+    "hijo": 263,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 264,
+    "pareja": 270,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Martini",
+  "abuelos": [
+   271,
+   272
+  ],
+  "ramas": [
+   {
+    "hijo": 273,
+    "pareja": 276,
+    "nietos": [
+     277
+    ]
+   },
+   {
+    "hijo": 274,
+    "pareja": 278,
+    "nietos": []
+   },
+   {
+    "hijo": 275,
+    "pareja": 279,
+    "nietos": [
+     280,
+     281
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Giménez",
+  "abuelos": [
+   282,
+   283
+  ],
+  "ramas": [
+   {
+    "hijo": 284,
+    "pareja": 286,
+    "nietos": [
+     287,
+     288
+    ]
+   },
+   {
+    "hijo": 285,
+    "pareja": 289,
+    "nietos": [
+     290
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Ponce",
+  "abuelos": [
+   291,
+   292
+  ],
+  "ramas": [
+   {
+    "hijo": 293,
+    "pareja": 295,
+    "nietos": [
+     296
+    ]
+   },
+   {
+    "hijo": 294,
+    "pareja": 297,
+    "nietos": [
+     298
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Lombardi",
+  "abuelos": [
+   299,
+   300
+  ],
+  "ramas": [
+   {
+    "hijo": 301,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 302,
+    "pareja": 303,
+    "nietos": []
+   }
+  ]
+ },
+ {
+  "apellido": "Álvarez",
+  "abuelos": [
+   304,
+   305
+  ],
+  "ramas": [
+   {
+    "hijo": 306,
+    "pareja": 309,
+    "nietos": []
+   },
+   {
+    "hijo": 307,
+    "pareja": null,
+    "nietos": []
+   },
+   {
+    "hijo": 308,
+    "pareja": 310,
+    "nietos": [
+     311
+    ]
+   }
+  ]
+ },
+ {
+  "apellido": "Goldberg",
+  "abuelos": [
+   312,
+   313
+  ],
+  "ramas": [
+   {
+    "hijo": 314,
+    "pareja": 317,
+    "nietos": [
+     318
+    ]
+   },
+   {
+    "hijo": 315,
+    "pareja": 319,
+    "nietos": [
+     320,
+     321
+    ]
+   },
+   {
+    "hijo": 316,
+    "pareja": 322,
+    "nietos": []
+   }
+  ]
+ }
+]
