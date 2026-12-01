@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 
 import src.db.models  # noqa: F401  registra todos los modelos
 from src.config.env import settings
-from src.middlewares.error_middleware import app_error_handler
+from src.middlewares.error_middleware import app_error_handler, unhandled_error_handler
 from src.routers import (
     album_social_router, auth_router, extra_router, media_router, notificacion_router, post_router, repost_router, seguidor_router,
     social_router, story_router, usuario_router,
@@ -24,6 +24,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_exception_handler(AppError, app_error_handler)
+app.add_exception_handler(Exception, unhandled_error_handler)
 
 for r in (auth_router, usuario_router, seguidor_router, social_router, post_router, story_router,
           extra_router, album_social_router, media_router, notificacion_router, repost_router):

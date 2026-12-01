@@ -364,8 +364,8 @@ export function ImageEditor({
   const capaSel = e.capas.find((c) => c.id === sel) ?? null
 
   return (
-    <div className="mx-auto grid w-full max-w-[1000px] gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
-      <div className="flex flex-col items-center gap-3">
+    <div className="mx-auto grid w-full max-w-[1000px] grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
+      <div className="flex min-w-0 flex-col items-center gap-3">
         <div className="flex w-full items-center justify-between gap-2">
           <div className="flex gap-1">
             <IconButton icon="undo" label="Deshacer (Ctrl+Z)" disabled={!hist.pasado.length} onClick={deshacer} />

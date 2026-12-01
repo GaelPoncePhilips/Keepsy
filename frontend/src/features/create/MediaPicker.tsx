@@ -161,7 +161,7 @@ export function MediaPicker({
         }}
       />
     ) : (
-      <div className="fixed inset-0 z-[70] overflow-y-auto bg-surface">
+      <div className="fixed inset-0 z-[70] overflow-x-hidden overflow-y-auto overscroll-contain bg-surface">
         <ImageEditor
           src={editor.src}
           proporciones={proporciones}

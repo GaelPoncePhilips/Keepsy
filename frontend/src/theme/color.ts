@@ -12,13 +12,32 @@ import {
   hexFromArgb,
 } from '@material/material-color-utilities'
 
-/** Rojo de marca (logo y stories de mejores amigos). Tonal Spot da superficies cálidas y tranquilas. */
-export const SEED = '#D12C23'
+/** Color vino de marca. */
+export const SEED = '#8E1B3A'
+/** Acento terciario: rosa empolvado (nada de amarillo/oliva, que es lo que da Tonal Spot por defecto). */
+const TERCIARIO = '#B5788A'
+
 /**
- * Acento terciario: el coral de las stories (#E3746E). Tonal Spot lo ponía en amarillo/oliva (+60° de tono),
- * que chocaba con los rosas de los anillos; así toda la UI queda en la familia rojo → coral → rosa.
+ * Oscuro más profundo y acento vino más fuerte que el generado por HCT (tono 80 = rosa pastel).
+ * Se pisan solo estos roles; el resto sale del esquema.
  */
-const TERCIARIO = '#E3746E'
+const OSCURO: Record<string, string> = {
+  primary: '#C93B62',
+  'on-primary': '#FFFFFF',
+  'primary-container': '#6B1230',
+  'on-primary-container': '#FFD9E2',
+  surface: '#0A0709',
+  background: '#0A0709',
+  'surface-dim': '#0A0709',
+  'surface-bright': '#241B1F',
+  'surface-container-lowest': '#050304',
+  'surface-container-low': '#100B0E',
+  'surface-container': '#151013',
+  'surface-container-high': '#1D1619',
+  'surface-container-highest': '#271E22',
+  'outline-variant': '#3A2C32',
+  'inverse-primary': '#8E1B3A',
+}
 
 export type Tema = 'claro' | 'oscuro' | 'sistema'
 
@@ -43,7 +62,7 @@ function schemeCss(dark: boolean): string {
   const lines: string[] = []
   for (const color of mdc.allColors) {
     const name = color.name.replace(/_/g, '-')
-    lines.push(`--md-sys-color-${name}: ${hexFromArgb(color.getArgb(scheme))};`)
+    lines.push(`--md-sys-color-${name}: ${(dark && OSCURO[name]) || hexFromArgb(color.getArgb(scheme))};`)
   }
   return lines.join('\n')
 }

@@ -121,7 +121,7 @@ export function VideoEditor({ src, onListo, onCancelar }: { src: string; onListo
 
   const seg = (n: number) => `${n.toFixed(1)} s`
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-surface" role="dialog" aria-label="Editar video">
+    <div className="fixed inset-0 z-[70] flex flex-col overflow-x-hidden overflow-y-auto bg-surface" role="dialog" aria-label="Editar video">
       <video
         ref={vid}
         src={src}

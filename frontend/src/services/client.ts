@@ -176,7 +176,13 @@ async function viaFetch<T>(method: HttpMethod, fullPath: string, body: unknown):
   }
   if (res.status === 204) return undefined as T
   const text = await res.text()
-  const data: unknown = text ? JSON.parse(text) : null
+  let data: unknown = null
+  try {
+    data = text ? JSON.parse(text) : null
+  } catch {
+    // Proxy/servidor caído o 500 en texto plano ("Internal Server Error"): no es JSON.
+    throw new ApiError(res.status || 500, { error: 'HttpError', message: res.ok ? 'Respuesta inválida del servidor' : `Error del servidor (${res.status})` })
+  }
   if (!res.ok) throw toApiError(res.status, data)
   return data as T
 }

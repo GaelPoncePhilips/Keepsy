@@ -245,6 +245,13 @@ function Visor({ cola, onCerrar }: { cola: Cola; onCerrar: () => void }) {
       onCerrar()
       return
     }
+    // Deslizar hacia arriba en mi story: abre el detalle de vistas y me gusta sin tapar la foto.
+    if (esMia && dy < -80 && Math.abs(dy) > Math.abs(dx)) {
+      setPausaPress(false)
+      vibrar('tick')
+      setVistasAbiertas('vistas')
+      return
+    }
     if (fuePausa.current) {
       setPausaPress(false)
       return
@@ -374,14 +381,14 @@ function Visor({ cola, onCerrar }: { cola: Cola; onCerrar: () => void }) {
         </div>
         {esMia ? (
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-4 bg-gradient-to-t [&>*]:pointer-events-auto from-black/60 to-transparent px-4 pt-8 pb-[max(12px,env(safe-area-inset-bottom))]">
-            <button type="button" className="type-label-l flex items-center gap-1.5 text-white" onClick={() => setVistasAbiertas('vistas')}>
+            <button type="button" aria-label="Quién la vio" className="type-label-l flex items-center gap-1.5 text-white" onClick={() => setVistasAbiertas('vistas')}>
               <Icon name="visibility" size={20} />
               <VistoPor storyId={story.id} />
             </button>
             {(story.cantidad_likes ?? 0) > 0 && (
-              <button type="button" className="type-label-l flex items-center gap-1.5 text-white" onClick={() => setVistasAbiertas('likes')}>
+              <button type="button" aria-label="A quién le gustó" className="type-label-l flex items-center gap-1.5 text-white" onClick={() => setVistasAbiertas('likes')}>
                 <Icon name="favorite" fill size={20} className="text-[var(--keepsy-rosa)]" />
-                {story.cantidad_likes} Me gusta
+                {story.cantidad_likes}
               </button>
             )}
             <span className="flex-1" />
@@ -453,7 +460,7 @@ function Visor({ cola, onCerrar }: { cola: Cola; onCerrar: () => void }) {
 
 function VistoPor({ storyId }: { storyId: number }) {
   const { data } = useAsync(() => storiesApi.vistasDeStory(storyId), [storyId])
-  return <span>Visto por {data?.length ?? 0}</span>
+  return <span>{data?.length ?? 0}</span>
 }
 
 /** Barra inferior para stories ajenas: responder por mensaje (o con una reacción), me gusta y enviar. */

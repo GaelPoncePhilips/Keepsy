@@ -53,11 +53,11 @@
 
 :root {
   /* Paleta de marca: rojo del logo → coral → rosa */
-  --keepsy-rojo: #d12c23;
-  --keepsy-coral: #e3746e;
-  --keepsy-rosa: #e8a4a1;
-  --keepsy-rosa-claro: #eecac8;
-  --keepsy-rosa-palido: #f5e6e5;
+  --keepsy-rojo: #b3213f;
+  --keepsy-coral: #d4607a;
+  --keepsy-rosa: #e59aab;
+  --keepsy-rosa-claro: #efc4ce;
+  --keepsy-rosa-palido: #f7e4e8;
   /* Mejores amigos (anillo, insignias, lista) */
   --keepsy-amigos: var(--keepsy-rojo);
   /* Anillos de story: sin ver = mezcla rosa/coral; vistas = mezcla de rosas pálidos; mejores amigos = rojo */
@@ -67,8 +67,8 @@
   /* Íconos de la barra inferior sobre el vidrio oscuro */
   --keepsy-nav-icono: var(--keepsy-rosa-claro);
   /* Fondo detrás de la lámina-blob (negro cálido, no azulado) */
-  --keepsy-fondo-blob: #0e0a0a;
-  --keepsy-logo: #a72720;
+  --keepsy-fondo-blob: #060304;
+  --keepsy-logo: #8e1b3a;
   --nav-h: 50px;
   --feed-w: 470px;
   --grid-ratio: 1 / 1;
@@ -79,7 +79,7 @@
   --bar-bg: var(--md-sys-color-surface);
 }
 :root[data-tema='oscuro'] {
-  --keepsy-logo: #d12c23;
+  --keepsy-logo: #c93b62;
   /* En oscuro los rosas pálidos brillarían más que los no vistos: se apagan contra la superficie. */
   --keepsy-story-vista: linear-gradient(
     135deg,
@@ -89,7 +89,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema='claro']) {
-    --keepsy-logo: #d12c23;
+    --keepsy-logo: #c93b62;
     --keepsy-story-vista: linear-gradient(
       135deg,
       color-mix(in srgb, var(--keepsy-rosa-palido) 38%, transparent) 0%,

@@ -4,11 +4,11 @@
  * - Imágenes externas (picsum) → stale-while-revalidate con límite.
  * - API (/api) y videos → siempre red (no se cachean datos del usuario ni rangos de video).
  */
-const VERSION = 'keepsy-v1'
+const VERSION = 'keepsy-v2'
 const SHELL = `${VERSION}-shell`
 const ASSETS = `${VERSION}-assets`
 const IMAGENES = `${VERSION}-img`
-const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/logo.svg', '/icons/icon-192.png', '/icons/icon-512.png']
+const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/logo.png', '/icons/icon-192.png', '/icons/icon-512.png']
 const MAX_IMAGENES = 150
 
 self.addEventListener('install', (event) => {

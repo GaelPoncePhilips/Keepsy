@@ -18,7 +18,7 @@ function Wordmark({ className }: { className?: string }) {
 }
 
 export function Logo({ size = 28 }: { size?: number }) {
-  return <img decoding="async" src="/logo.svg" alt="Keepsy" width={size} height={size} />
+  return <img decoding="async" src="/logo.png" alt="Keepsy" width={size} height={size} />
 }
 
 /**
@@ -54,7 +54,7 @@ function BottomNavClasica() {
             <li key={id} className="flex flex-1 justify-center">
               <button type="button" aria-label={LABELS[id]} aria-current={on ? 'page' : undefined} onClick={() => click(id)} className="flex h-full min-w-12 flex-1 items-center justify-center">
                 {id === 'perfil' ? (
-                  <span className={cn('rounded-full p-[2px]', on ? 'ring-2 ring-on-surface' : '')}>
+                  <span className={cn('flex shrink-0 rounded-full p-[2px]', on ? 'ring-2 ring-on-surface' : '')}>
                     <Avatar username={yo.username} size={24} alt="" />
                   </span>
                 ) : (
@@ -114,7 +114,7 @@ function BottomNavBlob() {
                   )}
                 >
                   {id === 'perfil' ? (
-                    <span className={cn('rounded-full p-[2px]', on ? 'ring-2 ring-on-surface' : '')}>
+                    <span className={cn('flex shrink-0 rounded-full p-[2px]', on ? 'ring-2 ring-on-surface' : '')}>
                       <Avatar username={yo.username} size={24} alt="" />
                     </span>
                   ) : (
@@ -193,7 +193,7 @@ export function SideNav() {
               >
                 <span className="relative flex size-7 shrink-0 items-center justify-center transition-transform spring-spatial-fast group-hover:scale-105">
                   {item.id === 'perfil' ? (
-                    <span className={cn('rounded-full p-[2px]', on && 'ring-2 ring-on-surface')}>
+                    <span className={cn('flex shrink-0 rounded-full p-[2px]', on && 'ring-2 ring-on-surface')}>
                       <Avatar username={yo.username} size={24} alt="" />
                     </span>
                   ) : (
