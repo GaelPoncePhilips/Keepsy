@@ -364,6 +364,13 @@ export function ImageEditor({
   const capaSel = e.capas.find((c) => c.id === sel) ?? null
 
   return (
+    <>
+    {/* Barra superior fija: salir siempre a mano, también bajo la muesca del iPhone */}
+    <div className="sticky top-0 z-20 flex items-center gap-1 border-b border-outline-variant/60 bg-surface px-2 pt-[env(safe-area-inset-top)]">
+      <IconButton icon="close" label="Cancelar" onClick={onCancelar} />
+      <span className="type-title-m emphasized flex-1 text-center">Editar foto</span>
+      <span className="w-10" />
+    </div>
     <div className="mx-auto grid w-full max-w-[1000px] grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
       <div className="flex min-w-0 flex-col items-center gap-3">
         <div className="flex w-full items-center justify-between gap-2">
@@ -645,6 +652,7 @@ export function ImageEditor({
         </div>
       </div>
     </div>
+    </>
   )
 }
 

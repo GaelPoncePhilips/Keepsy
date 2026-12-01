@@ -2,6 +2,7 @@
 // Todo en el cliente: se reproduce el video sobre un canvas y se graba (MediaRecorder) con el audio mezclado,
 // así que exportar dura lo mismo que el tramo elegido. Salida: WebM (o MP4 donde el navegador lo graba).
 import { useEffect, useRef, useState } from 'react'
+import { IconButton } from '../../components/ui/IconButton'
 import { Button } from '../../components/ui/Button'
 import { FilterChip } from '../../components/ui/Controls'
 import { Icon } from '../../components/ui/Icon'
@@ -137,6 +138,11 @@ export function VideoEditor({ src, onListo, onCancelar }: { src: string; onListo
         onEnded={(e) => { if (!grabando.current) { e.currentTarget.currentTime = ajustes.current.ini; void e.currentTarget.play() } }}
       />
       {urlMusica && <audio ref={musica} src={urlMusica} className="hidden" />}
+      <div className="sticky top-0 z-20 flex items-center gap-1 border-b border-outline-variant/60 bg-surface px-2 pt-[env(safe-area-inset-top)]">
+        <IconButton icon="close" label="Cancelar" onClick={onCancelar} />
+        <span className="type-title-m emphasized flex-1 text-center">Editar video</span>
+        <span className="w-10" />
+      </div>
       <div className="mx-auto flex w-full max-w-md flex-col gap-4 p-4">
         <div className="flex justify-center rounded-lg bg-black">
           <canvas ref={canvas} aria-label="Vista previa" className="max-h-[48svh] w-auto max-w-full" />

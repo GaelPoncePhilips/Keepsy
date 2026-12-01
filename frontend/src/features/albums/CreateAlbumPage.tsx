@@ -62,7 +62,7 @@ export function CreateAlbumPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-var(--nav-h))] w-full max-w-[560px] flex-col md:min-h-svh md:py-6">
+    <div className="mx-auto w-full max-w-[420px] pb-8">
       <ScreenHeader title="Nuevo álbum compartido" onBack={atras} />
       {/* Progreso segmentado (sin números de paso) */}
       <div className="flex gap-1.5 px-4 pt-4" role="progressbar" aria-valuemin={1} aria-valuemax={4} aria-valuenow={paso + 1} aria-label="Progreso">
@@ -72,13 +72,13 @@ export function CreateAlbumPage() {
           </span>
         ))}
       </div>
-      <div key={paso} className="anim-fade-in flex-1 px-4 pt-6 pb-4">
+      <div key={paso} className="anim-fade-in px-4 pt-6 pb-4">
         <h2 className="type-headline-m emphasized">{PASOS[paso].titulo}</h2>
         <p className="type-body-m mt-1 mb-6 text-on-surface-variant">{PASOS[paso].sub}</p>
 
         {paso === 0 && (
           <div className="flex flex-col gap-4">
-            <TextField label="Nombre del álbum" value={titulo} onChange={setTitulo} maxLength={60} autoFocus />
+            <TextField label="Nombre del álbum" value={titulo} onChange={setTitulo} maxLength={60} />
             <TextField label="Descripción (opcional)" value={descripcion} onChange={setDescripcion} maxLength={500} multiline />
           </div>
         )}
@@ -128,19 +128,18 @@ export function CreateAlbumPage() {
           </div>
         )}
       </div>
-      <div className="sticky bottom-[calc(var(--nav-h)+env(safe-area-inset-bottom))] flex gap-3 px-4 py-3 md:bottom-0 md:border-t md:border-outline-variant/60 md:bg-surface">
+      <div className="flex gap-3 px-4 pt-2">
         {paso === 1 && !portada && (
           <Button variant="text" onClick={() => setPaso(2)}>
             Omitir
           </Button>
         )}
-        <span className="flex-1" />
         {paso < 3 ? (
-          <Button size="md" disabled={!puedeSeguir} onClick={() => setPaso(paso + 1)}>
+          <Button full size="md" disabled={!puedeSeguir} onClick={() => setPaso(paso + 1)}>
             Siguiente
           </Button>
         ) : (
-          <Button size="md" icon="group_add" disabled={creando} onClick={() => void crear()}>
+          <Button full size="md" icon="group_add" disabled={creando} onClick={() => void crear()}>
             {amigos.length ? 'Crear e invitar' : 'Crear álbum'}
           </Button>
         )}

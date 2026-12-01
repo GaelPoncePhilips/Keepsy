@@ -12,8 +12,8 @@ import {
   hexFromArgb,
 } from '@material/material-color-utilities'
 
-/** Color vino de marca. */
-export const SEED = '#8E1B3A'
+/** Rojo vino de marca (más cerca del rojo que del violeta). */
+export const SEED = '#A81E34'
 /** Acento terciario: rosa empolvado (nada de amarillo/oliva, que es lo que da Tonal Spot por defecto). */
 const TERCIARIO = '#B5788A'
 
@@ -22,10 +22,10 @@ const TERCIARIO = '#B5788A'
  * Se pisan solo estos roles; el resto sale del esquema.
  */
 const OSCURO: Record<string, string> = {
-  primary: '#C93B62',
+  primary: '#DA3B52',
   'on-primary': '#FFFFFF',
-  'primary-container': '#6B1230',
-  'on-primary-container': '#FFD9E2',
+  'primary-container': '#7D1527',
+  'on-primary-container': '#FFDADC',
   surface: '#0A0709',
   background: '#0A0709',
   'surface-dim': '#0A0709',
@@ -36,7 +36,7 @@ const OSCURO: Record<string, string> = {
   'surface-container-high': '#1D1619',
   'surface-container-highest': '#271E22',
   'outline-variant': '#3A2C32',
-  'inverse-primary': '#8E1B3A',
+  'inverse-primary': '#A81E34',
 }
 
 export type Tema = 'claro' | 'oscuro' | 'sistema'

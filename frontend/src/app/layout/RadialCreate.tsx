@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { Icon } from '../../components/ui/Icon'
 import { vibrar } from '../../lib/haptics'
 import { cn, useEscape } from '../../lib/hooks'
@@ -104,6 +104,21 @@ export function RadialCreate({ label }: { label: string }) {
     window.setTimeout(() => navigate(OPCIONES_RADIAL[i].to), POP_MS)
   }
   useEscape(cerrar, modo !== 'cerrado')
+  // La barra inferior sigue usable: navegar (o tocar cualquier cosa fuera del menú y del botón) lo cierra.
+  const { pathname } = useLocation()
+  useEffect(() => {
+    setModo('cerrado')
+  }, [pathname])
+  useEffect(() => {
+    if (modo === 'cerrado') return
+    const fuera = (e: PointerEvent) => {
+      const t = e.target as Node
+      if (boton.current?.contains(t) || document.querySelector('.radial-menu [role="menu"]')?.contains(t)) return
+      cerrarDesdeOverlay()
+    }
+    document.addEventListener('pointerdown', fuera, true)
+    return () => document.removeEventListener('pointerdown', fuera, true)
+  })
   useEffect(() => () => window.clearTimeout(gesto.current.timer), [])
 
   const onDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -189,20 +204,15 @@ export function RadialCreate({ label }: { label: string }) {
       </button>
       {montado &&
         createPortal(
-          <div className="radial-menu fixed inset-0 z-50" data-modo={modo} data-cerrando={cerrando}>
-            <div className="radial-scrim absolute inset-0 bg-scrim/45" aria-hidden="true" onClick={cerrarDesdeOverlay} />
-            <div role="menu" aria-label="Crear" className="absolute" style={{ left: centro.x, top: centro.y }}>
+          <div className="radial-menu pointer-events-none fixed inset-0 z-50" data-modo={modo} data-cerrando={cerrando}>
+            <div className="radial-scrim pointer-events-auto absolute inset-x-0 top-0 bottom-[calc(var(--nav-h)+env(safe-area-inset-bottom))] bg-scrim/45" aria-hidden="true" onClick={cerrarDesdeOverlay} />
+            <div role="menu" aria-label="Crear" className="pointer-events-auto absolute" style={{ left: centro.x, top: centro.y }}>
               <span
                 aria-hidden="true"
                 className="radial-cuerda"
                 data-on={modo === 'arrastrar' && activa >= 0}
                 style={{ ['--ang' as string]: `${ANGULOS[Math.max(activa, 0)]}deg`, width: RADIO - 8 }}
               />
-              <span aria-hidden="true" className="radial-core absolute -left-7 -top-7 flex size-14 items-center justify-center rounded-full bg-primary text-on-primary">
-                <span className="radial-core-icon flex">
-                  <Icon name="close" size={26} />
-                </span>
-              </span>
               {OPCIONES_RADIAL.map((o, i) => {
                 const { dx, dy } = posRadial(i)
                 const on = activa === i
@@ -233,16 +243,6 @@ export function RadialCreate({ label }: { label: string }) {
                 )
               })}
             </div>
-            {/* El dedo sigue sobre el botón original; este solo cierra con un toque cuando el menú quedó abierto */}
-            {modo === 'tocar' && (
-              <button
-                type="button"
-                aria-label="Cerrar menú Crear"
-                onClick={cerrarDesdeOverlay}
-                className="absolute size-14 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                style={{ left: centro.x, top: centro.y }}
-              />
-            )}
           </div>,
           document.body,
         )}

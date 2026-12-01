@@ -71,7 +71,7 @@ export function Dialog({ open, onClose, title, children, width = 400, className,
         style={full ? undefined : { maxWidth: width }}
       >
         {!hideHeader && (title || full) && (
-          <div className="flex min-h-14 items-center gap-2 border-b border-outline-variant/60 px-2">
+          <div className={cn('flex min-h-14 items-center gap-2 border-b border-outline-variant/60 px-2', full && 'pt-[env(safe-area-inset-top)]')}>
             <IconButton icon={full ? 'arrow_back' : 'close'} label="Cerrar" onClick={onClose} />
             <h2 id={id} className="type-title-m flex-1 truncate text-center pr-12">
               {title}
