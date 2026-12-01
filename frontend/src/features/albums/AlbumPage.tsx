@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react'
-import { subirSiLocal } from '../../services/media'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { navegarConZoom } from '../../lib/transicion'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ScreenHeader } from '../../components/shared'
 import { Ambient } from '../../components/ui/Ambient'
 import { Avatar } from '../../components/ui/Avatar'
@@ -18,11 +17,12 @@ import * as albumsApi from '../../services/albums'
 import { ApiError, mensajeDeError } from '../../services/client'
 import { usuarioPorId } from '../../services/temporal'
 import {
-  alternarLikeItem,
-  borrarComentarioItem,
-  comentariosDeItem,
-  comentarItem,
-  likesDeItem,
+  borrarComentarioItemApi,
+  comentarItemApi,
+  likeItem,
+  likesItem,
+  listarComentariosItem,
+  socialInicial,
 } from '../../services/temporal/albumSocial'
 import { useBadges } from '../../stores/badges'
 import { useYo } from '../../stores/session'
@@ -34,6 +34,8 @@ import { FriendPicker } from './FriendPicker'
 import { CajaComentario, type FuenteComentarios } from '../post/comentarios'
 import { CommentsSheet } from '../post/CommentsSheet'
 import { LikesSheet } from '../post/LikesSheet'
+import { RichText } from '../post/RichText'
+import { MentionField } from '../../components/ui/MentionField'
 import { numeroCorto } from '../../lib/time'
 
 /**
@@ -53,7 +55,30 @@ export function AlbumPage() {
   const [editar, setEditar] = useState(false)
   const [menu, setMenu] = useState(false)
   const [confirm, setConfirm] = useState<'borrar' | 'salir' | null>(null)
-  const [visor, setVisor] = useState<AlbumItem | null>(null)
+  // El visor vive en la URL (?item=ID): "atrás" lo cierra sin salir del álbum ni recargar.
+  const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const itemId = Number(params.get('item')) || null
+  const abrirVisor = (it: AlbumItem, reemplazar = false) =>
+    setParams(
+      (p) => {
+        p.set('item', String(it.id))
+        return p
+      },
+      // Al pasar de foto se reemplaza la entrada y se conserva si el visor se abrió desde la grilla.
+      { replace: reemplazar, state: reemplazar ? location.state : { visor: true } },
+    )
+  const cerrarVisor = () => {
+    if ((location.state as { visor?: boolean } | null)?.visor) navigate(-1)
+    else
+      setParams(
+        (p) => {
+          p.delete('item')
+          return p
+        },
+        { replace: true },
+      )
+  }
 
   if (album.error) {
     const st = album.error instanceof ApiError ? album.error.status : 0
@@ -74,6 +99,8 @@ export function AlbumPage() {
 
   const a = album.data
   const lista = items.data ?? []
+  const idxVisor = itemId === null ? -1 : lista.findIndex((x) => x.id === itemId)
+  const visor = idxVisor >= 0 ? lista[idxVisor] : null
   const { esMiembro, esAdmin, pendiente } = miRol(a, yo.id)
   const aceptados = miembrosAceptados(a)
   const creador = a.miembros.find((m) => m.id === a.creador_id)
@@ -127,7 +154,7 @@ export function AlbumPage() {
       <section className="flex flex-col gap-5 px-4 pt-5 md:flex-row md:items-start md:gap-10 md:px-8 md:pt-8">
         <div className="mx-auto aspect-square w-full max-w-[260px] shrink-0 overflow-hidden rounded-xs bg-tertiary-container text-on-tertiary-container md:mx-0 md:w-[220px]">
           {portada ? (
-            <img decoding="async" src={portada} alt={`Portada de ${a.titulo}`} className="size-full object-cover" />
+            <img src={portada} alt={`Portada de ${a.titulo}`} className="size-full object-cover" />
           ) : (
             <span className="flex size-full items-center justify-center">
               <Icon name="photo_album" size={64} />
@@ -217,7 +244,7 @@ export function AlbumPage() {
         ) : (
           <div className="grid grid-cols-3" style={{ gap: 'var(--grid-gap)' }}>
             {lista.map((it) => (
-              <ItemTile key={it.id} item={it} miembros={a.miembros} onOpen={() => setVisor(it)} />
+              <ItemTile key={it.id} item={it} miembros={a.miembros} onOpen={() => abrirVisor(it)} />
             ))}
           </div>
         )}
@@ -274,13 +301,19 @@ export function AlbumPage() {
       {editar && <EditDialog album={a} items={lista} onClose={() => setEditar(false)} onSaved={setAlbum} />}
       {visor && (
         <ItemViewer
+          key={visor.id}
           item={visor}
           miembros={a.miembros}
           puedeBorrar={visor.usuario_id === yo.id || esAdmin}
-          onClose={() => setVisor(null)}
+          posicion={`${idxVisor + 1} de ${lista.length}`}
+          onAnterior={idxVisor > 0 ? () => abrirVisor(lista[idxVisor - 1], true) : undefined}
+          onSiguiente={idxVisor < lista.length - 1 ? () => abrirVisor(lista[idxVisor + 1], true) : undefined}
+          onClose={cerrarVisor}
           onDeleted={() => {
+            const sig = lista[idxVisor + 1] ?? lista[idxVisor - 1]
             items.setData((p) => (p ?? []).filter((x) => x.id !== visor.id))
-            setVisor(null)
+            if (sig) abrirVisor(sig, true)
+            else cerrarVisor()
           }}
         />
       )}
@@ -297,7 +330,7 @@ function ItemTile({ item, miembros, onOpen }: { item: AlbumItem; miembros: Usuar
       className="group relative block aspect-square overflow-hidden rounded-xs bg-surface-container-highest"
       aria-label={`${item.tipo === 'video' ? 'Video' : 'Foto'} de ${autor?.username ?? 'un participante'}`}
     >
-      <img decoding="async" src={item.url_imagen} alt={item.descripcion ?? ''} loading="lazy" className="size-full object-cover" />
+      <img src={item.url_imagen} alt={item.descripcion ?? ''} loading="lazy" className="size-full object-cover" />
       {item.tipo === 'video' && (
         <span className="absolute top-2 right-2 text-white drop-shadow">
           <Icon name="play_arrow" fill size={22} />
@@ -317,46 +350,70 @@ function ItemViewer({
   item,
   miembros,
   puedeBorrar,
+  posicion,
+  onAnterior,
+  onSiguiente,
   onClose,
   onDeleted,
 }: {
   item: AlbumItem
   miembros: UsuarioResumen[]
   puedeBorrar: boolean
+  posicion: string
+  onAnterior?: () => void
+  onSiguiente?: () => void
   onClose: () => void
   onDeleted: () => void
 }) {
+  // Teclado ←/→ y deslizar a los lados para pasar de una foto a otra sin salir del visor.
+  const inicio = useRef<{ x: number; y: number } | null>(null)
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const t = e.target
+      if (t instanceof Element && t.closest('input, textarea, [contenteditable="true"]')) return
+      if (e.key === 'ArrowLeft' && onAnterior) onAnterior()
+      else if (e.key === 'ArrowRight' && onSiguiente) onSiguiente()
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [onAnterior, onSiguiente])
   const yo = useYo()
   const autor = useAutor(item.usuario_id, miembros)
   const [confirm, setConfirm] = useState(false)
-  // TEMPORAL (hueco 15): los ítems se comportan como publicaciones (likes y comentarios locales).
-  const [likes, setLikes] = useState(() => likesDeItem(item.id))
-  const [comentariosN, setComentariosN] = useState(() => comentariosDeItem(item.id).length)
+  // Los ítems se comportan como publicaciones: likes y comentarios (backend real o, con el mock, locales).
+  const [inicial] = useState(() => socialInicial(item, yo.id))
+  const [likes, setLikes] = useState({ cantidad: inicial.cantidad_likes, meGusta: inicial.me_gusta })
+  const [comentariosN, setComentariosN] = useState(inicial.cantidad_comentarios)
   const [sheet, setSheet] = useState<'comentarios' | 'likes' | null>(null)
   const [corazon, setCorazon] = useState(0)
-  const meGusta = likes.includes(yo.id)
+  const meGusta = likes.meGusta
   const fuente = useMemo<FuenteComentarios>(
     () => ({
-      listar: () => Promise.resolve(comentariosDeItem(item.id)),
-      comentar: (t) => Promise.resolve(comentarItem(item.id, yo, t)),
-      borrar: (id) => {
-        borrarComentarioItem(item.id, id)
-        return Promise.resolve()
-      },
+      listar: () => listarComentariosItem(item),
+      comentar: (t) => comentarItemApi(item, yo, t),
+      borrar: (id) => borrarComentarioItemApi(item, id),
     }),
-    [item.id, yo],
+    [item, yo],
   )
   const alternarLike = (forzar?: boolean) => {
     if (forzar === true && meGusta) return
-    setLikes(alternarLikeItem(item.id, yo.id))
-    vibrar(meGusta && forzar !== true ? 'tick' : 'click')
+    const quiero = !meGusta
+    const antes = likes
+    setLikes({ cantidad: antes.cantidad + (quiero ? 1 : -1), meGusta: quiero })
+    vibrar(quiero ? 'click' : 'tick')
+    likeItem(item, yo.id, quiero)
+      .then((r) => setLikes({ cantidad: r.cantidad_likes, meGusta: r.me_gusta }))
+      .catch((e: unknown) => {
+        setLikes(antes)
+        snackbar(mensajeDeError(e))
+      })
   }
   const doble = () => {
     setCorazon((n) => n + 1)
     alternarLike(true)
   }
   return (
-    <Dialog open onClose={onClose} title={item.tipo === 'video' ? 'Video' : 'Foto'} width={720} fullscreenMobile>
+    <Dialog open onClose={onClose} title={`${item.tipo === 'video' ? 'Video' : 'Foto'} · ${posicion}`} width={720} fullscreenMobile>
       <div className="flex flex-col">
         <div className="flex items-center gap-3 px-4 py-3">
           {autor && <Avatar username={autor.username} size={32} />}
@@ -370,13 +427,48 @@ function ItemViewer({
           </div>
           {puedeBorrar && <IconButton icon="delete" label="Quitar del álbum" onClick={() => setConfirm(true)} />}
         </div>
-        <div className="relative flex items-center justify-center overflow-hidden bg-black select-none" onDoubleClick={doble}>
+        <div
+          className="relative flex touch-pan-y items-center justify-center overflow-hidden bg-black select-none"
+          onDoubleClick={doble}
+          onPointerDown={(e) => {
+            inicio.current = { x: e.clientX, y: e.clientY }
+          }}
+          onPointerUp={(e) => {
+            const i = inicio.current
+            inicio.current = null
+            if (!i) return
+            const dx = e.clientX - i.x
+            if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(e.clientY - i.y)) return
+            if (dx < 0) onSiguiente?.()
+            else onAnterior?.()
+          }}
+        >
+          {onAnterior && (
+            <button
+              type="button"
+              aria-label="Foto anterior"
+              onClick={onAnterior}
+              className="absolute top-1/2 left-2 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-black"
+            >
+              <Icon name="chevron_left" />
+            </button>
+          )}
+          {onSiguiente && (
+            <button
+              type="button"
+              aria-label="Foto siguiente"
+              onClick={onSiguiente}
+              className="absolute top-1/2 right-2 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-black"
+            >
+              <Icon name="chevron_right" />
+            </button>
+          )}
           <Ambient src={item.url_imagen} />
           <div className="relative z-10 flex w-full items-center justify-center">
           {item.tipo === 'video' && item.url_video ? (
             <video src={item.url_video} poster={item.url_imagen} controls playsInline className="max-h-[70dvh] w-full" />
           ) : (
-            <img decoding="async" src={item.url_imagen} alt={item.descripcion ?? `Foto de ${autor?.username ?? 'un participante'}`} className="max-h-[70dvh] w-full object-contain" />
+            <img src={item.url_imagen} alt={item.descripcion ?? `Foto de ${autor?.username ?? 'un participante'}`} className="max-h-[70dvh] w-full object-contain" />
           )}
           </div>
           {corazon > 0 && (
@@ -409,12 +501,12 @@ function ItemViewer({
           </div>
         </div>
         <div className="space-y-1 px-4 pb-3">
-          {likes.length > 0 && (
+          {likes.cantidad > 0 && (
             <button type="button" className="type-label-l emphasized font-semibold" onClick={() => setSheet('likes')}>
-              {numeroCorto(likes.length)} Me gusta
+              {numeroCorto(likes.cantidad)} Me gusta
             </button>
           )}
-          {item.descripcion && <p className="type-body-m break-words">{item.descripcion}</p>}
+          {item.descripcion && <p className="type-body-m break-words"><RichText text={item.descripcion} /></p>}
           {comentariosN > 0 && (
             <button type="button" className="type-body-m block text-on-surface-variant" onClick={() => setSheet('comentarios')}>
               {comentariosN === 1 ? 'Ver 1 comentario' : `Ver los ${numeroCorto(comentariosN)} comentarios`}
@@ -435,7 +527,7 @@ function ItemViewer({
         postId={item.id}
         open={sheet === 'likes'}
         onClose={() => setSheet(null)}
-        cargar={() => Promise.all(likes.map((id) => usuarioPorId(id)))}
+        cargar={() => likesItem(item, usuarioPorId)}
       />
       <Confirm
         open={confirm}
@@ -585,10 +677,10 @@ function UploadDialog({ albumId, onClose, onUploaded }: { albumId: number; onClo
     setSubiendo(true)
     try {
       const it = await albumsApi.subirItem(albumId, {
-        url_imagen: await subirSiLocal(media.url_imagen),
+        url_imagen: media.url_imagen,
         descripcion: descripcion.trim() || null,
         tipo: media.tipo,
-        url_video: await subirSiLocal(media.url_video),
+        url_video: media.url_video,
       })
       onUploaded(it)
       setSubidos((n) => n + 1)
@@ -631,7 +723,7 @@ function UploadDialog({ albumId, onClose, onUploaded }: { albumId: number; onClo
         <div className={isMobile ? '' : 'mx-auto w-full max-w-[360px]'}>
           <MediaPicker accept="ambos" value={media} onChange={setMedia} aspect="1 / 1" />
         </div>
-        <TextField label="Descripción (opcional)" value={descripcion} onChange={setDescripcion} maxLength={300} />
+        <MentionField label="Descripción (opcional)" value={descripcion} onChange={setDescripcion} maxLength={300} />
       </div>
     </Dialog>
   )
@@ -687,7 +779,7 @@ function EditDialog({ album, items, onClose, onSaved }: { album: Album; items: A
                     onClick={() => setPortada(i.url_imagen)}
                     className="relative aspect-square overflow-hidden rounded-xs"
                   >
-                    <img decoding="async" src={i.url_imagen} alt="" className="size-full object-cover" />
+                    <img src={i.url_imagen} alt="" className="size-full object-cover" />
                     {portada === i.url_imagen && (
                       <span className="absolute inset-0 flex items-center justify-center bg-primary/40 text-on-primary">
                         <Icon name="check_circle" fill size={28} />

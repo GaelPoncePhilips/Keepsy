@@ -40,6 +40,11 @@ class AlbumItemDTO(BaseModel):
     url_imagen: str
     descripcion: str | None
     fecha: datetime
+    tipo: str = "foto"
+    url_video: str | None = None
+    cantidad_likes: int = 0
+    me_gusta: bool = False
+    cantidad_comentarios: int = 0
 
     model_config = {"from_attributes": True}
 
@@ -51,6 +56,9 @@ class MensajeDTO(BaseModel):
     emisor_id: int
     texto: str | None
     post_id: int | None
+    story_id: int | None = None
+    story_url_imagen: str | None = None
+    story_usuario_id: int | None = None
     fecha: datetime
 
     model_config = {"from_attributes": True}

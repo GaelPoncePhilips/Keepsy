@@ -3,13 +3,14 @@ import { Link } from 'react-router'
 import { Avatar } from '../../components/ui/Avatar'
 import { Icon } from '../../components/ui/Icon'
 import { IconButton } from '../../components/ui/IconButton'
+import { SugerenciasMencion, useMenciones } from '../../components/ui/MentionField'
 import { vibrar } from '../../lib/haptics'
 import { cn } from '../../lib/hooks'
 import { tiempoCorto } from '../../lib/time'
 import { mensajeDeError } from '../../services/client'
 import * as postsApi from '../../services/posts'
-import { agruparHilos, codificar, decodificar, largoVisible, type MediaComentario } from '../../services/temporal/comentariosExtra'
-import { urlDeArchivo } from '../../services/temporal/local'
+import { agruparHilos, codificar, decodificar, type MediaComentario } from '../../services/temporal/comentariosExtra'
+import { subirArchivo } from '../../services/media'
 import { snackbar } from '../../stores/ui'
 import type { Comentario } from '../../types/api'
 import { RichText } from './RichText'
@@ -166,9 +167,12 @@ export function CajaComentario({
   const [busy, setBusy] = useState(false)
   const archivo = useRef<HTMLInputElement>(null)
   const input = useRef<HTMLInputElement>(null)
+  const menciones = useMenciones(texto, setTexto, input)
   const limpio = texto.trim()
   const hayContenido = limpio.length > 0 || media !== null
-  const valido = hayContenido && limpio.length <= MAX_COMENTARIO
+  // El backend limita el texto guardado (con las marcas de respuesta/multimedia) a MAX_COMENTARIO.
+  const guardado = codificar(limpio || '​', { respuestaA: respondiendoA?.id, media })
+  const valido = hayContenido && guardado.length <= MAX_COMENTARIO
 
   // Al empezar a responder se enfoca la caja con la mención del autor, como Instagram.
   const respId = respondiendoA?.id ?? null
@@ -201,7 +205,7 @@ export function CajaComentario({
       setBusy(false)
     }
   }
-  const excede = limpio.length > MAX_COMENTARIO
+  const excede = guardado.length > MAX_COMENTARIO
   return (
     <div className={className}>
       {respondiendoA && (
@@ -226,7 +230,7 @@ export function CajaComentario({
         </div>
       )}
       <form
-        className="flex min-h-11 items-center gap-0.5 rounded-full border border-outline-variant bg-surface-container-low pr-1.5 pl-4 transition-colors focus-within:border-primary"
+        className="relative flex min-h-11 items-center gap-0.5 rounded-full border border-outline-variant bg-surface-container-low pr-1.5 pl-4 transition-colors focus-within:border-primary"
         onSubmit={(e) => {
           e.preventDefault()
           void enviar()
@@ -236,6 +240,7 @@ export function CajaComentario({
           ref={input}
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
+          onKeyDown={menciones.onKeyDown}
           placeholder={respondiendoA ? 'Escribí tu respuesta…' : 'Añade un comentario…'}
           aria-label="Añade un comentario"
           maxLength={MAX_COMENTARIO + 50}
@@ -244,7 +249,7 @@ export function CajaComentario({
         />
         {texto.length > 0 && (
           <span className={cn('type-label-s mr-1', excede ? 'text-error' : 'text-on-surface-variant')}>
-            {largoVisible(limpio)}/{MAX_COMENTARIO}
+            {guardado.length}/{MAX_COMENTARIO}
           </span>
         )}
         <input
@@ -254,7 +259,10 @@ export function CajaComentario({
           hidden
           onChange={(e) => {
             const f = e.target.files?.[0]
-            if (f) setMedia({ tipo: 'imagen', valor: urlDeArchivo(f) })
+            if (f)
+              subirArchivo(f)
+                .then((url) => setMedia({ tipo: 'imagen', valor: url }))
+                .catch((err: unknown) => snackbar(`No se pudo subir la foto: ${mensajeDeError(err)}`))
             e.target.value = ''
           }}
         />
@@ -270,6 +278,7 @@ export function CajaComentario({
             <Icon name="arrow_upward" size={20} />
           </button>
         )}
+        <SugerenciasMencion menciones={menciones} lado="arriba" />
       </form>
       <StickerPicker open={stickers} onClose={() => setStickers(false)} onElegir={setMedia} />
     </div>

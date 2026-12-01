@@ -2,6 +2,8 @@ from datetime import datetime
 
 from pydantic import BaseModel
 
+from src.dtos.usuario_dto import UsuarioResumenDTO
+
 
 class CreatePostDTO(BaseModel):
     usuario_id: int
@@ -10,6 +12,7 @@ class CreatePostDTO(BaseModel):
     url_video: str | None = None
     duracion_seg: int | None = None
     descripcion: str | None = None
+    imagenes_extra: list[str] = []
 
 
 class PostResponseDTO(BaseModel):
@@ -41,7 +44,13 @@ class PostDetalleDTO(BaseModel):
     cantidad_comentarios: int
     me_gusta: bool
     fecha_edicion: datetime | None = None
+    imagenes_extra: list[str] = []
     motivo: str | None = None
+    cantidad_reposts: int = 0
+    me_republique: bool = False
+    # Solo en listas de republicaciones: quién lo republicó y cuándo.
+    repostado_por: UsuarioResumenDTO | None = None
+    fecha_repost: datetime | None = None
 
 
 class ComentarioDTO(BaseModel):
