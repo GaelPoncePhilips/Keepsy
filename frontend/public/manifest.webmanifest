@@ -20,6 +20,6 @@
   "shortcuts": [
     { "name": "Nueva publicación", "url": "/crear/publicacion", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Mensajes", "url": "/direct", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Reels", "url": "/reels", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Keeps", "url": "/reels", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

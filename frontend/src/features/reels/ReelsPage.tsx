@@ -65,11 +65,13 @@ function ReelItem({
   post,
   mobile,
   muted,
+  onBloqueado,
   onToggleMute,
 }: {
   post: Post
   mobile: boolean
   muted: boolean
+  onBloqueado: () => void
   onToggleMute: () => void
 }) {
   const yo = useYo()
@@ -107,12 +109,21 @@ function ReelItem({
   useEffect(() => {
     const v = video.current
     if (!v) return
-    if (visible && !pausado) void v.play().catch(() => undefined)
-    else v.pause()
+    // React no actualiza la propiedad `muted` del <video> después del primer render: se fija a mano.
+    v.muted = muted
+    if (visible && !pausado) {
+      v.play().catch(() => {
+        // El navegador bloquea el audio sin gesto previo: se arranca mudo y el botón lo refleja.
+        if (v.muted) return
+        v.muted = true
+        onBloqueado()
+        void v.play().catch(() => undefined)
+      })
+    } else v.pause()
     if (!visible) {
       v.currentTime = 0
     }
-  }, [visible, pausado])
+  }, [visible, pausado, muted, onBloqueado])
 
   // Relación precargada al montar el reel: el botón Seguir ya está cuando llega la tarjeta.
   useEffect(() => {
@@ -224,7 +235,6 @@ function ReelItem({
         ref={video}
         src={post.url_video ?? undefined}
         poster={post.url_imagen}
-        muted={muted}
         loop
         playsInline
         preload="metadata"
@@ -274,7 +284,7 @@ function ReelItem({
   )
 
   return (
-    <section ref={raiz} aria-label={`Reel de ${post.autor_username}`} className="relative flex h-full w-full snap-start snap-always items-center justify-center gap-4">
+    <section ref={raiz} aria-label={`Keep de ${post.autor_username}`} className="relative flex h-full w-full snap-start snap-always items-center justify-center gap-4">
       {!mobile && <Ambient src={post.url_imagen} active={visible} />}
       {/* En móvil la tarjeta ocupa todo el visor: los controles quedan anclados al borde inferior de la
           pantalla y el silencio arriba a la izquierda, aunque el video no sea 9:16. */}
@@ -309,7 +319,8 @@ export function ReelsPage() {
   const volver = useVolver()
   const mobile = useIsMobile()
   const lista = useRef<HTMLDivElement>(null)
-  const [muted, setMuted] = useState(true)
+  const [muted, setMuted] = useState(false)
+  const bloquear = useCallback(() => setMuted(true), [])
   const inicial = useAsync<Post | null>(async () => {
     if (!id) return null
     // Un reintento: una falla de red puntual no debe mandar al usuario a otro reel.
@@ -353,7 +364,7 @@ export function ReelsPage() {
     return (
       <EmptyState
         icon="movie_off"
-        title="Desactivaste los reels"
+        title="Desactivaste los keeps"
         text="Podés volver a activarlos desde los ajustes de tu cuenta."
         action={<Button onClick={() => navigate('/cuenta/ajustes')}>Ir a ajustes</Button>}
       />
@@ -363,7 +374,7 @@ export function ReelsPage() {
   if (inicial.loading || (!primero && loading && items.length === 0)) return <CenteredLoader className="pt-24" />
 
   const reels = primero ? [primero, ...items.filter((p) => p.id !== primero.id)] : items
-  if (done && reels.length === 0) return <EmptyState icon="movie" title="No hay reels por ahora" text="Volvé más tarde para ver nuevos reels." />
+  if (done && reels.length === 0) return <EmptyState icon="movie" title="No hay keeps por ahora" text="Volvé más tarde para ver nuevos keeps." />
 
   return (
     <div className="relative">
@@ -383,8 +394,8 @@ export function ReelsPage() {
       </span>
       {!mobile && (
         <div className="fixed top-1/2 right-6 z-20 flex -translate-y-1/2 flex-col gap-3">
-          <IconButton icon="keyboard_arrow_up" label="Reel anterior" variant="tonal" onClick={() => saltar(-1)} />
-          <IconButton icon="keyboard_arrow_down" label="Reel siguiente" variant="tonal" onClick={() => saltar(1)} />
+          <IconButton icon="keyboard_arrow_up" label="Keep anterior" variant="tonal" onClick={() => saltar(-1)} />
+          <IconButton icon="keyboard_arrow_down" label="Keep siguiente" variant="tonal" onClick={() => saltar(1)} />
         </div>
       )}
       <div
@@ -395,7 +406,7 @@ export function ReelsPage() {
         )}
       >
         {reels.map((p) => (
-          <ReelItem key={p.id} post={p} mobile={mobile} muted={muted} onToggleMute={() => setMuted((m) => !m)} />
+          <ReelItem key={p.id} post={p} mobile={mobile} muted={muted} onBloqueado={bloquear} onToggleMute={() => setMuted((m) => !m)} />
         ))}
         <div ref={sentinelRef} aria-hidden="true" className="h-1" />
         {loading && <CenteredLoader />}

@@ -176,7 +176,7 @@ export function PostMedia({ post, onDoubleLike, onOpen, fill }: { post: Post; on
           loop
           playsInline
           className={cn('size-full', fill ? 'object-contain' : 'object-cover')}
-          aria-label={post.descripcion ?? `Reel de ${post.autor_username}`}
+          aria-label={post.descripcion ?? `Keep de ${post.autor_username}`}
         />
       ) : (post.imagenes_extra?.length ?? 0) > 0 ? (
         <Carrusel post={post} fill={fill} />

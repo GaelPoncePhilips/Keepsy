@@ -14,6 +14,13 @@ class Settings(BaseSettings):
     # Archivos subidos: carpeta en disco y URL pública con la que se sirven
     MEDIA_DIR: str = "media"
     MEDIA_URL: str = "http://localhost:8000/media"
+    # Recuperar contraseña: URL pública de la app y SMTP. Sin SMTP_HOST el enlace se escribe en el log del servidor.
+    APP_URL: str = "http://localhost:5173"
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM: str = ""
 
     @property
     def cors_origins(self) -> list[str]:

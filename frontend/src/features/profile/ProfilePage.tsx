@@ -53,7 +53,7 @@ export function ProfilePage({ tab }: { tab: ProfileTab }) {
 
   const items: TabItem[] = [
     { id: 'publicaciones', label: 'Publicaciones', icon: 'grid_on' },
-    { id: 'reels', label: 'Reels', icon: 'movie' },
+    { id: 'reels', label: 'Keeps', icon: 'movie' },
     { id: 'albumes', label: 'Álbumes', icon: 'photo_album', tone: 'tertiary' },
     { id: 'republicaciones', label: 'Republicaciones', icon: 'repeat', tone: 'primary' },
     ...(esPropio ? [{ id: 'archivo', label: 'Archivo', icon: 'history' }] : []),

@@ -94,6 +94,7 @@ function ChatView({
   const pendiente = useRef<Pendiente>(null)
   const msgsRef = useRef<Mensaje[]>([])
   const cargandoViejos = useRef(false)
+  const enviandoRef = useRef(false)
 
   useEffect(() => {
     msgsRef.current = msgs
@@ -157,8 +158,10 @@ function ChatView({
           const conocidos = new Set(prev.map((m) => m.id))
           const idsPagina = new Set(page.map((m) => m.id))
           const minId = Math.min(...page.map((m) => m.id))
+          const maxId = Math.max(...page.map((m) => m.id))
           const nuevos = page.filter((m) => !conocidos.has(m.id))
-          const quedan = prev.filter((m) => m.id < minId || idsPagina.has(m.id))
+          // Los más nuevos que la página (enviados mientras llegaba la respuesta) no se descartan.
+          const quedan = prev.filter((m) => m.id < minId || m.id > maxId || idsPagina.has(m.id))
           if (!nuevos.length && quedan.length === prev.length) return
           const el = scrollRef.current
           if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 160) pendiente.current = { tipo: 'fondo' }
@@ -202,7 +205,8 @@ function ChatView({
 
   const enviar = async () => {
     const t = texto.trim()
-    if ((!t && !media) || enviando || bloqueado) return
+    if ((!t && !media) || enviandoRef.current || bloqueado) return
+    enviandoRef.current = true
     setEnviando(true)
     try {
       const m = await enviarMensaje(conv.id, { texto: codificar(t || '\u200b', { media }) })
@@ -216,6 +220,7 @@ function ChatView({
       if (esStatus(e, 403, 404)) setBloqueado(true)
       else snackbar(mensajeDeError(e))
     } finally {
+      enviandoRef.current = false
       setEnviando(false)
     }
   }

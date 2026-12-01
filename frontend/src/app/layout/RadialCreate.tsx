@@ -13,7 +13,7 @@ import { usePresencia } from '../../lib/usePresencia'
  */
 
 export const OPCIONES_RADIAL = [
-  { id: 'reel', label: 'Reel', icon: 'movie', to: '/crear/reel' },
+  { id: 'reel', label: 'Keep', icon: 'movie', to: '/crear/reel' },
   { id: 'post', label: 'Post', icon: 'photo_library', to: '/crear/publicacion' },
   { id: 'album', label: 'Álbum', icon: 'photo_album', to: '/albumes/nuevo' },
   { id: 'story', label: 'Story', icon: 'history_toggle_off', to: '/crear/story' },

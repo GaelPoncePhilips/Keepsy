@@ -1,5 +1,6 @@
 // Selector de foto/video: sube el archivo con POST /media (con el mock, URL de objeto) o usa una muestra.
 import { useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Button } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
 import { IconButton } from '../../components/ui/IconButton'
@@ -9,6 +10,8 @@ import { mensajeDeError } from '../../services/client'
 import { dataUrlABlob, subirArchivo } from '../../services/media'
 import { urlAleatoria } from '../../services/temporal/local'
 import { snackbar } from '../../stores/ui'
+import { ImageEditor, type Proporcion } from './ImageEditor'
+import { VideoEditor } from './VideoEditor'
 
 export type TipoMedia = 'foto' | 'video'
 
@@ -86,31 +89,45 @@ export function MediaPicker({
   value,
   onChange,
   aspect = '1 / 1',
+  proporciones,
 }: {
   accept: 'foto' | 'video' | 'ambos'
   value: MediaElegida | null
   onChange: (m: MediaElegida | null) => void
   aspect?: string
+  /** Proporciones de recorte que ofrece el editor de fotos (stories: solo 9:16). */
+  proporciones?: Proporcion[]
 }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [cargando, setCargando] = useState(false)
   const mime = accept === 'foto' ? 'image/*' : accept === 'video' ? 'video/*' : 'image/*,video/*'
 
-  const elegirArchivo = async (file: File) => {
+  // Editor abierto sobre un archivo recién elegido (o sobre lo ya elegido, si `previo`).
+  const [editor, setEditor] = useState<{ tipo: TipoMedia; src: string; local: boolean } | null>(null)
+  const cerrarEditor = () => {
+    if (editor?.local) URL.revokeObjectURL(editor.src)
+    setEditor(null)
+  }
+
+  const elegirArchivo = (file: File) => {
+    setEditor({ tipo: file.type.startsWith('video/') ? 'video' : 'foto', src: URL.createObjectURL(file), local: true })
+  }
+
+  const subir = async (file: Blob, tipo: TipoMedia) => {
     setCargando(true)
     try {
-      if (file.type.startsWith('video/')) {
+      if (tipo === 'video') {
         // Duración y portada se sacan del archivo local; después se suben video y portada.
         const local = URL.createObjectURL(file)
         const { duracion, portada } = await analizarVideo(local)
         URL.revokeObjectURL(local)
         const [urlVideo, urlPortada] = await Promise.all([
-          subirArchivo(file),
+          subirArchivo(file, file.type.includes('mp4') ? 'video.mp4' : 'video.webm'),
           portada.startsWith('data:') ? dataUrlABlob(portada).then((b) => subirArchivo(b, 'portada.jpg')) : Promise.resolve(portada),
         ])
         onChange({ tipo: 'video', url_imagen: urlPortada, url_video: urlVideo, duracion_seg: duracion })
       } else {
-        onChange({ tipo: 'foto', url_imagen: await subirArchivo(file), url_video: null, duracion_seg: null })
+        onChange({ tipo: 'foto', url_imagen: await subirArchivo(file, 'foto.jpg'), url_video: null, duracion_seg: null })
       }
     } catch (e) {
       snackbar(`No se pudo subir el archivo: ${mensajeDeError(e)}`)
@@ -133,8 +150,34 @@ export function MediaPicker({
     })
   }
 
+  const editores = editor && (
+    editor.tipo === 'video' ? (
+      <VideoEditor
+        src={editor.src}
+        onCancelar={cerrarEditor}
+        onListo={(b) => {
+          cerrarEditor()
+          void subir(b, 'video')
+        }}
+      />
+    ) : (
+      <div className="fixed inset-0 z-[70] overflow-y-auto bg-surface">
+        <ImageEditor
+          src={editor.src}
+          proporciones={proporciones}
+          onCancelar={cerrarEditor}
+          onListo={(url) => {
+            cerrarEditor()
+            void dataUrlABlob(url).then((b) => subir(b, 'foto'))
+          }}
+        />
+      </div>
+    )
+  )
+
   return (
     <div className="relative w-full overflow-hidden rounded-lg bg-surface-container-high" style={{ aspectRatio: aspect }}>
+      {editores && createPortal(editores, document.body)}
       {value ? (
         <>
           {value.tipo === 'video' && value.url_video ? (
@@ -142,6 +185,14 @@ export function MediaPicker({
           ) : (
             <img decoding="async" src={value.url_imagen} alt="Vista previa de lo elegido" className="size-full object-cover" />
           )}
+          <IconButton
+            icon="tune"
+            label="Editar"
+            variant="filled"
+            size={20}
+            className="absolute top-2 right-12"
+            onClick={() => setEditor({ tipo: value.tipo, src: value.tipo === 'video' ? (value.url_video ?? '') : value.url_imagen, local: false })}
+          />
           <IconButton
             icon="close"
             label="Quitar"

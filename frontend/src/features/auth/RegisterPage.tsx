@@ -33,8 +33,8 @@ export function RegisterPage() {
 
   const userValido = username.length > 0 && USERNAME_OK.test(username)
   const userError = username.length > 0 && !userValido ? 'Solo minúsculas, números, punto y guion bajo' : (errores.username ?? null)
-  const passError = password.length > 0 && password.length < 6 ? 'Mínimo 6 caracteres' : null
-  const completo = email.trim() && nombre.trim() && userValido && password.length >= 6
+  const passError = password.length > 0 && password.length < 8 ? 'Mínimo 8 caracteres' : null
+  const completo = email.trim() && nombre.trim() && userValido && password.length >= 8
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault()

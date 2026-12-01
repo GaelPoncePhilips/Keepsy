@@ -98,14 +98,14 @@ export function SettingsPage() {
           />
         </div>
       </Seccion>
-      <Seccion titulo="Reels">
+      <Seccion titulo="Keeps">
         <div className="px-4">
           <Switch
             checked={yo.reels_desactivados}
             disabled={busy}
             onChange={(v) => void actualizar({ reels_desactivados: v })}
-            label="Ocultar reels"
-            description="Ocultar reels del feed y desactivar la pestaña."
+            label="Ocultar keeps"
+            description="Ocultar keeps del feed y desactivar la pestaña."
           />
         </div>
       </Seccion>

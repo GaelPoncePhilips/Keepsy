@@ -84,10 +84,10 @@ export function ComentarioItem({
         <Avatar username={comentario.autor_username} size={esRespuesta ? 24 : 32} />
       </Link>
       <div className="min-w-0 flex-1">
+        <Link to={`/${comentario.autor_username}`} className="emphasized block font-semibold type-body-m">
+          {comentario.autor_username}
+        </Link>
         <p className="type-body-m break-words">
-          <Link to={`/${comentario.autor_username}`} className="emphasized mr-1.5 font-semibold">
-            {comentario.autor_username}
-          </Link>
           <RichText text={texto.replace(/​/g, '')} />
         </p>
         {media && <MediaAdjunta media={media} className="mt-1.5" />}

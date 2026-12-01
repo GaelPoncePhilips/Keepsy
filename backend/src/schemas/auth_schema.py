@@ -17,3 +17,12 @@ class CambiarPasswordSchema(BaseModel):
 
 class BorrarCuentaSchema(BaseModel):
     password: str
+
+
+class RecuperarSchema(BaseModel):
+    email: EmailStr
+
+
+class RestablecerSchema(BaseModel):
+    token: str = Field(min_length=20, max_length=200)
+    nueva: str = Field(min_length=8, max_length=72)

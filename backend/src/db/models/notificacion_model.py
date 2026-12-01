@@ -44,3 +44,14 @@ class AfinidadUsuario(Base):
     similar_id = Column(Integer, ForeignKey(U, ondelete="CASCADE"), primary_key=True)
     score = Column(Float, nullable=False)
     calculado_en = Column(DateTime, nullable=False, server_default=func.now())
+
+
+class PasswordReset(Base):
+    __tablename__ = "password_reset"
+
+    id = Column(Integer, primary_key=True)
+    usuario_id = Column(Integer, ForeignKey(U, ondelete="CASCADE"), nullable=False)
+    token_hash = Column(String(64), nullable=False, unique=True)
+    expira_en = Column(DateTime, nullable=False)
+    usado_en = Column(DateTime)
+    creado_en = Column(DateTime, nullable=False, server_default=func.now())

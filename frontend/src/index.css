@@ -115,6 +115,8 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 html {
+  /* Sin zoom por pellizco ni doble toque: rompía el layout fijo de la app instalada. */
+  touch-action: pan-x pan-y;
   /* Sin "rebote" elástico arriba/abajo: en móvil arrastraba las barras fijas. */
   overscroll-behavior-y: none;
   /* iOS agranda el texto al rotar o volver de otra app si no se fija: corría las barras. */

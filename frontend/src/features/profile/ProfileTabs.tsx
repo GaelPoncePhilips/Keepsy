@@ -61,12 +61,12 @@ export function ReelsTab({ usuarioId, esPropio }: { usuarioId: number; esPropio:
         esPropio ? (
           <EmptyState
             icon="movie"
-            title="Compartí tu primer reel"
-            text="Los reels que publiques aparecen acá."
-            action={<Button onClick={() => navigate('/crear/reel')}>Nuevo reel</Button>}
+            title="Compartí tu primer keep"
+            text="Los keeps que publiques aparecen acá."
+            action={<Button onClick={() => navigate('/crear/reel')}>Nuevo keep</Button>}
           />
         ) : (
-          <EmptyState icon="movie" title="Aún no hay reels" />
+          <EmptyState icon="movie" title="Aún no hay keeps" />
         )
       ) : (
         <PostGrid posts={items} aspect="reel" sentinelRef={done ? undefined : sentinelRef} linkState={linkState} />

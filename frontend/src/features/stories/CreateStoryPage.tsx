@@ -48,7 +48,7 @@ export function CreateStoryPage() {
       />
       <div className="space-y-4 px-4 pt-2">
         <div className="relative overflow-hidden rounded-lg">
-          <MediaPicker accept="foto" aspect="9 / 16" value={media} onChange={setMedia} />
+          <MediaPicker accept="foto" aspect="9 / 16" proporciones={['9:16']} value={media} onChange={setMedia} />
           {/* Vista previa del texto tal como se verá en el visor */}
           {media && texto.trim() && <TextoStory texto={texto} preview />}
         </div>

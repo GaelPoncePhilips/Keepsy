@@ -54,6 +54,11 @@ export const esSafariIOS = () => esIOS() && !/crios|fxios|edgios|opios|gsa\//i.t
 export const estaEnStandalone = enStandalone
 
 export function instalarPwa(): void {
+  // iOS ignora user-scalable=no: el pellizco hay que cancelarlo a mano.
+  const frenar = (e: Event) => e.preventDefault()
+  document.addEventListener('gesturestart', frenar)
+  document.addEventListener('gesturechange', frenar)
+  document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault() }, { passive: false })
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault()
     diferido = e as BeforeInstallPromptEvent

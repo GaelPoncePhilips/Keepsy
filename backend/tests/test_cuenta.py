@@ -173,3 +173,30 @@ def test_resumen_por_id(usuarios):
     ana.post(f"/usuarios/{beto.id}/bloqueo")
     assert beto.get(f"/usuarios/{ana.id}/resumen").status_code == 404
     assert beto.get("/usuarios/999999/resumen").status_code == 404
+
+
+def test_recuperar_password(client, usuarios, monkeypatch):
+    enviados = []
+    monkeypatch.setattr("src.services.auth_service.enviar", lambda d, a, c: enviados.append((d, c)))
+    assert client.post("/api/auth/recuperar", json={"email": "nadie@x.com"}).status_code == 204
+    assert enviados == []
+    assert client.post("/api/auth/recuperar", json={"email": "ana@x.com"}).status_code == 204
+    token = enviados[0][1].split("token=")[1].split()[0]
+    assert client.post("/api/auth/restablecer", json={"token": token, "nueva": "corta"}).status_code == 422
+    assert client.post("/api/auth/restablecer", json={"token": token, "nueva": "nuevaclave1"}).status_code == 204
+    assert client.post("/api/auth/restablecer", json={"token": token, "nueva": "otraclave22"}).status_code == 400
+    assert client.post("/api/auth/login", json={"email": "ana@x.com", "password": "nuevaclave1"}).status_code == 200
+    assert client.post("/api/auth/login", json={"email": "ana@x.com", "password": "secreta123"}).status_code == 401
+
+
+def test_eliminar_chat_solo_lo_oculta(usuarios):
+    ana, beto = usuarios[0], usuarios[1]
+    c = ana.post("/conversaciones", {"participantes": [beto.id]}).json()
+    ana.post(f"/conversaciones/{c['id']}/mensajes", {"texto": "hola"})
+    assert ana.delete(f"/conversaciones/{c['id']}").status_code == 204
+    assert ana.get("/conversaciones").json() == []
+    assert beto.post(f"/conversaciones/{c['id']}/mensajes", {"texto": "¿seguís?"}).status_code == 201  # el otro puede escribir
+    lista = ana.get("/conversaciones").json()
+    assert [x["id"] for x in lista] == [c["id"]]  # vuelve, sin duplicar
+    assert [m["texto"] for m in ana.get(f"/conversaciones/{c['id']}/mensajes").json()] == ["¿seguís?"]  # sin lo viejo
+    assert ana.post("/conversaciones", {"participantes": [beto.id]}).json()["id"] == c["id"]

@@ -12,7 +12,7 @@ import { EtiquetarSheet } from './EtiquetarSheet'
 import { FotosPicker } from './FotosPicker'
 import { MediaPicker, type MediaElegida } from './MediaPicker'
 
-/** Formulario común de "Nueva publicación" y "Nuevo reel". */
+/** Formulario común de "Nueva publicación" y "Nuevo keep". */
 export function CreateForm({
   tipo,
   titulo,

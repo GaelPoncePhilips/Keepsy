@@ -4,7 +4,7 @@
 - Con bloqueo entre cualquier par no se puede crear ni escribir.
 - Responder en una conversación la acepta.
 """
-from sqlalchemy import text
+from sqlalchemy import func, text
 from sqlalchemy.orm import Session
 
 from src.db.models.conversacion_model import Conversacion, ConversacionParticipante, Mensaje
@@ -56,7 +56,8 @@ class DMService:
         participantes = self.db.execute(text(
             """SELECT u.id, u.username, u.nombre FROM conversacion_participante cp JOIN usuario u ON u.id = cp.usuario_id AND u.eliminado_en IS NULL
                WHERE cp.conversacion_id = :c ORDER BY u.username"""), {"c": conv_id}).mappings().all()
-        ultimo = self.db.query(Mensaje).filter(Mensaje.conversacion_id == conv_id).order_by(Mensaje.id.desc()).first()
+        ultimo = self.db.query(Mensaje).filter(Mensaje.conversacion_id == conv_id, Mensaje.id > (yo_p.oculta_hasta or 0)
+                                               ).order_by(Mensaje.id.desc()).first()
         no_leidos = self.db.execute(text(
             """SELECT count(*) FROM mensaje WHERE conversacion_id = :c AND emisor_id <> :yo
                AND (CAST(:ul AS timestamp) IS NULL OR fecha > :ul)"""),
@@ -72,6 +73,8 @@ class DMService:
                LEFT JOIN LATERAL (SELECT max(m.fecha) AS f FROM mensaje m WHERE m.conversacion_id = cp.conversacion_id) u ON true
                JOIN conversacion c ON c.id = cp.conversacion_id
                WHERE cp.usuario_id = :yo AND cp.estado = :estado
+                 AND (cp.oculta_hasta IS NULL OR EXISTS (
+                      SELECT 1 FROM mensaje m WHERE m.conversacion_id = cp.conversacion_id AND m.id > cp.oculta_hasta))
                ORDER BY coalesce(u.f, c.fecha_creacion) DESC"""), {"yo": yo, "estado": estado}).scalars().all()
         return [self._dto(i, yo) for i in ids]
 
@@ -91,6 +94,9 @@ class DMService:
                 raise NotFoundError(f"Usuario {uid} no encontrado")
         es_grupal = len(otros) > 1
         if not es_grupal:
+            # Dos pedidos a la vez (doble toque, dos pestañas) no pueden crear dos chats del mismo par.
+            a, b = sorted((yo, otros[0]))
+            self.db.execute(text("SELECT pg_advisory_xact_lock(:k)"), {"k": a * 2_147_483_648 + b})
             existente = self.db.execute(text(
                 """SELECT c.id FROM conversacion c
                    JOIN conversacion_participante a ON a.conversacion_id = c.id AND a.usuario_id = :yo
@@ -109,8 +115,8 @@ class DMService:
         return self._dto(c.id, yo)
 
     def mensajes(self, conv_id: int, yo: int, limit: int, antes_de: int | None) -> list[MensajeDTO]:
-        self._participante(conv_id, yo)
-        q = self.db.query(Mensaje).filter(Mensaje.conversacion_id == conv_id)
+        p = self._participante(conv_id, yo)
+        q = self.db.query(Mensaje).filter(Mensaje.conversacion_id == conv_id, Mensaje.id > (p.oculta_hasta or 0))
         if antes_de:
             q = q.filter(Mensaje.id < antes_de)
         return self._mensajes_dto(q.order_by(Mensaje.id.desc()).limit(limit).all())
@@ -161,7 +167,15 @@ class DMService:
         self.db.commit()
 
     def salir(self, conv_id: int, yo: int) -> None:
-        self.db.delete(self._participante(conv_id, yo))
+        p = self._participante(conv_id, yo)
+        if not self.db.get(Conversacion, conv_id).es_grupal:
+            # 1 a 1: solo se oculta el historial para mí. Si me borraran de la conversación, el otro ya no
+            # podría escribirme y al volver a hablar se crearía un chat duplicado.
+            p.oculta_hasta = self.db.query(func.coalesce(func.max(Mensaje.id), 0)).filter(
+                Mensaje.conversacion_id == conv_id).scalar()
+            self.db.commit()
+            return
+        self.db.delete(p)
         self.db.flush()
         if not self._otros(conv_id, yo):
             self.db.delete(self.db.get(Conversacion, conv_id))

@@ -1,5 +1,6 @@
 // Selector de varias fotos para una publicación (carrusel): elegir del dispositivo (varias a la vez),
 // pegar desde el portapapeles (Ctrl/Cmd+V en cualquier parte de la pantalla) o, con el mock, usar muestras.
+import { createPortal } from 'react-dom'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '../../components/ui/Button'
 import { Encuadre, esHeic } from '../../components/ui/Encuadre'
@@ -10,6 +11,8 @@ import { mensajeDeError } from '../../services/client'
 import { subirArchivo } from '../../services/media'
 import { urlAleatoria } from '../../services/temporal/local'
 import { snackbar } from '../../stores/ui'
+import { dataUrlABlob } from '../../services/media'
+import { ImageEditor } from './ImageEditor'
 
 export const MAX_FOTOS = 10
 
@@ -17,6 +20,7 @@ export function FotosPicker({ value, onChange }: { value: string[]; onChange: (f
   const inputRef = useRef<HTMLInputElement>(null)
   const [subiendo, setSubiendo] = useState(0)
   const [actual, setActual] = useState(0)
+  const [editando, setEditando] = useState<number | null>(null)
   const [encuadre, setEncuadre] = useState<{ i: number; aspecto: number } | null>(null)
   const recortar = async (i: number, b: Blob) => {
     setSubiendo((n) => n + 1)
@@ -146,6 +150,7 @@ export function FotosPicker({ value, onChange }: { value: string[]; onChange: (f
           {sel + 1}/{value.length}
         </span>
         <IconButton icon="close" label="Quitar esta foto" variant="filled" size={20} className="absolute top-2 right-2" onClick={() => quitar(sel)} />
+        <IconButton icon="tune" label="Editar foto" variant="filled" size={20} className="absolute top-2 right-12" onClick={() => setEditando(sel)} />
         <div className="absolute bottom-2 left-2 flex gap-1">
           {(
             [
@@ -168,6 +173,21 @@ export function FotosPicker({ value, onChange }: { value: string[]; onChange: (f
           ))}
         </div>
       </div>
+      {editando !== null && value[editando] &&
+        createPortal(
+          <div className="fixed inset-0 z-[70] overflow-y-auto bg-surface">
+            <ImageEditor
+              src={value[editando]}
+              onCancelar={() => setEditando(null)}
+              onListo={(url) => {
+                const i = editando
+                setEditando(null)
+                void dataUrlABlob(url).then((b) => recortar(i, b))
+              }}
+            />
+          </div>,
+          document.body,
+        )}
       <Encuadre
         src={encuadre ? (value[encuadre.i] ?? null) : null}
         aspecto={encuadre?.aspecto ?? 1}

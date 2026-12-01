@@ -16,7 +16,7 @@ export const DESKTOP_ITEMS: NavItem[] = [
   { id: 'inicio', label: 'Inicio', icon: 'home' },
   { id: 'buscar', label: 'Buscar', icon: 'search' },
   { id: 'explorar', label: 'Explorar', icon: 'explore' },
-  { id: 'reels', label: 'Reels', icon: 'movie' },
+  { id: 'reels', label: 'Keeps', icon: 'movie' },
   { id: 'mensajes', label: 'Mensajes', icon: 'send' },
   { id: 'notificaciones', label: 'Notificaciones', icon: 'favorite' },
   { id: 'crear', label: 'Crear', icon: 'add_box' },

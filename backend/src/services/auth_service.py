@@ -3,10 +3,15 @@
 Rotación: cada /auth/refresh revoca el token usado y entrega uno nuevo de la misma "familia".
 Si alguien presenta un token ya revocado (posible robo), se revoca toda la familia.
 """
+import hashlib
+import secrets
+from datetime import timedelta
+
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from src.config.env import settings
+from src.db.models.notificacion_model import PasswordReset
 from src.db.models.usuario_model import Usuario
 from src.dtos.auth_dto import LoginDTO, TokenDTO
 from src.repositories.refresh_token_repository import RefreshTokenRepository
@@ -14,6 +19,7 @@ from src.repositories.usuario_repository import UsuarioRepository
 from src.utils.errors import BadRequestError, UnauthorizedError
 from src.utils.hash import hash_password, verify_password
 from src.utils.jwt import create_access_token
+from src.utils.mail import enviar
 
 
 class AuthService:
@@ -71,3 +77,30 @@ class AuthService:
         usuario.eliminado_en = func.localtimestamp()
         self.db.commit()
         self.tokens.revocar_todos(usuario.id)
+
+    # ---------- recuperar contraseña
+    def pedir_recuperacion(self, email: str) -> None:
+        """Manda un enlace de un solo uso (1 h). No revela si el email existe."""
+        usuario = self.repo.buscar_por_email(email)
+        if usuario is None or usuario.eliminado_en is not None:
+            return
+        token = secrets.token_urlsafe(32)
+        self.db.add(PasswordReset(usuario_id=usuario.id, token_hash=hashlib.sha256(token.encode()).hexdigest(),
+                                  expira_en=func.localtimestamp() + timedelta(hours=1)))
+        self.db.commit()
+        enviar(usuario.email, "Recuperá tu contraseña de Keepsy",
+               f"Hola {usuario.nombre}, entrá a este enlace para elegir una contraseña nueva (vale 1 hora):\n\n"
+               f"{settings.APP_URL.rstrip('/')}/restablecer?token={token}\n\nSi no fuiste vos, ignorá este mensaje.")
+
+    def restablecer_password(self, token: str, nueva: str) -> None:
+        pr = self.db.query(PasswordReset).filter(
+            PasswordReset.token_hash == hashlib.sha256(token.encode()).hexdigest(),
+            PasswordReset.usado_en.is_(None), PasswordReset.expira_en > func.localtimestamp(),
+        ).with_for_update().first()
+        usuario = self.repo.buscar_activo(pr.usuario_id) if pr else None
+        if pr is None or usuario is None:
+            raise BadRequestError("El enlace no es válido o ya venció")
+        pr.usado_en = func.localtimestamp()
+        usuario.password_hash = hash_password(nueva)
+        self.db.commit()
+        self.tokens.revocar_todos(usuario.id)  # cierra todas las sesiones abiertas

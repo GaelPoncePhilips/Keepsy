@@ -8,7 +8,7 @@ import { useUi } from '../../stores/ui'
 
 const OPCIONES = [
   { id: 'publicacion', label: 'Publicación', icon: 'photo_library', to: '/crear/publicacion', desc: 'Foto con descripción', tono: 'bg-primary-container text-on-primary-container' },
-  { id: 'reel', label: 'Reel', icon: 'movie', to: '/crear/reel', desc: 'Video vertical', tono: 'bg-primary text-on-primary' },
+  { id: 'reel', label: 'Keep', icon: 'movie', to: '/crear/reel', desc: 'Video vertical', tono: 'bg-primary text-on-primary' },
   { id: 'story', label: 'Story', icon: 'history_toggle_off', to: '/crear/story', desc: 'Dura 24 horas', tono: 'bg-tertiary-container text-on-tertiary-container' },
   { id: 'album', label: 'Álbum', icon: 'photo_album', to: '/albumes/nuevo', desc: 'Con amigos', tono: 'bg-primary-container text-on-primary-container' },
 ] as const

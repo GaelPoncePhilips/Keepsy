@@ -53,6 +53,20 @@ route(
   true,
 )
 
+// En el mock no hay mail: el enlace "llega" con un token fijo.
+route('POST', '/auth/recuperar', ({ body }) => { reqStr(obj(body), 'email'); return undefined }, true)
+route(
+  'POST',
+  '/auth/restablecer',
+  ({ body }) => {
+    const b = obj(body)
+    if (reqStr(b, 'token') !== 'mock') throw badRequest('El enlace no es válido o ya venció')
+    if (reqStr(b, 'nueva').length < 8) throw badRequest('La contraseña debe tener al menos 8 caracteres')
+    return undefined
+  },
+  true,
+)
+
 route('GET', '/auth/me', ({ db, yo }) => publico(usuario(db, yo)))
 
 // ---------- Usuarios
@@ -66,7 +80,7 @@ route(
     const email = reqStr(b, 'email', 254).toLowerCase()
     if (!EMAIL_RE.test(email)) throw badRequest('Email inválido')
     const password = reqStr(b, 'password')
-    if (password.length < 6) throw badRequest('La contraseña debe tener al menos 6 caracteres')
+    if (password.length < 8) throw badRequest('La contraseña debe tener al menos 8 caracteres')
     const nombre = reqStr(b, 'nombre', 100)
     const bio = optStr(b, 'bio', 150) ?? null
     if (db.usuarios.some((u) => u.username === username)) throw conflict('El username ya existe')

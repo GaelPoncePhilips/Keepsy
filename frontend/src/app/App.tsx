@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, type Locat
 import { ErrorBoundary } from '../components/ErrorBoundary'
 import { CenteredLoader } from '../components/ui/Feedback'
 import { LoginPage } from '../features/auth/LoginPage'
+import { RecuperarPage, RestablecerPage } from '../features/auth/RecuperarPage'
 import { RegisterPage } from '../features/auth/RegisterPage'
 import { HomePage } from '../features/feed/HomePage'
 import { ProfilePage } from '../features/profile/ProfilePage'
@@ -69,6 +70,8 @@ function AppRoutes() {
         <Route element={<OnlyAnon />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
+          <Route path="/recuperar" element={<RecuperarPage />} />
+          <Route path="/restablecer" element={<RestablecerPage />} />
         </Route>
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>

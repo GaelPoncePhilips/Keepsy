@@ -210,6 +210,7 @@ CREATE TABLE conversacion_participante (
     estado          VARCHAR(10) NOT NULL DEFAULT 'aceptada' CHECK (estado IN ('solicitud', 'aceptada')),
     ultima_lectura  TIMESTAMP,
     fecha_ingreso   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    oculta_hasta    INT,                                   -- mensajes con id <= este no se ven (chat eliminado)
     PRIMARY KEY (conversacion_id, usuario_id)
 );
 CREATE INDEX idx_conv_participante_usuario ON conversacion_participante (usuario_id, estado);
@@ -262,6 +263,16 @@ CREATE TABLE refresh_token (
     creado_en   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX idx_refresh_token_usuario ON refresh_token (usuario_id);
+
+CREATE TABLE password_reset (
+    id          SERIAL PRIMARY KEY,
+    usuario_id  INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
+    token_hash  CHAR(64)  NOT NULL UNIQUE,
+    expira_en   TIMESTAMP NOT NULL,
+    usado_en    TIMESTAMP,
+    creado_en   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX idx_password_reset_usuario ON password_reset (usuario_id);
 
 
 -- ---------------------------------------------------------------------

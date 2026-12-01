@@ -7,7 +7,6 @@ import { formaStory } from '../../lib/formasM3'
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { Icon } from '../../components/ui/Icon'
-import { IconButton } from '../../components/ui/IconButton'
 import { ActionMenu, Confirm } from '../../components/ui/Overlay'
 import { vibrar } from '../../lib/haptics'
 import { cn, useAsync } from '../../lib/hooks'
@@ -150,7 +149,11 @@ export function HighlightsRow({ usuarioId, esPropio }: { usuarioId: number; esPr
       vibrar('click')
       setDragX(0)
       setArrastrando(null)
-      if (soltar) void guardarOrden(lista.map((d) => d.id))
+      if (soltar) {
+        // Mantener presionado sin mover = opciones (en táctil no hay clic derecho).
+        if (lista.map((d) => d.id).join(',') === ordenInicial.current.join(',')) setMenu(lista.find((d) => d.id === g.id) ?? null)
+        else void guardarOrden(lista.map((d) => d.id))
+      }
     }
     if (!g.arrastrando && !g.movido && soltar) navigate(`/destacadas/${g.id}`)
     gesto.current = null
@@ -170,7 +173,7 @@ export function HighlightsRow({ usuarioId, esPropio }: { usuarioId: number; esPr
       arrastrando: false,
       movido: false,
     }
-    if (esPropio && lista.length > 1) {
+    if (esPropio) {
       g.timer = window.setTimeout(() => {
         g.arrastrando = true
         ordenInicial.current = lista.map((x) => x.id)
@@ -235,7 +238,7 @@ export function HighlightsRow({ usuarioId, esPropio }: { usuarioId: number; esPr
     <section aria-label="Destacadas" className="py-3">
       {esPropio && (pista || arrastrando !== null) && (
         <p className="type-label-m anim-fade-in px-4 pb-2 text-on-surface-variant" role="status">
-          {arrastrando !== null ? 'Arrastrá y soltá para cambiar el orden' : 'Mantené presionada una destacada y arrastrala'}
+          {arrastrando !== null ? 'Arrastrá y soltá para cambiar el orden' : 'Mantené presionada una destacada para reordenarla'}
         </p>
       )}
       <ul ref={ulRef} className={cn('no-scrollbar flex gap-4 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-1', arrastrando !== null && 'overflow-x-hidden')}>
@@ -284,9 +287,6 @@ export function HighlightsRow({ usuarioId, esPropio }: { usuarioId: number; esPr
                 </span>
               </button>
               <span className="type-label-m w-full truncate text-center">{d.titulo}</span>
-              {esPropio && arrastrando === null && (
-                <IconButton icon="more_horiz" label={`Opciones de ${d.titulo}`} size={18} onClick={() => setMenu(d)} />
-              )}
             </li>
           )
         })}
