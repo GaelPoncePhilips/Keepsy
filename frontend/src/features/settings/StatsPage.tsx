@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router'
 import { ScreenHeader } from '../../components/shared'
 import { Avatar } from '../../components/ui/Avatar'
 import { FilterChip } from '../../components/ui/Controls'
+import { Icon } from '../../components/ui/Icon'
 import { CenteredLoader, ErrorState } from '../../components/ui/Feedback'
 import { useAsync } from '../../lib/hooks'
 import { numeroCorto, plural } from '../../lib/time'
@@ -21,15 +22,27 @@ function haceDias(n: number): string {
 
 type Atajo = '7' | '30' | 'todo' | null
 
-function CampoFecha({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+/** Campo de fecha: se ve como un campo propio, pero el selector es el nativo del celular (input date transparente encima). */
+function CampoFecha({ label, value, onChange, min, max }: { label: string; value: string; onChange: (v: string) => void; min?: string; max?: string }) {
+  const texto = value
+    ? new Date(`${value}T12:00:00`).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' })
+    : 'Sin límite'
   return (
-    <label className="flex flex-col gap-1">
+    <label className="relative flex flex-col gap-1">
       <span className="type-label-m text-on-surface-variant">{label}</span>
+      <span className="state flex h-12 items-center gap-2 rounded-md border border-outline-variant bg-surface-container-low px-3 type-body-l text-on-surface">
+        <Icon name="calendar_month" size={20} className="text-primary" />
+        {texto}
+      </span>
       <input
         type="date"
+        aria-label={label}
         value={value}
+        min={min}
+        max={max}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 rounded-xs border border-outline bg-transparent px-3 type-body-l text-on-surface outline-none focus:border-2 focus:border-primary"
+        onClick={(e) => e.currentTarget.showPicker?.()}
+        className="absolute inset-x-0 top-5 bottom-0 cursor-pointer opacity-0"
       />
     </label>
   )
@@ -63,6 +76,7 @@ export function StatsPage() {
           <CampoFecha
             label="Desde"
             value={desde}
+            max={hasta || undefined}
             onChange={(v) => {
               setDesde(v)
               setAtajo(null)
@@ -71,6 +85,7 @@ export function StatsPage() {
           <CampoFecha
             label="Hasta"
             value={hasta}
+            min={desde || undefined}
             onChange={(v) => {
               setHasta(v)
               setAtajo(null)
@@ -85,7 +100,7 @@ export function StatsPage() {
       ) : s ? (
         <div className="flex flex-col gap-8 px-4 pt-8">
           <p className="type-headline-s">
-            Publicaste <span className="emphasized">{plural(s.cantidad_posts, 'foto', 'fotos')}</span>
+            Publicaste <span className="emphasized">{plural(s.cantidad_posts, 'publicación', 'publicaciones')}</span>
           </p>
           <p className="type-headline-s">
             En promedio, <span className="type-display-s emphasized">{s.promedio_likes_por_post.toLocaleString('es-AR', { maximumFractionDigits: 1 })}</span> Me gusta por publicación

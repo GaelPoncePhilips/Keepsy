@@ -200,3 +200,12 @@ def test_eliminar_chat_solo_lo_oculta(usuarios):
     assert [x["id"] for x in lista] == [c["id"]]  # vuelve, sin duplicar
     assert [m["texto"] for m in ana.get(f"/conversaciones/{c['id']}/mensajes").json()] == ["¿seguís?"]  # sin lo viejo
     assert ana.post("/conversaciones", {"participantes": [beto.id]}).json()["id"] == c["id"]
+
+
+def test_estadisticas_incluyen_el_dia_hasta(usuarios):
+    from datetime import date
+    ana = usuarios[0]
+    ana.post("/posts", {"tipo": "foto", "url_imagen": "http://x/a.jpg"})
+    hoy = date.today().isoformat()
+    r = ana.get(f"/usuarios/{ana.id}/estadisticas", params={"desde": hoy, "hasta": hoy})
+    assert r.status_code == 200 and r.json()["cantidad_posts"] == 1

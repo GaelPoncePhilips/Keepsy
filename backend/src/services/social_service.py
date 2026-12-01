@@ -1,5 +1,5 @@
 """Listas de seguidores, bloqueos (HU10), mejores amigos (HU8), estadísticas (HU12) y sugerencias."""
-from datetime import datetime
+from datetime import datetime, time, timedelta
 
 from sqlalchemy.orm import Session
 
@@ -44,6 +44,8 @@ class SocialService:
         return [SugerenciaDTO(**f) for f in self.seguidores.sugerencias(yo, limit, offset)]
 
     def estadisticas(self, yo: int, desde: datetime | None, hasta: datetime | None) -> EstadisticasDTO:
+        if hasta and hasta.time() == time(0):
+            hasta += timedelta(days=1)  # "hasta" como fecha (sin hora) incluye ese día entero
         if desde and hasta and desde >= hasta:
             raise BadRequestError("'desde' tiene que ser anterior a 'hasta'")
         return EstadisticasDTO(**self.usuarios.estadisticas(yo, desde, hasta))
