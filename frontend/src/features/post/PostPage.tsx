@@ -1,10 +1,11 @@
 import { useDescripcion } from '../../lib/eventos'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { navegarConZoom } from '../../lib/transicion'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { ScreenHeader } from '../../components/shared'
 import { Avatar } from '../../components/ui/Avatar'
 import { CenteredLoader, EmptyState, ErrorState } from '../../components/ui/Feedback'
+import { IconButton } from '../../components/ui/IconButton'
 import { Dialog } from '../../components/ui/Overlay'
 import { useAsync, useIsMobile } from '../../lib/hooks'
 import { fechaLarga, numeroCorto, tiempoCorto } from '../../lib/time'
@@ -24,6 +25,57 @@ function usePost() {
   const postId = Number(id)
   const estado = useAsync(() => postsApi.obtenerPost(postId), [postId])
   return { postId, ...estado }
+}
+
+/**
+ * Publicación anterior / siguiente del mismo autor (el orden del perfil: más nuevas primero).
+ * Se navega con replace para que "volver" siga llevando al perfil. Flechas ← → del teclado.
+ */
+function useVecinas(post: Post | null | undefined) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const lista = useAsync(() => (post ? postsApi.postsDeUsuario(post.usuario_id, { limit: 50 }) : Promise.resolve([])), [post?.usuario_id])
+  const ids = (lista.data ?? []).map((p) => p.id)
+  const i = post ? ids.indexOf(post.id) : -1
+  const anterior = i > 0 ? ids[i - 1] : null
+  const siguiente = i >= 0 && i < ids.length - 1 ? ids[i + 1] : null
+  const ir = (id: number | null) => {
+    if (id !== null) void navigate(`/p/${id}`, { replace: true, state: location.state })
+  }
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (t.closest('input, textarea, [contenteditable]')) return
+      if (e.key === 'ArrowLeft') ir(anterior)
+      else if (e.key === 'ArrowRight') ir(siguiente)
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  })
+  return { anterior, siguiente, ir }
+}
+
+function FlechasVecinas({ v }: { v: ReturnType<typeof useVecinas> }) {
+  return (
+    <span className="flex">
+      <IconButton icon="chevron_left" label="Publicación anterior" disabled={v.anterior === null} onClick={() => v.ir(v.anterior)} />
+      <IconButton icon="chevron_right" label="Publicación siguiente" disabled={v.siguiente === null} onClick={() => v.ir(v.siguiente)} />
+    </span>
+  )
+}
+
+/** Escritorio: flechas a los costados del contenedor. */
+function FlechasLaterales({ v }: { v: ReturnType<typeof useVecinas> }) {
+  return (
+    <>
+      {v.anterior !== null && (
+        <IconButton className="absolute top-1/2 -left-14 -translate-y-1/2" icon="chevron_left" label="Publicación anterior" variant="tonal" onClick={() => v.ir(v.anterior)} />
+      )}
+      {v.siguiente !== null && (
+        <IconButton className="absolute top-1/2 -right-14 -translate-y-1/2" icon="chevron_right" label="Publicación siguiente" variant="tonal" onClick={() => v.ir(v.siguiente)} />
+      )}
+    </>
+  )
 }
 
 function ErrorDePost({ error, onRetry }: { error: unknown; onRetry: () => void }) {
@@ -193,10 +245,11 @@ export function PostPage() {
   const navigate = useNavigate()
   const isMobile = useIsMobile()
   const { data, error, loading, reload } = usePost()
+  const vecinas = useVecinas(data)
   const salir = () => navegarConZoom(navigate, -1)
   return (
     <div className="mx-auto w-full max-w-[935px] md:px-4 md:py-6">
-      {isMobile && <ScreenHeader title="Publicación" onBack={salir} />}
+      {isMobile && <ScreenHeader title="Publicación" onBack={salir} action={data ? <FlechasVecinas v={vecinas} /> : undefined} />}
       {loading && !data ? (
         <CenteredLoader />
       ) : error ? (
@@ -204,8 +257,11 @@ export function PostPage() {
       ) : !data ? null : isMobile ? (
         <DetalleMovil post={data} onDeleted={() => navigate('/')} />
       ) : (
-        <div className="h-[min(85vh,720px)] overflow-hidden rounded-xs border border-outline-variant">
-          <DetalleDosColumnas post={data} onDeleted={() => navigate('/')} />
+        <div className="relative h-[min(85vh,720px)] rounded-xs border border-outline-variant">
+          <div className="size-full overflow-hidden">
+            <DetalleDosColumnas post={data} onDeleted={() => navigate('/')} />
+          </div>
+          <FlechasLaterales v={vecinas} />
         </div>
       )}
     </div>
@@ -217,11 +273,12 @@ export function PostModal() {
   const navigate = useNavigate()
   const isMobile = useIsMobile()
   const { data, error, loading, reload } = usePost()
+  const vecinas = useVecinas(data)
   const cerrar = () => navegarConZoom(navigate, -1)
   if (isMobile) {
     return (
       <div className="fixed inset-0 z-40 overflow-y-auto bg-surface">
-        <ScreenHeader title="Publicación" onBack={cerrar} />
+        <ScreenHeader title="Publicación" onBack={cerrar} action={data ? <FlechasVecinas v={vecinas} /> : undefined} />
         {loading && !data ? (
           <CenteredLoader />
         ) : error ? (
@@ -234,7 +291,7 @@ export function PostModal() {
   }
   return (
     <Dialog open onClose={cerrar} width={1100} hideHeader className="overflow-hidden p-0">
-      <div className="h-[min(90vh,820px)]">
+      <div className="relative h-[min(90vh,820px)]">
         {loading && !data ? (
           <CenteredLoader className="h-full" />
         ) : error ? (
@@ -242,6 +299,12 @@ export function PostModal() {
         ) : data ? (
           <DetalleDosColumnas post={data} onDeleted={cerrar} />
         ) : null}
+        {data && (
+          <div className="pointer-events-none absolute inset-x-2 top-1/2 z-20 flex -translate-y-1/2 justify-between [&>*]:pointer-events-auto">
+            <IconButton icon="chevron_left" label="Publicación anterior" variant="tonal" disabled={vecinas.anterior === null} onClick={() => vecinas.ir(vecinas.anterior)} />
+            <IconButton icon="chevron_right" label="Publicación siguiente" variant="tonal" disabled={vecinas.siguiente === null} onClick={() => vecinas.ir(vecinas.siguiente)} />
+          </div>
+        )}
       </div>
     </Dialog>
   )
