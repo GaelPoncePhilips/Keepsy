@@ -50,8 +50,8 @@ export const comentar = (id: number, texto: string) => api.post<Comentario>(`/po
 /** DELETE /comentarios/{id} → 204. Autor del comentario o dueño del post */
 export const borrarComentario = (id: number) => api.del(`/comentarios/${id}`)
 
-/** GET /usuarios/{id}/feed?limit&offset → Post[] de seguidos, fecha desc. Solo dueño */
-export const feed = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/feed`, { ...p })
+/** GET /usuarios/{id}/feed?limit&offset&modo=mixto → Post[] de seguidos (por fecha) mezclados con posts de cuentas públicas. Solo dueño */
+export const feed = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/feed`, { ...p, modo: 'mixto', semilla: SEMILLA })
 
 /** GET /usuarios/{id}/reels/feed?limit&offset → Post[] recomendados. 403 si reels_desactivados */
 export const reelsFeed = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/reels/feed`, { ...p, semilla: SEMILLA })

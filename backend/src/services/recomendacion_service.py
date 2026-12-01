@@ -15,6 +15,7 @@ from src.repositories.sql import POST_COLUMNAS, POST_FROM
 from src.utils.errors import ForbiddenError
 
 PATRON_FEED = ("amigo", "interes", "cercano", "popular")
+PATRON_MIXTO = ("seguidos", "seguidos", "otros")
 PATRON_EXPLORAR = ("interes", "interes", "popular")
 
 
@@ -69,6 +70,13 @@ class RecomendacionService:
         # Conocidos primero: celebridades que sigo, después populares que no sigo.
         colas["popular"] = colas["popular"] + descubrir["popular"]
         return self._detalles(intercalar(barajar(colas, semilla), PATRON_FEED, n)[offset:], actual.id)
+
+    def feed_mixto(self, actual: Usuario, limit: int, offset: int, semilla: int = 0) -> list[PostDetalleDTO]:
+        """Inicio: 2 posts de seguidos por cada uno de cualquier cuenta pública (se saltea la categoría que se agote)."""
+        n = limit + offset
+        colas = self.repo.mixto(actual.id, actual.reels_desactivados, n)
+        colas["otros"] = barajar({"otros": colas["otros"]}, semilla)["otros"]
+        return self._detalles(intercalar(colas, PATRON_MIXTO, n)[offset:], actual.id)
 
     def feed(self, actual: Usuario, limit: int, offset: int, semilla: int = 0) -> list[PostDetalleDTO]:
         return self._mezcla(actual, None, actual.reels_desactivados, limit, offset, semilla)

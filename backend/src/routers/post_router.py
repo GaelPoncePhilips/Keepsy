@@ -51,10 +51,12 @@ def listar_reels_de_usuario(usuario_id: int, pag: Pagina = Depends(),
 
 # ---------- Feed y recomendaciones (HU6, EXTRA)
 @router.get("/usuarios/{usuario_id}/feed", response_model=list[PostDetalleDTO])
-def feed(usuario_id: int, modo: Literal["cronologico", "recomendado"] = "cronologico", semilla: int = 0, pag: Pagina = Depends(),
+def feed(usuario_id: int, modo: Literal["cronologico", "recomendado", "mixto"] = "cronologico", semilla: int = 0, pag: Pagina = Depends(),
          db: Session = Depends(get_db), actual: Usuario = Depends(get_current_user)):
-    """cronologico (HU6): seguidos por fecha. recomendado: intercala amigos, intereses, cercanos y celebridades."""
+    """cronologico (HU6): seguidos por fecha. mixto: seguidos + posts de cualquier cuenta pública. recomendado: intercala amigos, intereses, cercanos y celebridades."""
     verificar_dueno(usuario_id, actual)
+    if modo == "mixto":
+        return RecomendacionService(db).feed_mixto(actual, pag.limit, pag.offset, semilla)
     if modo == "recomendado":
         return RecomendacionService(db).feed(actual, pag.limit, pag.offset, semilla)
     return PostService(db).feed(actual, pag.limit, pag.offset)

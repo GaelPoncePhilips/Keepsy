@@ -85,6 +85,30 @@ class RecomendacionRepository:
             out[cat].append((id_, score, motivos[cat]))
         return out
 
+    def mixto(self, yo: int, sin_reels: bool, n: int) -> dict[str, list[tuple]]:
+        """Feed de inicio: lo último de quienes sigo (por fecha) y, aparte, posts recientes de cualquier cuenta
+        pública que no sigo (sin ventana de tiempo: sirve con pocos posts). El pool de 'otros' es fijo para que
+        la paginación no cambie de orden al pedir más."""
+        filas = self.db.execute(text(f"""
+            (SELECT 'seguidos' AS lista, p.id, extract(epoch FROM p.fecha_publicacion)::float AS score
+             FROM post p JOIN usuario u ON u.id = p.usuario_id AND {sin_bloqueo('u')}
+             WHERE p.usuario_id IN (SELECT seguido_id FROM seguidores WHERE seguidor_id = :yo AND estado = 'aceptado')
+               AND {FILTRO_TIPO}
+             ORDER BY p.fecha_publicacion DESC, p.id DESC LIMIT :n)
+            UNION ALL
+            (SELECT 'otros', p.id, (1 / power({HORAS} + 2, 0.8))::float
+             FROM post p JOIN usuario u ON u.id = p.usuario_id AND {sin_bloqueo('u')}
+             WHERE p.usuario_id <> :yo AND NOT u.es_privada
+               AND NOT EXISTS (SELECT 1 FROM seguidores s WHERE s.seguidor_id = :yo AND s.seguido_id = u.id)
+               AND {FILTRO_TIPO}
+             ORDER BY p.fecha_publicacion DESC, p.id DESC LIMIT 200)"""),
+            {"yo": yo, "tipo": None, "sin_reels": sin_reels, "n": n}).all()
+        motivos = {"seguidos": "de una cuenta que seguís", "otros": "sugerida para vos"}
+        out: dict[str, list[tuple]] = {"seguidos": [], "otros": []}
+        for lista, id_, score in filas:
+            out[lista].append((id_, score, motivos[lista]))
+        return out
+
     def descubrir(self, yo: int, tipo: str | None, sin_reels: bool, n: int) -> dict[str, list[tuple]]:
         """Posts de cuentas públicas que NO sigo, en dos listas:
         - interes: colaborativo 40% + hashtags 30% + likes de mis seguidos 15% + popularidad 15% (7 días)

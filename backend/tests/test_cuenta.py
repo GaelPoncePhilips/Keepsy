@@ -209,3 +209,14 @@ def test_estadisticas_incluyen_el_dia_hasta(usuarios):
     hoy = date.today().isoformat()
     r = ana.get(f"/usuarios/{ana.id}/estadisticas", params={"desde": hoy, "hasta": hoy})
     assert r.status_code == 200 and r.json()["cantidad_posts"] == 1
+
+
+def test_feed_mixto_incluye_cuentas_que_no_sigo(usuarios):
+    ana, beto, caro = usuarios[0], usuarios[1], usuarios[2]
+    ana.post(f"/usuarios/{beto.id}/seguir")
+    pb = beto.post("/posts", {"tipo": "foto", "url_imagen": "http://x/b.jpg"}).json()
+    pc = caro.post("/posts", {"tipo": "foto", "url_imagen": "http://x/c.jpg"}).json()
+    solo = [p["id"] for p in ana.get(f"/usuarios/{ana.id}/feed").json()]
+    assert solo == [pb["id"]]
+    mixto = [p["id"] for p in ana.get(f"/usuarios/{ana.id}/feed", params={"modo": "mixto", "semilla": 7}).json()]
+    assert sorted(mixto) == sorted([pb["id"], pc["id"]])
