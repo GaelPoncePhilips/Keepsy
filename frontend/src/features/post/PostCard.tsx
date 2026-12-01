@@ -122,18 +122,34 @@ export function useRepost(post: Post) {
   return { republicado, cantidad, alternar }
 }
 
+/** Preferencia de sonido para los videos del feed: si la persona lo activó una vez, los siguientes arrancan con sonido. */
+let sonidoActivado = false
+
 /** Media del post (imagen o video de reel) con doble tap = like. */
 export function PostMedia({ post, onDoubleLike, onOpen, fill }: { post: Post; onDoubleLike: () => void; onOpen?: () => void; fill?: boolean }) {
   const [corazon, setCorazon] = useState(0)
   const videoRef = useRef<HTMLVideoElement>(null)
   const ultimoTap = useRef(0)
+  const [conSonido, setConSonido] = useState(sonidoActivado)
+
+  // React no actualiza `muted` del <video> tras el primer render: se fija a mano.
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.muted = !conSonido
+  }, [conSonido])
 
   useEffect(() => {
     const v = videoRef.current
     if (!v) return
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e?.isIntersecting) void v.play().catch(() => undefined)
+        if (e?.isIntersecting) {
+          v.play().catch(() => {
+            // Sin gesto previo el navegador bloquea el audio: arranca mudo.
+            v.muted = true
+            setConSonido(false)
+            void v.play().catch(() => undefined)
+          })
+        }
         else v.pause()
       },
       { threshold: 0.6 },
@@ -172,7 +188,6 @@ export function PostMedia({ post, onDoubleLike, onOpen, fill }: { post: Post; on
           ref={videoRef}
           src={post.url_video}
           poster={post.url_imagen}
-          muted
           loop
           playsInline
           className={cn('size-full', fill ? 'object-contain' : 'object-cover')}
@@ -188,6 +203,20 @@ export function PostMedia({ post, onDoubleLike, onOpen, fill }: { post: Post; on
           draggable={false}
           className={cn('size-full', fill ? 'object-contain' : 'object-cover')}
         />
+      )}
+      {post.tipo === 'reel' && post.url_video && (
+        <span className="absolute right-2 bottom-2 z-10" onClick={(e) => e.stopPropagation()}>
+          <IconButton
+            icon={conSonido ? 'volume_up' : 'volume_off'}
+            label={conSonido ? 'Silenciar' : 'Activar sonido'}
+            size={20}
+            className="bg-black/50 text-white"
+            onClick={() => {
+              sonidoActivado = !conSonido
+              setConSonido(!conSonido)
+            }}
+          />
+        </span>
       )}
       {corazon > 0 && (
         <span key={corazon} className="heart-pop pointer-events-none absolute inset-0 flex items-center justify-center text-white drop-shadow-lg">
