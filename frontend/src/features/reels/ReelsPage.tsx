@@ -9,11 +9,12 @@ import { Button } from '../../components/ui/Button'
 import { CenteredLoader, EmptyState, ErrorState } from '../../components/ui/Feedback'
 import { Icon } from '../../components/ui/Icon'
 import { IconButton } from '../../components/ui/IconButton'
+import { Confirm } from '../../components/ui/Overlay'
 import { vibrar } from '../../lib/haptics'
 import { cn, useAsync, useInfinite, useIsMobile } from '../../lib/hooks'
 import { numeroCorto } from '../../lib/time'
 import { ApiError, mensajeDeError } from '../../services/client'
-import { darLike, obtenerPost, quitarLike, reelsFeed } from '../../services/posts'
+import { borrarPost, darLike, obtenerPost, quitarLike, reelsFeed } from '../../services/posts'
 import { alternarGuardado, estaGuardado } from '../../services/temporal/local'
 import { useRepost } from '../post/PostCard'
 import { perfil } from '../../services/usuarios'
@@ -91,6 +92,17 @@ function ReelItem({
   const [relacion, setRelacion] = useState<Relacion | null>(null)
   const [esPrivada, setEsPrivada] = useState<boolean | undefined>(undefined)
   const esMio = post.usuario_id === yo.id
+  const [confirmBorrar, setConfirmBorrar] = useState(false)
+  const [borrado, setBorrado] = useState(false)
+  const borrar = async () => {
+    try {
+      await borrarPost(post.id)
+      snackbar('Keep eliminado')
+      setBorrado(true)
+    } catch (e) {
+      snackbar(mensajeDeError(e))
+    }
+  }
   const rep = useRepost(post)
 
   useEffect(() => {
@@ -262,6 +274,11 @@ function ReelItem({
           onClick={onToggleMute}
         />
       </span>
+      {esMio && (
+        <span className="absolute top-[calc(12px+env(safe-area-inset-top))] right-3 z-20">
+          <IconButton icon="delete" label="Eliminar keep" size={20} className="bg-black/40 text-white" onClick={() => setConfirmBorrar(true)} />
+        </span>
+      )}
       <div className={cn('pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end gap-3 bg-gradient-to-t from-black/60 via-black/25 to-transparent px-4 pt-16 pb-4', mobile && 'pr-2')}>
         <div className="pointer-events-auto flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex items-center gap-2">
@@ -283,6 +300,7 @@ function ReelItem({
     </div>
   )
 
+  if (borrado) return null
   return (
     <section ref={raiz} aria-label={`Keep de ${post.autor_username}`} className="relative flex h-full w-full snap-start snap-always items-center justify-center gap-4">
       {!mobile && <Ambient src={post.url_imagen} active={visible} />}
@@ -292,6 +310,15 @@ function ReelItem({
         {tarjeta}
         {!mobile && <div className="self-end pb-4">{acciones}</div>}
       </div>
+      <Confirm
+        open={confirmBorrar}
+        title="¿Eliminar keep?"
+        text="Esta acción no se puede deshacer."
+        confirmLabel="Eliminar"
+        destructive
+        onConfirm={() => void borrar()}
+        onClose={() => setConfirmBorrar(false)}
+      />
       <CommentsSheet
         postId={post.id}
         postOwnerId={post.usuario_id}
