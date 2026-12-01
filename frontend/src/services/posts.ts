@@ -1,4 +1,7 @@
 /** Posts y reels, likes, comentarios, feed, explorar y hashtags. */
+
+/** Una por visita a la app: el servidor baraja explorar y Keeps distinto cada vez, pero estable mientras se pagina. */
+const SEMILLA = 1 + Math.floor(Math.random() * 1_000_000)
 import type {
   Comentario,
   CreatePostBody,
@@ -51,10 +54,10 @@ export const borrarComentario = (id: number) => api.del(`/comentarios/${id}`)
 export const feed = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/feed`, { ...p })
 
 /** GET /usuarios/{id}/reels/feed?limit&offset → Post[] recomendados. 403 si reels_desactivados */
-export const reelsFeed = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/reels/feed`, { ...p })
+export const reelsFeed = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/reels/feed`, { ...p, semilla: SEMILLA })
 
 /** GET /usuarios/{id}/explorar?limit&offset → Post[] recomendados (con motivo) */
-export const explorar = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/explorar`, { ...p })
+export const explorar = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/explorar`, { ...p, semilla: SEMILLA })
 
 /** GET /hashtags/tendencia → HashtagTendencia[] (top 10, 24 h, cuentas públicas) */
 export const tendencias = () => api.get<HashtagTendencia[]>('/hashtags/tendencia')

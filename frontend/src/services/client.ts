@@ -168,6 +168,7 @@ async function viaFetch<T>(method: HttpMethod, fullPath: string, body: unknown):
     res = await fetch(`${env.apiUrl}${fullPath}`, {
       method,
       headers,
+      cache: 'no-store', // iOS puede reutilizar respuestas GET viejas (likes, feed) sin esto
       body: body === undefined ? undefined : esForm ? body : JSON.stringify(body),
     })
   } catch {

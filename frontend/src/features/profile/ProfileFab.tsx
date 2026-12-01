@@ -34,15 +34,17 @@ function FabAccion({ tab }: { tab: Exclude<ProfileTab, 'republicaciones'> }) {
   }, [tab])
 
   useEffect(() => {
-    let ultimo = window.scrollY
+    // En la app instalada scrollea el body, no la ventana (ver index.css): se escucha en captura.
+    const pos = () => window.scrollY || document.body.scrollTop
+    let ultimo = pos()
     const h = () => {
-      const y = window.scrollY
+      const y = pos()
       if (Math.abs(y - ultimo) < 8) return
       setExtendido(y < ultimo || y < 80)
       ultimo = y
     }
-    window.addEventListener('scroll', h, { passive: true })
-    return () => window.removeEventListener('scroll', h)
+    window.addEventListener('scroll', h, { passive: true, capture: true })
+    return () => window.removeEventListener('scroll', h, { capture: true })
   }, [])
 
   return createPortal(

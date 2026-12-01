@@ -51,27 +51,27 @@ def listar_reels_de_usuario(usuario_id: int, pag: Pagina = Depends(),
 
 # ---------- Feed y recomendaciones (HU6, EXTRA)
 @router.get("/usuarios/{usuario_id}/feed", response_model=list[PostDetalleDTO])
-def feed(usuario_id: int, modo: Literal["cronologico", "recomendado"] = "cronologico", pag: Pagina = Depends(),
+def feed(usuario_id: int, modo: Literal["cronologico", "recomendado"] = "cronologico", semilla: int = 0, pag: Pagina = Depends(),
          db: Session = Depends(get_db), actual: Usuario = Depends(get_current_user)):
     """cronologico (HU6): seguidos por fecha. recomendado: intercala amigos, intereses, cercanos y celebridades."""
     verificar_dueno(usuario_id, actual)
     if modo == "recomendado":
-        return RecomendacionService(db).feed(actual, pag.limit, pag.offset)
+        return RecomendacionService(db).feed(actual, pag.limit, pag.offset, semilla)
     return PostService(db).feed(actual, pag.limit, pag.offset)
 
 
 @router.get("/usuarios/{usuario_id}/explorar", response_model=list[PostDetalleDTO])
-def explorar(usuario_id: int, pag: Pagina = Depends(), db: Session = Depends(get_db),
+def explorar(usuario_id: int, semilla: int = 0, pag: Pagina = Depends(), db: Session = Depends(get_db),
              actual: Usuario = Depends(get_current_user)):
     verificar_dueno(usuario_id, actual)
-    return RecomendacionService(db).explorar(actual, pag.limit, pag.offset)
+    return RecomendacionService(db).explorar(actual, pag.limit, pag.offset, semilla)
 
 
 @router.get("/usuarios/{usuario_id}/reels/feed", response_model=list[PostDetalleDTO])
-def feed_reels(usuario_id: int, pag: Pagina = Depends(), db: Session = Depends(get_db),
+def feed_reels(usuario_id: int, semilla: int = 0, pag: Pagina = Depends(), db: Session = Depends(get_db),
                actual: Usuario = Depends(get_current_user)):
     verificar_dueno(usuario_id, actual)
-    return RecomendacionService(db).reels(actual, pag.limit, pag.offset)
+    return RecomendacionService(db).reels(actual, pag.limit, pag.offset, semilla)
 
 
 # ---------- Likes (HU5)

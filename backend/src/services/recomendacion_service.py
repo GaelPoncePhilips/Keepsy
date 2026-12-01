@@ -35,6 +35,17 @@ def intercalar(colas: dict[str, list[tuple]], patron: tuple[str, ...], hasta: in
     return salida
 
 
+def barajar(colas: dict[str, list[tuple]], semilla: int) -> dict[str, list[tuple]]:
+    """Sacude el orden dentro de cada categoría: el score se multiplica por un factor 0.5–1.5 que depende de
+    (semilla, post). Con la misma semilla el orden es estable (la paginación no repite ni saltea); otra semilla
+    (una por visita a la app) da otro orden. semilla=0 deja el ranking puro."""
+    if not semilla:
+        return colas
+    def factor(post_id: int) -> float:
+        return 0.5 + ((post_id * 2654435761 + semilla * 40503) % 1000) / 1000
+    return {k: sorted(v, key=lambda t: t[1] * factor(t[0]), reverse=True) for k, v in colas.items()}
+
+
 class RecomendacionService:
     def __init__(self, db: Session):
         self.db = db
@@ -50,24 +61,24 @@ class RecomendacionService:
         por_id = {f["id"]: dict(f) for f in filas}
         return [PostDetalleDTO(**por_id[i], motivo=motivo) for i, _, motivo in items if i in por_id]
 
-    def _mezcla(self, actual: Usuario, tipo: str | None, sin_reels: bool, limit: int, offset: int):
+    def _mezcla(self, actual: Usuario, tipo: str | None, sin_reels: bool, limit: int, offset: int, semilla: int = 0):
         n = limit + offset
         colas = self.repo.de_seguidos(actual.id, tipo, sin_reels, n)
         descubrir = self.repo.descubrir(actual.id, tipo, sin_reels, n)
         colas["interes"] = descubrir["interes"]
         # Conocidos primero: celebridades que sigo, después populares que no sigo.
         colas["popular"] = colas["popular"] + descubrir["popular"]
-        return self._detalles(intercalar(colas, PATRON_FEED, n)[offset:], actual.id)
+        return self._detalles(intercalar(barajar(colas, semilla), PATRON_FEED, n)[offset:], actual.id)
 
-    def feed(self, actual: Usuario, limit: int, offset: int) -> list[PostDetalleDTO]:
-        return self._mezcla(actual, None, actual.reels_desactivados, limit, offset)
+    def feed(self, actual: Usuario, limit: int, offset: int, semilla: int = 0) -> list[PostDetalleDTO]:
+        return self._mezcla(actual, None, actual.reels_desactivados, limit, offset, semilla)
 
-    def reels(self, actual: Usuario, limit: int, offset: int) -> list[PostDetalleDTO]:
+    def reels(self, actual: Usuario, limit: int, offset: int, semilla: int = 0) -> list[PostDetalleDTO]:
         if actual.reels_desactivados:
             raise ForbiddenError("Tenés los reels desactivados")
-        return self._mezcla(actual, "reel", False, limit, offset)
+        return self._mezcla(actual, "reel", False, limit, offset, semilla)
 
-    def explorar(self, actual: Usuario, limit: int, offset: int) -> list[PostDetalleDTO]:
+    def explorar(self, actual: Usuario, limit: int, offset: int, semilla: int = 0) -> list[PostDetalleDTO]:
         n = limit + offset
         colas = self.repo.descubrir(actual.id, None, actual.reels_desactivados, n)
-        return self._detalles(intercalar(colas, PATRON_EXPLORAR, n)[offset:], actual.id)
+        return self._detalles(intercalar(barajar(colas, semilla), PATRON_EXPLORAR, n)[offset:], actual.id)

@@ -10,7 +10,6 @@ import { cn, useEscape } from '../../lib/hooks'
 import { alRevalidar } from '../../lib/revalidar'
 import { useBadges } from '../../stores/badges'
 import { useUi } from '../../stores/ui'
-import { InstalarIos } from '../../components/InstalarIos'
 import { CreateMenu } from './CreateMenu'
 import { BottomNav, SideNav } from './Nav'
 import { MobileTopBar } from './TopBar'
@@ -106,7 +105,6 @@ export function AppLayout() {
       {!sinBarraInferior && <BottomNav />}
       <CreateMenu />
       <Snackbars />
-      <InstalarIos />
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, type Locat
 import { ErrorBoundary } from '../components/ErrorBoundary'
 import { CenteredLoader } from '../components/ui/Feedback'
 import { LoginPage } from '../features/auth/LoginPage'
+import { InstalarIos } from '../components/InstalarIos'
 import { RecuperarPage, RestablecerPage } from '../features/auth/RecuperarPage'
 import { RegisterPage } from '../features/auth/RegisterPage'
 import { HomePage } from '../features/feed/HomePage'
@@ -132,6 +133,7 @@ export function App() {
     <ErrorBoundary>
       <BrowserRouter>
         <AppRoutes />
+        <InstalarIos />
       </BrowserRouter>
     </ErrorBoundary>
   )

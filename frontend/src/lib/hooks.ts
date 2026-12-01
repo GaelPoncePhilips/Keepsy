@@ -19,6 +19,25 @@ export function limpiarCache(): void {
   cacheDatos.clear()
 }
 
+/** Un like cambia el post también en la caché: si no, al volver a una pantalla se vería el estado viejo. */
+function parchearLike(it: unknown, d: { postId: number; meGusta: boolean; cantidad: number }): void {
+  const o = it as Record<string, unknown> | null
+  if (o && typeof o === 'object' && o.id === d.postId && 'me_gusta' in o) {
+    o.me_gusta = d.meGusta
+    o.cantidad_likes = d.cantidad
+  }
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('keepsy:like', (e) => {
+    const d = (e as CustomEvent<{ postId: number; meGusta: boolean; cantidad: number }>).detail
+    for (const v of cacheDatos.values()) {
+      const items = (v as { items?: unknown } | null)?.items
+      if (Array.isArray(items)) items.forEach((it) => parchearLike(it, d))
+      else parchearLike(v, d)
+    }
+  })
+}
+
 function claveDe(fn: { toString: () => string }, deps: readonly unknown[], extra = ''): string | null {
   try {
     return `${extra}|${fn.toString()}|${JSON.stringify(deps)}`
