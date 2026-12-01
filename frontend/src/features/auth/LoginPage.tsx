@@ -52,9 +52,6 @@ export function LoginPage() {
         <Button type="submit" variant="filled" size="md" full disabled={enviando || !email || !password}>
           {enviando ? 'Ingresando…' : 'Iniciar sesión'}
         </Button>
-        <Link to="/recuperar" className="mt-3 text-center type-label-l text-primary">
-          ¿Olvidaste tu contraseña?
-        </Link>
       </form>
 
       {cuentasDev.length > 0 && (

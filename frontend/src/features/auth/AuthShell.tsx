@@ -9,7 +9,7 @@ export function AuthShell({ children, below }: { children: ReactNode; below: Rea
       <BlobBackdrop />
       <div className="w-full max-w-[350px] rounded-xs border-outline-variant sm:border sm:px-10 sm:pt-8 sm:pb-6">
         <div className="mb-6 flex flex-col items-center gap-2">
-          <img decoding="async" src="/logo.png" alt="" width={56} height={56} />
+          <img decoding="async" src={`${import.meta.env.BASE_URL}logo.png`} alt="" width={56} height={56} />
           <span className="wordmark text-5xl">keepsy</span>
         </div>
         {children}

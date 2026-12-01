@@ -21,8 +21,10 @@ export class ApiError extends Error implements ApiErrorBody {
   }
 }
 
-const TOKEN_KEY = 'keepsy.token'
-const REFRESH_KEY = 'keepsy.refresh'
+// El entorno de pruebas (/test) comparte origen con producción: sus sesiones van en otras claves.
+const SUFIJO = import.meta.env.BASE_URL === '/' ? '' : '.test'
+const TOKEN_KEY = `keepsy.token${SUFIJO}`
+const REFRESH_KEY = `keepsy.refresh${SUFIJO}`
 
 function leer(key: string): string | null {
   try {

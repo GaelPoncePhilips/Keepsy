@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
     '/media': { target: backend, changeOrigin: true },
   }
   return {
+    // Entorno de pruebas: VITE_BASE=/test/ (se sirve bajo keepsy.gaelcloud.org/test)
+    base: env.VITE_BASE || '/',
     plugins: [react(), tailwindcss()],
     server: {
       // Escucha en todas las interfaces para probar desde el celular en la misma red Wi-Fi.

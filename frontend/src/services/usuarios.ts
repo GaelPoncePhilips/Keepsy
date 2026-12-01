@@ -22,12 +22,6 @@ export const login = (body: LoginBody) => api.post<TokenDTO>('/auth/login', body
 /** POST /auth/logout — body {refresh_token} → 204. Revoca la familia del refresh token (solo backend real). */
 export const logout = (refresh_token: string) => api.post<void>('/auth/logout', { refresh_token })
 
-/** POST /auth/recuperar — body {email} → 204 siempre (no revela si el email existe). Manda un enlace por mail */
-export const recuperarPassword = (email: string) => api.post<void>('/auth/recuperar', { email })
-
-/** POST /auth/restablecer — body {token, nueva} → 204. 400 si el enlace venció o ya se usó */
-export const restablecerPassword = (token: string, nueva: string) => api.post<void>('/auth/restablecer', { token, nueva })
-
 /** GET /auth/me → Usuario (sin password) */
 export const me = () => api.get<Usuario>('/auth/me')
 

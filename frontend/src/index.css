@@ -65,9 +65,10 @@
   --keepsy-story-vista: linear-gradient(135deg, var(--keepsy-rosa-palido) 0%, var(--keepsy-rosa-claro) 100%);
   --keepsy-story-amigos: var(--keepsy-rojo);
   /* Íconos de la barra inferior sobre el vidrio oscuro */
-  --keepsy-nav-icono: var(--keepsy-rosa-claro);
+  --keepsy-nav-icono: var(--md-sys-color-primary);
   /* Fondo detrás de la lámina-blob (negro cálido, no azulado) */
-  --keepsy-fondo-blob: #060304;
+  --keepsy-fondo-blob: var(--md-sys-color-surface-container-high);
+  --blob-tinte: var(--md-sys-color-surface);
   --keepsy-logo: #a81e34;
   --nav-h: 50px;
   --feed-w: 470px;
@@ -79,6 +80,9 @@
   --bar-bg: var(--md-sys-color-surface);
 }
 :root[data-tema='oscuro'] {
+  --keepsy-nav-icono: var(--keepsy-rosa-claro);
+  --keepsy-fondo-blob: #060304;
+  --blob-tinte: color-mix(in srgb, var(--md-sys-color-surface) 62%, black);
   --keepsy-logo: #da3b52;
   /* En oscuro los rosas pálidos brillarían más que los no vistos: se apagan contra la superficie. */
   --keepsy-story-vista: linear-gradient(
@@ -89,6 +93,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema='claro']) {
+    --keepsy-nav-icono: var(--keepsy-rosa-claro);
+    --keepsy-fondo-blob: #060304;
+    --blob-tinte: color-mix(in srgb, var(--md-sys-color-surface) 62%, black);
     --keepsy-logo: #da3b52;
     --keepsy-story-vista: linear-gradient(
       135deg,

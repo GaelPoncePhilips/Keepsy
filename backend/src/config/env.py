@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: str = ""
     SMTP_FROM: str = ""
 
+    # Entorno de pruebas (keepsy.gaelcloud.org/test): activa /api/dev/* (cuentas sin contraseña, borrados, pull).
+    DEV_MODE: bool = False
+    PULL_SCRIPT: str = ""
+
     @property
     def cors_origins(self) -> list[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]

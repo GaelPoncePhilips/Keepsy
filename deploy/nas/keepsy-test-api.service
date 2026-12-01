@@ -1,0 +1,16 @@
+# ~/.config/systemd/user/keepsy-test-api.service — backend del entorno de pruebas (keepsy.gaelcloud.org/test)
+# Mismo código que keepsy-api, otra base (instragram_test) y DEV_MODE=true. Config en ~/SmallHosting/keepsy/test/env.
+[Unit]
+Description=keepsy.gaelcloud.org/test API (FastAPI, DEV_MODE)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/SmallHosting/keepsy/api
+EnvironmentFile=%h/SmallHosting/keepsy/test/env
+ExecStart=%h/SmallHosting/keepsy/api/venv/bin/uvicorn src.app:app --host 127.0.0.1 --port 8097 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

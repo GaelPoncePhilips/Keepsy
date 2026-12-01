@@ -14,6 +14,7 @@ interface SessionState {
   sesionId: number
   iniciar: () => Promise<void>
   login: (email: string, password: string) => Promise<void>
+  entrarConTokens: (access: string, refresh: string | null) => Promise<void>
   logout: () => void
   refrescarUsuario: () => Promise<void>
   setUsuario: (u: Usuario) => void
@@ -42,6 +43,14 @@ export const useSession = create<SessionState>((set, get) => ({
   async login(email, password) {
     const { access_token, refresh_token } = await usuariosApi.login({ email, password })
     auth.setTokens(access_token, refresh_token ?? null)
+    const u = await usuariosApi.me()
+    setTemporalIdentity(u.username)
+    limpiarCache()
+    set({ usuario: u, estado: 'autenticado', sesionId: get().sesionId + 1 })
+  },
+
+  async entrarConTokens(access, refresh) {
+    auth.setTokens(access, refresh)
     const u = await usuariosApi.me()
     setTemporalIdentity(u.username)
     limpiarCache()

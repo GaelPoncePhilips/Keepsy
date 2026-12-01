@@ -16,6 +16,7 @@ import type { Sugerencia } from '../../types/api'
 import { PostCard } from '../post/PostCard'
 import { AdCard } from './AdCard'
 import { StoriesTray } from './StoriesTray'
+import { env } from '../../config/env'
 
 function subtituloSugerencia(s: Sugerencia): string {
   if (s.te_sigue) return 'Te sigue'
@@ -90,13 +91,17 @@ function ColumnaDerecha() {
           </Link>
           <span className="type-body-m block truncate text-on-surface-variant">{yo.nombre}</span>
         </div>
-        <button type="button" className="type-label-m emphasized text-primary" onClick={() => setCambiar(true)}>
-          Cambiar
-        </button>
+        {env.devMode && (
+          <button type="button" className="type-label-m emphasized text-primary" onClick={() => setCambiar(true)}>
+            Cambiar
+          </button>
+        )}
       </div>
-      <div className="mt-4">
-        <DevSwitcherList compact />
-      </div>
+      {env.devMode && (
+        <div className="mt-4">
+          <DevSwitcherList compact />
+        </div>
+      )}
       <div className="mt-6 flex items-center justify-between">
         <h2 className="type-title-s emphasized text-on-surface-variant">Sugerencias para ti</h2>
         <Link to="/explorar" className="type-label-m emphasized">

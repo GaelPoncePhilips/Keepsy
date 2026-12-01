@@ -30,7 +30,7 @@ export class ErrorBoundary extends Component<Props, State> {
           className="morph state h-10 bg-primary px-5 text-on-primary type-label-l"
           onClick={() => {
             this.setState({ error: null })
-            window.location.assign('/')
+            window.location.assign(import.meta.env.BASE_URL)
           }}
         >
           Volver al inicio

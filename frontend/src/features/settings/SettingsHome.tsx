@@ -15,6 +15,8 @@ import { useSession, useYo } from '../../stores/session'
 import { snackbar, useUi } from '../../stores/ui'
 import type { UpdateUsuarioBody } from '../../types/api'
 import { esIOS, usePwa } from '../../pwa'
+import { env } from '../../config/env'
+import * as devApi from '../../services/dev'
 
 function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -51,6 +53,8 @@ export function SettingsPage() {
   const navigate = useNavigate()
   const { tema, setTema } = useUi()
   const [dev, setDev] = useState(false)
+  const [confirmarPull, setConfirmarPull] = useState(false)
+  const [pulling, setPulling] = useState(false)
   const [confirmarPublica, setConfirmarPublica] = useState(false)
   const [busy, setBusy] = useState(false)
   const pendientes = useAsync(() => usuariosApi.solicitudes(yo.id, { limit: 50 }).catch(() => []), [yo.id])
@@ -144,11 +148,35 @@ export function SettingsPage() {
           <FilterChip label="Sistema" icon="contrast" selected={tema === 'sistema'} onClick={() => setTema('sistema')} />
         </div>
       </Seccion>
+      {env.devMode && !env.useMock && (
+        <Seccion titulo="Entorno de pruebas">
+          <Fila icon="cloud_download" label={pulling ? 'Trayendo la base…' : 'Pull: traer la base de Keepsy'} onClick={() => setConfirmarPull(true)} />
+        </Seccion>
+      )}
       <Seccion titulo="Inicio de sesión">
-        <Fila icon="switch_account" label="Cambiar de cuenta (dev)" onClick={() => setDev(true)} />
+        {env.devMode && <Fila icon="switch_account" label="Cambiar de cuenta (dev)" onClick={() => setDev(true)} />}
         <Fila icon="logout" label="Cerrar sesión" destructive onClick={() => useSession.getState().logout()} />
       </Seccion>
       <DevSwitcherDialog open={dev} onClose={() => setDev(false)} />
+      <Confirm
+        open={confirmarPull}
+        title="¿Traer la base de Keepsy?"
+        text="Se borra TODO lo de este entorno de pruebas (cuentas, publicaciones, cambios) y se reemplaza por una copia de la base original de este momento."
+        confirmLabel="Hacer pull"
+        destructive
+        onConfirm={() => {
+          setPulling(true)
+          devApi
+            .pullProduccion()
+            .then(() => {
+              snackbar('Base actualizada. Volvé a entrar.')
+              useSession.getState().logout()
+            })
+            .catch((e: unknown) => snackbar(mensajeDeError(e)))
+            .finally(() => setPulling(false))
+        }}
+        onClose={() => setConfirmarPull(false)}
+      />
       <Confirm
         open={confirmarPublica}
         title="¿Cambiar a cuenta pública?"

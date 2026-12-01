@@ -4,6 +4,7 @@ import { Icon } from '../../components/ui/Icon'
 import { cn } from '../../lib/hooks'
 import { useSession } from '../../stores/session'
 import { useUi } from '../../stores/ui'
+import { env } from '../../config/env'
 import { esIOS, estaEnStandalone, usePwa } from '../../pwa'
 
 /** Menú "Más" de la barra lateral: cambiar usuario de desarrollo, ajustes, tema, cerrar sesión. */
@@ -48,7 +49,7 @@ export function MoreMenu({ onClose, onSwitch }: { onClose: () => void; onSwitch:
       role="menu"
       className="anim-scale-in absolute bottom-14 left-0 z-50 w-[266px] origin-bottom-left rounded-lg bg-surface-container-high p-2 shadow-xl"
     >
-      {item('switch_account', 'Cambiar usuario (dev)', onSwitch)}
+      {env.devMode && item('switch_account', 'Cambiar usuario (dev)', onSwitch)}
       {item('settings', 'Ajustes', () => navigate('/cuenta/ajustes'))}
       {item('insights', 'Estadísticas', () => navigate('/cuenta/estadisticas'))}
       {item('bookmark', 'Archivo de stories', () => navigate('/cuenta/archivo'))}

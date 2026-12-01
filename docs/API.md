@@ -18,7 +18,7 @@ Documentación interactiva (Swagger): `/docs` con el servidor levantado. Todas l
 
 **Convenciones de las tablas.** *Auth* = `Bearer` si requiere `Authorization: Bearer <access_token>`. En *Parámetros*, `campo?` es opcional. Los listados aceptan `limit` (1–50, por defecto 20) y `offset`. En las rutas "solo dueño" el `{usuario_id}` tiene que ser el del token (si no, **403**). Las rutas de usuario se pueden pedir por `id` o, en el perfil, por `username`.
 
-Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `dtos`, así que reflejan exactamente lo que hace el servidor (105 endpoints).
+Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `dtos`, así que reflejan exactamente lo que hace el servidor (103 endpoints; más los de `/api/dev/*` del entorno de pruebas).
 
 ## Referencia de endpoints
 
@@ -35,8 +35,6 @@ Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `
 | POST | `/api/auth/login` | Público | Login | Body `LoginSchema`: `email`: `EmailStr`, `password`: `str` | `TokenDTO` (`access_token`: `str`, `refresh_token`: `str`, `token_type`?: `str`, `expira_en_segundos`: `int`) |
 | POST | `/api/auth/refresh` | Público | Cambia un refresh token por un access token nuevo y un refresh token nuevo (rotación). | Body `RefreshSchema`: `refresh_token`: `str` | `TokenDTO` (`access_token`: `str`, `refresh_token`: `str`, `token_type`?: `str`, `expira_en_segundos`: `int`) |
 | POST | `/api/auth/logout` | Público | Logout | Body `RefreshSchema`: `refresh_token`: `str` | 204 sin cuerpo |
-| POST | `/api/auth/recuperar` | Público | Siempre 204, exista o no el email. El mail sale en segundo plano para que el tiempo no delate nada. | Body `RecuperarSchema`: `email`: `EmailStr` | 204 sin cuerpo |
-| POST | `/api/auth/restablecer` | Público | Restablecer | Body `RestablecerSchema`: `token`: `str`, `nueva`: `str` | 204 sin cuerpo |
 | GET | `/api/auth/me` | Bearer | Me | — | `UsuarioResponseDTO` (`id`: `int`, `username`: `str`, `email`: `str`, `nombre`: `str`, `bio`: `str \| None`, `es_privada`: `bool`, `reels_desactivados`: `bool`, `foto_url`?: `str \| None`, `fecha_registro`: `datetime`) |
 | PATCH | `/api/usuarios/{usuario_id}/password` | Bearer | Cierra las demás sesiones y devuelve tokens nuevos para la sesión actual. | Ruta: `usuario_id`<br>Body `CambiarPasswordSchema`: `actual`: `str`, `nueva`: `str` | `TokenDTO` (`access_token`: `str`, `refresh_token`: `str`, `token_type`?: `str`, `expira_en_segundos`: `int`) |
 
@@ -198,3 +196,16 @@ Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `
 ## Configuración (`.env`)
 
 `CORS_ORIGINS` (orígenes del frontend separados por coma, default `http://localhost:3000`), `MEDIA_DIR`, `MEDIA_URL` (puede ser relativa, p. ej. `/media`, si el frontend hace de proxy de `/media` como el de Vite), `ACCESS_TOKEN_MINUTOS`, `REFRESH_TOKEN_DIAS`.
+
+## Entorno de pruebas (`/api/dev/*`)
+
+Solo existen cuando el backend arranca con `DEV_MODE=true` (keepsy.gaelcloud.org/test); en producción no se montan y no requieren token.
+
+| Método | Ruta | Qué hace |
+|---|---|---|
+| GET | `/api/dev/usuarios` | Lista las cuentas (`id`, `username`, `nombre`, `es_privada`) |
+| POST | `/api/dev/login-as/{usuario_id}` | Devuelve tokens de esa cuenta sin contraseña |
+| DELETE | `/api/dev/usuarios/{id}` | Borra físicamente la cuenta y su contenido |
+| DELETE | `/api/dev/{posts\|comentarios\|stories\|albums\|destacadas}/{id}` | Borra físicamente cualquier elemento |
+| POST | `/api/dev/pull` | Reemplaza la base de pruebas por una copia de la de producción |
+| GET | `/api/dev/config` | `{"dev_mode": true}` |

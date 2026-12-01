@@ -32,11 +32,13 @@ echo "→ Typecheck"
 bunx tsc --noEmit -p tsconfig.app.json
 echo "→ Build (modo $MODE)"
 bunx vite build --mode "$MODE" --outDir "$PKG/dist" --emptyOutDir >/dev/null
+echo "→ Build del entorno de pruebas (/test)"
+bunx vite build --mode test --outDir "$PKG/test-dist" --emptyOutDir >/dev/null
 
 echo "→ Empaquetando backend"
 cp "$ROOT/backend/requirements.txt" "$PKG/api/"
 tar -C "$ROOT/backend" --exclude '__pycache__' --exclude '*.pyc' -cf - src | tar -C "$PKG/api" -xf -
-cp "$ROOT/deploy/nas/serve.mjs" "$ROOT/deploy/nas/keepsy-api.service" "$ROOT/deploy/nas/remote.sh" "$PKG/"
+cp "$ROOT/deploy/nas/serve.mjs" "$ROOT/deploy/nas/keepsy-api.service" "$ROOT/deploy/nas/keepsy-test-api.service" "$ROOT/deploy/nas/pull-test.sh" "$ROOT/deploy/nas/remote.sh" "$PKG/"
 
 echo "→ Subiendo"
 # Cada comando remoto es simple (sin && ni ~): con el salto por la laptop pasa por dos shells (fish incluido).
@@ -48,6 +50,7 @@ $SSH bash SmallHosting/keepsy/.staging/remote.sh
 
 echo "→ Verificando $URL"
 JS="$(ls "$TMP/.staging/dist/assets" | grep -m1 '^index-.*\.js$')"
+curl -fsS "$URL/test/" | grep -q "$(ls "$TMP/.staging/test-dist/assets" | grep -m1 '^index-.*\.js$')" || { echo "✗ /test no está sirviendo el build de pruebas"; exit 1; }
 curl -fsS "$URL/" | grep -q "$JS" || { echo "✗ El sitio no está sirviendo $JS"; exit 1; }
 code="$(curl -s -o /dev/null -w '%{http_code}' "$URL/api/auth/me")"
 [ "$code" = 401 ] || { echo "✗ $URL/api/auth/me devolvió $code (esperaba 401 del backend)"; exit 1; }

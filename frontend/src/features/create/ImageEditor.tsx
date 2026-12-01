@@ -646,9 +646,11 @@ export function ImageEditor({
           <Button variant="outlined" onClick={onCancelar}>
             Cambiar foto
           </Button>
-          <Button full icon="arrow_forward" disabled={!nat || exportando} onClick={() => void listo()}>
-            {exportando ? 'Guardando…' : 'Siguiente'}
-          </Button>
+          <div className="min-w-0 flex-1">
+            <Button full icon="arrow_forward" disabled={!nat || exportando} onClick={() => void listo()}>
+              {exportando ? 'Guardando…' : 'Siguiente'}
+            </Button>
+          </div>
         </div>
       </div>
     </div>

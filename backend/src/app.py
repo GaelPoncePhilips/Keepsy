@@ -30,6 +30,10 @@ for r in (auth_router, usuario_router, seguidor_router, social_router, post_rout
           extra_router, album_social_router, media_router, notificacion_router, repost_router):
     app.include_router(r.router, prefix="/api")
 
+if settings.DEV_MODE:
+    from src.routers import dev_router
+    app.include_router(dev_router.router, prefix="/api")
+
 # Windows no siempre trae estos tipos en el registro: sin esto /media/*.webp sale como octet-stream.
 for _tipo, _ext in (("image/webp", ".webp"), ("video/webm", ".webm"), ("video/mp4", ".mp4"), ("video/quicktime", ".mov")):
     mimetypes.add_type(_tipo, _ext)

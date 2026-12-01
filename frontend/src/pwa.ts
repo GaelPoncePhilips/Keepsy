@@ -66,7 +66,7 @@ export function instalarPwa(): void {
   })
   window.addEventListener('appinstalled', () => usePwa.setState({ instalable: false, instalada: true }))
 
-  if (import.meta.env.PROD && 'serviceWorker' in navigator && window.isSecureContext) {
+  if (import.meta.env.PROD && import.meta.env.BASE_URL === '/' && 'serviceWorker' in navigator && window.isSecureContext) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js').catch((err: unknown) => console.warn('No se pudo registrar el service worker', err))
     })

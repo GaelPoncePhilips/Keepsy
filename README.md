@@ -40,7 +40,11 @@ La primera vez hay que completar `backend/.env` (`DATABASE_URL`, `JWT_SECRET`) y
 psql "<url>" -f backend/src/db/tables.sql
 ```
 
-Para publicar en el NAS: `./deploy-nas.sh`.
+Para publicar en el NAS: `./deploy-nas.sh` (publica Keepsy y el entorno de pruebas).
+
+### Entorno de pruebas (`/test`)
+
+<https://keepsy.gaelcloud.org/test> es la misma app con su propio backend y su propia base (`instragram_test`), con modo Dev: cambiar de cuenta sin contraseña, borrar cuentas y publicaciones, y en *Ajustes → Pull* traer una copia de la base de producción (borra todo lo que hubiera en la de pruebas). Nada de lo que se haga ahí afecta a Keepsy.
 
 ## Pantallas y qué se puede hacer en cada una
 
@@ -49,7 +53,6 @@ Para publicar en el NAS: `./deploy-nas.sh`.
 |---|---|---|
 | Ingresar | `/login` | Iniciar sesión con email y contraseña |
 | Registrarse | `/registro` | Crear una cuenta (usuario, email, nombre, contraseña) |
-| Recuperar contraseña | `/recuperar`, `/restablecer` | Pedir un mail con un enlace de un solo uso y definir una contraseña nueva |
 
 ### Inicio y descubrimiento
 | Pantalla | Ruta | Qué se puede hacer |

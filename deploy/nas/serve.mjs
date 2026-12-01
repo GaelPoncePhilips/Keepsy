@@ -12,6 +12,9 @@ const root = resolve(process.env.KEEPSY_ROOT || fileURLToPath(new URL("./dist", 
 const port = Number(process.env.PORT || 8095);
 const apiHost = process.env.KEEPSY_API_HOST || "127.0.0.1";
 const apiPort = Number(process.env.KEEPSY_API_PORT || 8096);
+// Entorno de pruebas: /test/* → test-dist/ y /test/api/* → backend con DEV_MODE (otra base). /media es el mismo.
+const testRoot = resolve(process.env.KEEPSY_TEST_ROOT || fileURLToPath(new URL("./test/dist", import.meta.url)));
+const testApiPort = Number(process.env.KEEPSY_TEST_API_PORT || 8097);
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -45,7 +48,7 @@ const esBackend = (pathname) =>
   pathname === "/api" || pathname.startsWith("/api/") || pathname.startsWith("/media/");
 
 /** Reenvía la request tal cual (método, headers, body en streaming: sirve para subidas multipart). */
-function proxy(req, res) {
+function proxy(req, res, port = apiPort, path = req.url) {
   const headers = {
     ...req.headers,
     "x-forwarded-proto": "https",
@@ -53,7 +56,7 @@ function proxy(req, res) {
     "x-forwarded-for": req.headers["cf-connecting-ip"] || req.socket.remoteAddress || "",
   };
   const upstream = httpRequest(
-    { host: apiHost, port: apiPort, method: req.method, path: req.url, headers },
+    { host: apiHost, port, method: req.method, path, headers },
     (up) => {
       res.writeHead(up.statusCode || 502, up.headers);
       up.pipe(res);
@@ -78,11 +81,18 @@ createServer(async (req, res) => {
   }
 
   if (esBackend(pathname)) return proxy(req, res);
+  if (pathname === "/test/api" || pathname.startsWith("/test/api/")) return proxy(req, res, testApiPort, req.url.slice("/test".length));
+
+  let base = root;
+  if (pathname === "/test" || pathname.startsWith("/test/")) {
+    base = testRoot;
+    pathname = pathname.slice("/test".length) || "/";
+  }
 
   if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "Method Not Allowed");
 
-  const file = normalize(join(root, pathname));
-  if (file !== root && !file.startsWith(root + sep)) return send(res, 403, "Forbidden");
+  const file = normalize(join(base, pathname));
+  if (file !== base && !file.startsWith(base + sep)) return send(res, 403, "Forbidden");
 
   try {
     const info = await stat(file);
@@ -92,7 +102,7 @@ createServer(async (req, res) => {
   }
 
   // Rutas de React Router (/u/ana.rios, /mensajes...) → index.html
-  const index = join(root, "index.html");
+  const index = join(base, "index.html");
   sendFile(res, index, await stat(index));
 }).listen(port, "127.0.0.1", () => {
   console.log(`keepsy en http://127.0.0.1:${port} desde ${root}; /api y /media → ${apiHost}:${apiPort}`);

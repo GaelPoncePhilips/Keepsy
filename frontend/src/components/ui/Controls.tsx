@@ -62,7 +62,7 @@ export interface TabItem {
 
 export function Tabs({ items, value, onChange, iconOnlyMobile }: { items: TabItem[]; value: string; onChange: (id: string) => void; iconOnlyMobile?: boolean }) {
   return (
-    <div role="tablist" className="flex border-t border-outline-variant/60">
+    <div role="tablist" className="@container flex border-t border-outline-variant/60">
       {items.map((t) => {
         const sel = t.id === value
         return (
@@ -79,7 +79,7 @@ export function Tabs({ items, value, onChange, iconOnlyMobile }: { items: TabIte
             )}
           >
             <Icon name={t.icon} fill={sel} size={iconOnlyMobile ? 24 : 18} />
-            <span className={cn(iconOnlyMobile && 'hidden md:inline', sel && 'emphasized')}>{t.label}</span>
+            <span className={cn(iconOnlyMobile && 'hidden @min-[30rem]:inline', sel && 'emphasized')}>{t.label}</span>
             <span
               className={cn(
                 'absolute top-0 left-1/2 h-[3px] -translate-x-1/2 rounded-b-full bg-current transition-all spring-spatial-fast',

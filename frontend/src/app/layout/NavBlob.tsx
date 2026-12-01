@@ -196,7 +196,7 @@ function suavizar(pts: [number, number][]): string {
 
 const centro = (g: Geo, i: number, n: number) => ((i + 0.5) * g.w) / n
 
-const TINTE = 'color-mix(in srgb, var(--md-sys-color-surface) 62%, black)'
+const TINTE = 'var(--blob-tinte)'
 
 /**
  * Borde del vidrio, por ENCIMA del contenido: el contenido se funde con el tinte hacia el borde (no hay
@@ -249,7 +249,7 @@ function Vidrio({ sufijo, luces, registrar }: { sufijo: string; luces: Luz[]; re
         ))}
       </defs>
       {/* Tinte */}
-      <path ref={registrar} data-blob="d" fill="color-mix(in srgb, var(--md-sys-color-surface) 62%, black)" />
+      <path ref={registrar} data-blob="d" style={{ fill: TINTE }} />
       <g clipPath={`url(#${clip})`}>
         {/* Focos */}
         <circle ref={registrar} data-blob="luz" r="70" fill={`url(#luz-main-${sufijo})`} />

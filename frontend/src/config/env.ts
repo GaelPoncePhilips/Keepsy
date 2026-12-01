@@ -17,6 +17,8 @@ export const env = {
   apiUrl: (e.VITE_API_URL ?? 'http://localhost:8000/api').replace(/\/$/, ''),
   mockLatencyMs: num(e.VITE_MOCK_LATENCY_MS, 250),
   mockFailRate: num(e.VITE_MOCK_FAIL_RATE, 0),
+  /** Entorno de pruebas: cambiar de cuenta sin contraseña, borrar cualquier cosa y traer la base de producción. Con el mock, siempre. */
+  devMode: bool(e.VITE_DEV_MODE, bool(e.VITE_USE_MOCK, true)),
 } as const
 
 /**

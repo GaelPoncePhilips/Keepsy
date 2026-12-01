@@ -70,6 +70,35 @@ if [ -z "$ok" ]; then
 fi
 echo "  API ok"
 
+# ---------- Entorno de pruebas (/test): backend con DEV_MODE y su propia base (instragram_test)
+echo "→ Entorno de pruebas"
+T="$K/test"
+mkdir -p "$T"
+cp "$S/pull-test.sh" "$T/pull.sh"; chmod +x "$T/pull.sh"
+if [ ! -f "$T/env" ]; then
+  # Mismo .env que producción, pero otra base, otro puerto, otro secreto JWT y DEV_MODE.
+  sed -e 's#/instragram$#/instragram_test#' -e 's#^PORT=.*#PORT=8097#' -e 's#^JWT_SECRET=.*#JWT_SECRET='"$(head -c 24 /dev/urandom | base64 | tr -dc A-Za-z0-9)"'#' api/.env > "$T/env"
+  printf 'DEV_MODE=true\nPULL_SCRIPT=%s\n' "$T/pull.sh" >> "$T/env"
+fi
+if [ -z "$(psql_db -d postgres -c "SELECT 1 FROM pg_database WHERE datname = 'instragram_test'" </dev/null)" ]; then
+  echo "  creando la base de pruebas (primer pull)"
+  bash "$T/pull.sh"
+fi
+cp "$S/keepsy-test-api.service" "$UNITS/keepsy-test-api.service"
+systemctl --user daemon-reload
+systemctl --user enable -q keepsy-test-api.service
+systemctl --user restart keepsy-test-api.service
+ok=""
+for _ in $(seq 1 30); do
+  if [ "$(curl -s http://127.0.0.1:8097/api/dev/config)" = '{"dev_mode":true}' ]; then ok=1; break; fi
+  sleep 1
+done
+[ -n "$ok" ] || { echo "✗ La API de pruebas no responde"; journalctl --user -u keepsy-test-api.service -n 20 --no-pager || true; exit 1; }
+echo "  API de pruebas ok"
+rm -rf "$T/dist.bak"
+[ -d "$T/dist" ] && mv "$T/dist" "$T/dist.bak"
+mv "$S/test-dist" "$T/dist"
+
 # ---------- Frontend
 echo "→ Frontend (el anterior queda en dist.bak)"
 rm -rf dist.bak

@@ -175,7 +175,7 @@ export function FotosPicker({ value, onChange }: { value: string[]; onChange: (f
       </div>
       {editando !== null && value[editando] &&
         createPortal(
-          <div className="fixed inset-0 z-[70] overflow-y-auto bg-surface">
+          <div className="fixed inset-0 z-[70] overflow-x-hidden overflow-y-auto overscroll-contain bg-surface">
             <ImageEditor
               src={value[editando]}
               onCancelar={() => setEditando(null)}

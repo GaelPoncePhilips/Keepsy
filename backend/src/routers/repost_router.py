@@ -36,12 +36,12 @@ _REPOSTS = f"""SELECT {POST_COLUMNAS}, ur.id AS rep_id, ur.username AS rep_usern
                {POST_FROM}
                JOIN repost r ON r.post_id = p.id
                JOIN usuario ur ON ur.id = r.usuario_id
-               WHERE {puede_ver('u')} AND {sin_bloqueo('ur')} AND {{filtro}}
+               WHERE {puede_ver('u')} AND {sin_bloqueo('ur')} AND __FILTRO__
                ORDER BY r.fecha DESC, p.id DESC LIMIT :limit OFFSET :offset"""
 
 
 def _listar(db: Session, filtro: str, **params) -> list[PostDetalleDTO]:
-    filas = db.execute(text(_REPOSTS.format(filtro=filtro)), params).mappings().all()
+    filas = db.execute(text(_REPOSTS.replace('__FILTRO__', filtro)), params).mappings().all()
     out = []
     for f in filas:
         d = dict(f)

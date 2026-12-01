@@ -12,7 +12,9 @@ import { vibrar } from '../../lib/haptics'
 import { emitirLike, emitirPostEditado, emitirRepost, useDescripcion, useEventoLike, useEventoRepost } from '../../lib/eventos'
 import { Button } from '../../components/ui/Button'
 import { MentionField } from '../../components/ui/MentionField'
+import { env } from '../../config/env'
 import { mensajeDeError } from '../../services/client'
+import * as devApi from '../../services/dev'
 import * as postsApi from '../../services/posts'
 import { alternarGuardado, estaGuardado } from '../../services/temporal/local'
 import { quitarRepublicacion, republicar } from '../../services/temporal'
@@ -353,10 +355,12 @@ export function PostMenu({ post, onDeleted, onBlocked }: { post: Post; onDeleted
         { label: 'Bloquear', icon: 'block', destructive: true, onClick: () => setConfirm('bloquear') },
         { label: 'Ir a la publicación', icon: 'open_in_new', onClick: () => navigate(`/p/${post.id}`) },
         { label: 'Copiar enlace', icon: 'link', onClick: copiar },
+        ...(env.devMode && !env.useMock ? [{ label: 'Eliminar (pruebas)', icon: 'delete', destructive: true, onClick: () => setConfirm('borrar') } satisfies MenuAction] : []),
       ]
   const borrar = async () => {
     try {
-      await postsApi.borrarPost(post.id)
+      if (mio) await postsApi.borrarPost(post.id)
+      else await devApi.borrarDev('posts', post.id)
       snackbar('Publicación eliminada')
       onDeleted?.()
     } catch (e) {

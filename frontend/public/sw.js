@@ -4,7 +4,7 @@
  * - Imágenes externas (picsum) → stale-while-revalidate con límite.
  * - API (/api) y videos → siempre red (no se cachean datos del usuario ni rangos de video).
  */
-const VERSION = 'keepsy-v2'
+const VERSION = 'keepsy-v3'
 const SHELL = `${VERSION}-shell`
 const ASSETS = `${VERSION}-assets`
 const IMAGENES = `${VERSION}-img`
@@ -34,6 +34,9 @@ self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET') return
   const url = new URL(req.url)
+
+  // El entorno de pruebas (/test) tiene su propia app: este service worker no lo toca.
+  if (url.pathname.startsWith('/test')) return
 
   // Datos y video: siempre red.
   if (url.pathname.startsWith('/api') || req.destination === 'video' || req.headers.has('range')) return
