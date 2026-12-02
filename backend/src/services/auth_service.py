@@ -29,8 +29,9 @@ class AuthService:
         self.tokens = RefreshTokenRepository(db)
 
     def _emitir(self, usuario_id: int, familia=None) -> TokenDTO:
+        tv = self.db.query(Usuario.token_version).filter(Usuario.id == usuario_id).scalar() or 0
         return TokenDTO(
-            access_token=create_access_token({"sub": str(usuario_id)}),
+            access_token=create_access_token({"sub": str(usuario_id), "tv": tv}),
             refresh_token=self.tokens.emitir(usuario_id, settings.REFRESH_TOKEN_DIAS, familia),
             expira_en_segundos=settings.ACCESS_TOKEN_MINUTOS * 60,
         )
@@ -59,6 +60,10 @@ class AuthService:
         rt = self.tokens.buscar(token)
         if rt is not None:
             self.tokens.revocar_familia(rt.familia)
+            # invalida también los access tokens vigentes (claim 'tv'); las otras sesiones renuevan con su refresh
+            self.db.query(Usuario).filter(Usuario.id == rt.usuario_id).update(
+                {"token_version": Usuario.token_version + 1}, synchronize_session=False)
+            self.db.commit()
 
     def cambiar_password(self, usuario: Usuario, actual: str, nueva: str) -> TokenDTO:
         if not verify_password(actual, usuario.password_hash):
@@ -66,6 +71,7 @@ class AuthService:
         if actual == nueva:
             raise BadRequestError("La contraseña nueva tiene que ser distinta")
         usuario.password_hash = hash_password(nueva)
+        usuario.token_version = (usuario.token_version or 0) + 1  # invalida los access tokens anteriores
         self.db.commit()
         self.tokens.revocar_todos(usuario.id)  # cierra las otras sesiones
         return self._emitir(usuario.id)

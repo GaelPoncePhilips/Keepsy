@@ -4,7 +4,7 @@ No se monta en producción (ver app.py). Los borrados son físicos (DELETE), no 
 """
 import subprocess
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -28,10 +28,11 @@ def usuarios(db: Session = Depends(get_db)):
 
 
 @router.post("/login-as/{usuario_id}", response_model=TokenDTO)
-def login_as(usuario_id: int, db: Session = Depends(get_db)):
+def login_as(usuario_id: int, response: Response, db: Session = Depends(get_db)):
+    from src.routers.auth_router import set_cookies
     if UsuarioRepository(db).buscar_activo(usuario_id) is None:
         raise NotFoundError("Usuario no encontrado")
-    return AuthService(db)._emitir(usuario_id)
+    return set_cookies(response, AuthService(db)._emitir(usuario_id))
 
 
 @router.delete("/usuarios/{usuario_id}", status_code=204)

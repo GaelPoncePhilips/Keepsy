@@ -13,3 +13,4 @@ from src.db.models.destacada_model import Destacada, DestacadaStory
 from src.db.models.album_model import Album, AlbumMiembro, AlbumItem
 from src.db.models.conversacion_model import Conversacion, ConversacionParticipante, Mensaje
 from src.db.models.notificacion_model import AfinidadUsuario, Notificacion, RefreshToken
+from src.db.models.guardado_model import Anuncio, AnuncioOculto, Guardado

@@ -6,9 +6,10 @@ from src.db.models.usuario_model import Usuario
 from src.dtos.post_dto import ComentarioDTO, CreatePostDTO, PostDetalleDTO
 from src.dtos.usuario_dto import UsuarioResumenDTO
 from src.repositories.post_repository import PostRepository
+from src.repositories.seguidor_repository import SeguidorRepository
 from src.services.menciones import extraer_menciones, notificar_menciones
 from src.services.permisos_service import PermisosService
-from src.utils.errors import ForbiddenError, NotFoundError
+from src.utils.errors import BadRequestError, ForbiddenError, NotFoundError
 
 # '#' no precedido por letra/número (evita "a#b"); \w incluye acentos y ñ.
 HASHTAG_RE = re.compile(r"(?<!\w)#(\w{1,100})")
@@ -79,10 +80,15 @@ class PostService:
             raise NotFoundError("Comentario no encontrado")
         if c.usuario_id != yo:
             raise ForbiddenError("Solo el autor puede editar el comentario")
+        self._post_visible(c.post_id, yo)  # con bloqueo o sin acceso al post no se edita
         self.repo.editar_comentario(c, texto)
-        autor = self.permisos.usuarios.buscar_activo(yo)
+        return self._comentario_dto(c, self.permisos.usuarios.buscar_activo(yo))
+
+    @staticmethod
+    def _comentario_dto(c, autor) -> ComentarioDTO:
         return ComentarioDTO(id=c.id, post_id=c.post_id, usuario_id=c.usuario_id, autor_username=autor.username,
-                             texto=c.texto, fecha=c.fecha, fecha_edicion=c.fecha_edicion)
+                             texto=c.texto, fecha=c.fecha, fecha_edicion=c.fecha_edicion, respuesta_a=c.respuesta_a,
+                             media_url=c.media_url, media_tipo=c.media_tipo)
 
     def eliminar(self, post_id: int, yo: int) -> None:
         post = self.repo.buscar_por_id(post_id)
@@ -114,22 +120,37 @@ class PostService:
 
     def likes(self, post_id: int, yo: int, limit: int, offset: int):
         self._post_visible(post_id, yo)
-        return [UsuarioResumenDTO(**f) for f in self.repo.usuarios_que_dieron_like(post_id, limit, offset)]
+        return [UsuarioResumenDTO(**f) for f in SeguidorRepository(self.db).con_relacion(
+            yo, self.repo.usuarios_que_dieron_like(post_id, limit, offset))]
 
-    def comentar(self, post_id: int, yo: int, texto: str) -> ComentarioDTO:
+    def comentar(self, post_id: int, yo: int, texto: str, respuesta_a: int | None = None,
+                 media_url: str | None = None, media_tipo: str | None = None) -> ComentarioDTO:
         post = self._post_visible(post_id, yo)
-        c = self.repo.comentar(yo, post, texto)
+        if respuesta_a is not None:
+            padre = self.repo.buscar_comentario(respuesta_a)
+            if padre is None or padre.post_id != post_id:
+                raise BadRequestError("respuesta_a tiene que ser un comentario de este post")
+        c = self.repo.comentar(yo, post, texto, respuesta_a, media_url, media_tipo)
         # El dueño ya recibe 'comentario'; los mencionados además tienen que poder ver el post.
         excluir = {post.usuario_id} | self._sin_acceso(post.usuario_id, extraer_menciones(texto))
         notificar_menciones(self.db, yo, texto, "mencion_comentario", excluir, post_id=post.id, comentario_id=c.id)
         self.db.commit()
-        autor = self.permisos.usuarios.buscar_activo(yo)
-        return ComentarioDTO(id=c.id, post_id=c.post_id, usuario_id=c.usuario_id,
-                             autor_username=autor.username, texto=c.texto, fecha=c.fecha)
+        return self._comentario_dto(c, self.permisos.usuarios.buscar_activo(yo))
 
     def comentarios(self, post_id: int, yo: int, limit: int, offset: int):
         self._post_visible(post_id, yo)
         return [ComentarioDTO(**f) for f in self.repo.comentarios(post_id, limit, offset)]
+
+    # ---------- guardados (EXTRA): privados, solo los ve quien guarda
+    def guardar(self, post_id: int, yo: int) -> None:
+        self._post_visible(post_id, yo)
+        self.repo.guardar(yo, post_id)
+
+    def quitar_guardado(self, post_id: int, yo: int) -> None:
+        self.repo.quitar_guardado(yo, post_id)
+
+    def guardados(self, yo: int, limit: int, offset: int) -> list[PostDetalleDTO]:
+        return [PostDetalleDTO(**f) for f in self.repo.guardados(yo, limit, offset)]
 
     def eliminar_comentario(self, comentario_id: int, yo: int) -> None:
         c = self.repo.buscar_comentario(comentario_id)

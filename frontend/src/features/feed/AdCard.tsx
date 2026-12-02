@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Button } from '../../components/ui/Button'
 import { IconButton } from '../../components/ui/IconButton'
 import { ActionMenu } from '../../components/ui/Overlay'
-import { ocultarAnuncio, type Anuncio } from '../../services/temporal/anuncios'
+import { ocultarAnuncio } from '../../services/anuncios'
+import { mensajeDeError } from '../../services/client'
 import { snackbar } from '../../stores/ui'
+import type { Anuncio } from '../../types/api'
 
 /** Publicación patrocinada: misma estructura plana que un post, con etiqueta "Publicidad" y botón de acción. */
 export function AdCard({ anuncio, onHide }: { anuncio: Anuncio; onHide: () => void }) {
@@ -17,7 +19,7 @@ export function AdCard({ anuncio, onHide }: { anuncio: Anuncio; onHide: () => vo
           aria-hidden="true"
           className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary-container text-base"
         >
-          {anuncio.logo}
+          {anuncio.logo ?? anuncio.anunciante.slice(0, 1)}
         </span>
         <p className="min-w-0 flex-1">
           <span className="type-label-l emphasized block truncate font-semibold">{anuncio.anunciante}</span>
@@ -44,7 +46,7 @@ export function AdCard({ anuncio, onHide }: { anuncio: Anuncio; onHide: () => vo
       </div>
 
       <p className="type-body-m px-3 pt-2 md:px-0">
-        <span className="emphasized font-semibold">{anuncio.anunciante}</span> {anuncio.texto}
+        <span className="emphasized font-semibold">{anuncio.anunciante}</span> {anuncio.texto ?? ''}
       </p>
 
       <ActionMenu
@@ -55,9 +57,9 @@ export function AdCard({ anuncio, onHide }: { anuncio: Anuncio; onHide: () => vo
             label: 'Ocultar anuncio',
             icon: 'visibility_off',
             onClick: () => {
-              ocultarAnuncio(anuncio.id)
               onHide()
               snackbar('No vas a ver más este anuncio')
+              ocultarAnuncio(anuncio.id).catch((e: unknown) => snackbar(mensajeDeError(e)))
             },
           },
           { label: 'Ir al sitio', icon: 'open_in_new', onClick: abrir },

@@ -7,7 +7,7 @@ class LoginSchema(BaseModel):
 
 
 class RefreshSchema(BaseModel):
-    refresh_token: str = Field(min_length=20)
+    refresh_token: str | None = Field(default=None, min_length=20)  # si falta, se usa la cookie keepsy_refresh
 
 
 class CambiarPasswordSchema(BaseModel):

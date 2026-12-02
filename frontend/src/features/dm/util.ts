@@ -1,8 +1,7 @@
 import { parseFecha } from '../../lib/time'
 import { ApiError } from '../../services/client'
-import { decodificar } from '../../services/temporal/comentariosExtra'
-import { albumDeInvitacion } from '../../services/temporal/invitacionDm'
-import type { Conversacion, EstadoMensaje, Mensaje, UsuarioResumen } from '../../types/api'
+import { albumDeMensaje, decodificarLegado, leerMensaje } from '../../lib/adjuntos'
+import type { Conversacion, EstadoMensaje, Mensaje, TipoMedia, UsuarioResumen } from '../../types/api'
 
 /** Participantes que no soy yo. */
 export function otros(c: Conversacion, yoId: number): UsuarioResumen[] {
@@ -36,17 +35,25 @@ export function etiquetaEstado(e: EstadoMensaje, grupal: boolean): string {
   return 'Enviado'
 }
 
-/** Texto visible de un mensaje (sin adjuntos codificados ni el relleno invisible de los mensajes solo-adjunto). */
-export function textoVisible(texto: string | null): string {
-  return decodificar(texto ?? '').texto.replace(/​/g, '').trim()
+/** Texto visible de un mensaje (sin adjuntos ni el relleno invisible de los mensajes viejos solo-adjunto). */
+export function textoVisible(m: Pick<Mensaje, 'texto'>): string {
+  return leerMensaje(m).texto
 }
 
 /** Resumen corto para citar un mensaje en una respuesta. */
-export function resumenMensaje(texto: string | null, tienePost: boolean, tieneStory: boolean): string {
-  const t = textoVisible(texto)
-  if (t) return t.length > 90 ? `${t.slice(0, 90)}…` : t
-  const { media } = decodificar(texto ?? '')
-  if (media) return media.tipo === 'sticker' ? 'Sticker' : media.tipo === 'gif' ? 'GIF' : 'Foto'
+export function resumenMensaje(
+  texto: string | null,
+  tienePost: boolean,
+  tieneStory: boolean,
+  mediaTipo: TipoMedia | null = null,
+  tieneAlbum = false,
+): string {
+  const legado = decodificarLegado(texto ?? '')
+  const t = legado.texto
+  if (t && !tieneAlbum) return t.length > 90 ? `${t.slice(0, 90)}…` : t
+  const tipo = mediaTipo ?? legado.media?.tipo ?? null
+  if (tipo) return tipo === 'sticker' ? 'Sticker' : tipo === 'gif' ? 'GIF' : 'Foto'
+  if (tieneAlbum) return 'Invitación a un álbum'
   if (tienePost) return 'Publicación'
   if (tieneStory) return 'Story'
   return 'Mensaje'
@@ -54,8 +61,9 @@ export function resumenMensaje(texto: string | null, tienePost: boolean, tieneSt
 
 /** Solo se edita el texto puro: sin adjunto, invitación a álbum ni post compartido. */
 export function esEditable(m: Mensaje): boolean {
-  if (m.post_id !== null || albumDeInvitacion(m.texto) !== null) return false
-  return !decodificar(m.texto ?? '').media && textoVisible(m.texto) !== ''
+  if (m.post_id !== null || albumDeMensaje(m) !== null) return false
+  const d = leerMensaje(m)
+  return !d.media && d.texto !== ''
 }
 
 /** Agrupa las reacciones por emoji: [{ emoji, n, mia }]. */
@@ -72,5 +80,5 @@ export function reaccionesAgrupadas(m: Mensaje, yoId: number): { emoji: string; 
 
 /** Texto para editar un mensaje (sin tokens de adjuntos). */
 export function textoEditable(m: Mensaje): string {
-  return decodificar(m.texto ?? '').texto
+  return leerMensaje(m).texto
 }

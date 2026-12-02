@@ -23,7 +23,7 @@ import {
   usuario,
 } from '../rules'
 import { route } from '../server'
-import { idParam, obj, optNum, optStr, reqStr } from './util'
+import { adjunto, idParam, obj, optNum, optStr, reqStr } from './util'
 
 route('POST', '/posts', ({ db, yo, body }) => {
   const b = obj(body)
@@ -138,10 +138,18 @@ route('GET', '/posts/{id}/comentarios', ({ db, yo, params, query }) => {
 
 route('POST', '/posts/{id}/comentarios', ({ db, yo, params, body }) => {
   const p = postVisible(db, yo, idParam(params, 'id'))
-  const texto = reqStr(obj(body), 'texto', 300)
-  const c = { id: nextId(db, 'comentarios'), post_id: p.id, usuario_id: yo, texto, fecha: nowIso() }
+  const b = obj(body)
+  const media = adjunto(b)
+  const texto = (optStr(b, 'texto', 300) ?? '').trim()
+  if (!texto && !media.media_url) throw badRequest('El comentario no puede estar vacío')
+  const respuestaA = typeof b.respuesta_a === 'number' ? b.respuesta_a : null
+  const padre = respuestaA === null ? undefined : db.comentarios.find((x) => x.id === respuestaA)
+  if (respuestaA !== null && padre?.post_id !== p.id) throw badRequest('respuesta_a tiene que ser un comentario de este post')
+  const c = { id: nextId(db, 'comentarios'), post_id: p.id, usuario_id: yo, texto, fecha: nowIso(), respuesta_a: respuestaA, ...media }
   db.comentarios.push(c)
   notificar(db, p.usuario_id, 'comentario', yo, { post_id: p.id, url_miniatura: p.url_imagen, texto })
+  if (padre && padre.usuario_id !== yo && padre.usuario_id !== p.usuario_id)
+    notificar(db, padre.usuario_id, 'respuesta', yo, { post_id: p.id, url_miniatura: p.url_imagen, texto })
   // El dueño ya recibe 'comentario'; el resto de los mencionados tiene que poder ver el post.
   notificarMenciones(db, yo, texto, 'mencion_comentario', { post_id: p.id, url_miniatura: p.url_imagen, texto }, [p.usuario_id], (id) =>
     puedeVer(db, id, p.usuario_id) && !hayBloqueo(db, id, p.usuario_id),
@@ -155,8 +163,31 @@ route('DELETE', '/comentarios/{id}', ({ db, yo, params }) => {
   if (!c) throw notFound('Comentario no encontrado')
   const p = postOr404(db, c.post_id)
   if (c.usuario_id !== yo && p.usuario_id !== yo) throw forbidden('Solo el autor del comentario o el dueño del post')
-  db.comentarios = db.comentarios.filter((x) => x.id !== id)
+  db.comentarios = db.comentarios.filter((x) => x.id !== id && x.respuesta_a !== id)
   return undefined
+})
+
+// ---------- Guardados
+route('POST', '/posts/{id}/guardado', ({ db, yo, params }) => {
+  const p = postVisible(db, yo, idParam(params, 'id'))
+  if (!db.guardados.some((g) => g.post_id === p.id && g.usuario_id === yo)) db.guardados.push({ usuario_id: yo, post_id: p.id, fecha: nowIso() })
+  return undefined
+})
+
+route('DELETE', '/posts/{id}/guardado', ({ db, yo, params }) => {
+  const id = idParam(params, 'id')
+  db.guardados = db.guardados.filter((g) => !(g.post_id === id && g.usuario_id === yo))
+  return undefined
+})
+
+route('GET', '/usuarios/{id}/guardados', ({ db, yo, params, query }) => {
+  assertDueno(yo, idParam(params, 'id'))
+  const posts = db.guardados
+    .filter((g) => g.usuario_id === yo)
+    .sort((a, b) => b.fecha.localeCompare(a.fecha))
+    .map((g) => db.posts.find((p) => p.id === g.post_id))
+    .filter((p): p is DbPost => p !== undefined && puedeVer(db, yo, p.usuario_id) && !hayBloqueo(db, yo, p.usuario_id))
+  return paginar(posts, query, 50).map((p) => postDTO(db, p, yo))
 })
 
 // ---------- Feed (HU6)

@@ -734,10 +734,96 @@ select:focus-visible {
   }
 }
 
-/* Móvil: el fondo base es el de la barra inferior; la lámina-blob (NavBlob) pinta la pantalla encima. */
-@media (max-width: 767px) {
-  [data-estilo='blob'] body {
-    background: var(--keepsy-hueco); /* hueco entre el blob y la barra */
+/* El fondo base es el del hueco entre la barra y la lámina-blob (NavBlob / SideBlob), que pinta la pantalla encima. */
+[data-estilo='blob'] body {
+  background: var(--keepsy-hueco);
+}
+/* ---------- Escritorio blob: la pantalla es una lámina redondeada sobre el "hueco"; el activo de la barra es una pestaña suya. */
+.lamina-marco,
+.pestana-lateral {
+  display: none;
+}
+@media (min-width: 768px) {
+  [data-estilo='blob'] {
+    --marco: 10px;
+  }
+  [data-estilo='blob'] #contenido-blob {
+    background: var(--md-sys-color-surface);
+  }
+  /* Pestañas del perfil: cápsula segmentada */
+  [data-estilo='blob'] .tabs-lamina {
+    border: 0;
+    padding: 12px 16px;
+  }
+  [data-estilo='blob'] .tabs-lamina [role='tablist'] {
+    gap: 4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--md-sys-color-surface-container);
+  }
+  [data-estilo='blob'] .tabs-lamina [role='tab'] {
+    border-radius: 9999px;
+    height: 44px;
+  }
+  [data-estilo='blob'] .tabs-lamina [role='tab'][aria-selected='true'] {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+  [data-estilo='blob'] .tabs-lamina [role='tab'] > span:last-child {
+    display: none; /* la barrita superior sobra: la cápsula ya marca la activa */
+  }
+  /* Cinco o seis pestañas no entran con texto: solo la activa lo muestra, y se ensancha */
+  @media (max-width: 1439px) {
+    [data-estilo='blob'] .tabs-lamina [role='tablist']:has([role='tab']:nth-child(5)) [role='tab'][aria-selected='false'] > span:nth-last-child(2):not(.icon) {
+      display: none;
+    }
+    [data-estilo='blob'] .tabs-lamina [role='tablist']:has([role='tab']:nth-child(5)) [role='tab'][aria-selected='true'] {
+      flex-grow: 2.5;
+    }
+  }
+  [data-estilo='blob'] .lamina-marco {
+    display: block;
+    position: fixed;
+    top: var(--marco);
+    right: var(--marco);
+    bottom: var(--marco);
+    z-index: 11;
+    pointer-events: none;
+    border-radius: 32px;
+    box-shadow:
+      0 0 0 100vmax var(--keepsy-hueco),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  .pestana-lateral {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: -12px; /* el px-3 de la barra: la pestaña llega justo a la lámina */
+    height: 48px;
+    border-radius: 24px 0 0 24px;
+    background:
+      radial-gradient(60px 44px at 26px 50%, color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent), transparent),
+      var(--md-sys-color-surface);
+    transition-property: transform;
+  }
+  /* Curvas cóncavas que funden la pestaña con la lámina */
+  .pestana-lateral::before,
+  .pestana-lateral::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 24px;
+    height: 24px;
+  }
+  .pestana-lateral::before {
+    bottom: 100%;
+    background: radial-gradient(circle at 0 0, transparent 23.5px, var(--md-sys-color-surface) 24px);
+  }
+  .pestana-lateral::after {
+    top: 100%;
+    background: radial-gradient(circle at 0 100%, transparent 23.5px, var(--md-sys-color-surface) 24px);
   }
 }
 /* Menú Crear: las gotas nacen desde la esquina superior izquierda */

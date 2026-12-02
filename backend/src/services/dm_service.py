@@ -67,7 +67,8 @@ class DMService:
             c = citados.get(m.respuesta_a_id) if m.respuesta_a_id is not None else None
             if c is not None:
                 dto.respuesta_a = RespuestaDTO(id=c.id, emisor_id=c.emisor_id, texto=c.texto,
-                                               tiene_post=c.post_id is not None, tiene_story=c.story_id is not None)
+                                               tiene_post=c.post_id is not None, tiene_story=c.story_id is not None,
+                                               media_tipo=c.media_tipo, tiene_album=c.album_id is not None)
             dto.reacciones = reacciones.get(m.id, [])
             if m.emisor_id == yo:
                 dto.estado = self._estado(m, otros.get(m.conversacion_id, []))
@@ -165,13 +166,22 @@ class DMService:
         self._entregado(yo, conv_id)
         return self._mensajes_dto(pagina, yo)
 
+    def obtener(self, conv_id: int, yo: int) -> ConversacionDTO:
+        """Una conversación de la que soy parte (404 si no)."""
+        return self._dto(conv_id, yo)
+
     def enviar(self, conv_id: int, yo: int, texto: str | None, post_id: int | None,
-               story_id: int | None = None, respuesta_a_id: int | None = None) -> MensajeDTO:
-        """story_id + texto = respuesta a una story; story_id sin texto = story reenviada."""
+               story_id: int | None = None, respuesta_a_id: int | None = None,
+               media_url: str | None = None, media_tipo: str | None = None,
+               album_id: int | None = None) -> MensajeDTO:
+        """story_id + texto = respuesta a una story; story_id sin texto = story reenviada.
+        media_url/media_tipo: imagen, gif o sticker (en sticker, el emoji). album_id: invitación a un álbum."""
         if texto is not None:
             texto = texto.strip() or None
-        if texto is None and post_id is None and story_id is None:
-            raise BadRequestError("El mensaje necesita texto, post_id o story_id")
+        if (media_url is None) != (media_tipo is None):
+            raise BadRequestError("media_url y media_tipo van juntos")
+        if texto is None and post_id is None and story_id is None and media_url is None and album_id is None:
+            raise BadRequestError("El mensaje necesita texto, post_id, story_id o un adjunto")
         p = self._participante(conv_id, yo)
         otros = self._otros(conv_id, yo)
         if any(self.usuarios.hay_bloqueo(o, yo) for o in otros) or not any(self.usuarios.buscar_activo(o) for o in otros):
@@ -186,7 +196,7 @@ class DMService:
                 raise NotFoundError("El mensaje al que respondés no existe")
         p.estado = "aceptada"  # responder acepta la solicitud
         m = Mensaje(conversacion_id=conv_id, emisor_id=yo, texto=texto, post_id=post_id, story_id=story_id,
-                    respuesta_a_id=respuesta_a_id)
+                    respuesta_a_id=respuesta_a_id, media_url=media_url, media_tipo=media_tipo, album_id=album_id)
         self.db.add(m)
         self.db.flush()
         p.ultima_lectura = m.fecha  # lo que escribo ya lo leí

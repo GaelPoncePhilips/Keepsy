@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from src.schemas.tipos import UrlMedia
+from src.schemas.tipos import UrlMedia, validar_adjunto
 
 
 # ---------- Destacadas
@@ -66,15 +66,20 @@ class CreateConversacionSchema(BaseModel):
 
 
 class CreateMensajeSchema(BaseModel):
-    texto: str | None = Field(default=None, min_length=1, max_length=1000)
+    texto: str | None = Field(default=None, max_length=1000)
     post_id: int | None = None
     story_id: int | None = None
     respuesta_a_id: int | None = None  # mensaje de la misma conversación al que responde
+    media_url: str | None = Field(default=None, min_length=1, max_length=2048)  # imagen o gif; en sticker, el emoji
+    media_tipo: Literal["imagen", "gif", "sticker"] | None = None
 
     @model_validator(mode="after")
     def algo(self):
-        if self.texto is None and self.post_id is None and self.story_id is None:
-            raise ValueError("El mensaje necesita texto, post_id o story_id")
+        self.media_url = validar_adjunto(self.media_url, self.media_tipo)
+        if self.texto is not None:
+            self.texto = self.texto.strip() or None
+        if self.texto is None and self.post_id is None and self.story_id is None and self.media_url is None:
+            raise ValueError("El mensaje necesita texto, post_id, story_id o un adjunto")
         return self
 
 

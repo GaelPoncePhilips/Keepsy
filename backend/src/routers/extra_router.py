@@ -161,6 +161,11 @@ def crear_conversacion(payload: CreateConversacionSchema, db: Session = DB, actu
     return DMService(db).crear(actual.id, payload.participantes, payload.nombre)
 
 
+@router.get("/conversaciones/{conv_id}", response_model=ConversacionDTO, tags=t)
+def obtener_conversacion(conv_id: int, db: Session = DB, actual: Usuario = YO):
+    return DMService(db).obtener(conv_id, actual.id)
+
+
 @router.get("/conversaciones/{conv_id}/mensajes", response_model=list[MensajeDTO], tags=t)
 def mensajes(conv_id: int, limit: int = Query(30, ge=1, le=100), antes_de: int | None = None,
              db: Session = DB, actual: Usuario = YO):
@@ -170,7 +175,8 @@ def mensajes(conv_id: int, limit: int = Query(30, ge=1, le=100), antes_de: int |
 @router.post("/conversaciones/{conv_id}/mensajes", response_model=MensajeDTO,
              status_code=status.HTTP_201_CREATED, tags=t)
 def enviar(conv_id: int, payload: CreateMensajeSchema, db: Session = DB, actual: Usuario = YO):
-    return DMService(db).enviar(conv_id, actual.id, payload.texto, payload.post_id, payload.story_id, payload.respuesta_a_id)
+    return DMService(db).enviar(conv_id, actual.id, payload.texto, payload.post_id, payload.story_id,
+                                payload.respuesta_a_id, payload.media_url, payload.media_tipo)
 
 
 @router.post("/conversaciones/{conv_id}/aceptar", response_model=ConversacionDTO, tags=t)

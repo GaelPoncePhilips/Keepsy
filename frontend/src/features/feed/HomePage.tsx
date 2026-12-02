@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { DevSwitcherDialog, DevSwitcherList } from '../../app/layout/DevSwitcher'
 import { FollowButton, PostSkeleton, UserRow } from '../../components/shared'
@@ -8,7 +8,8 @@ import { Icon } from '../../components/ui/Icon'
 import { useAsync, useInfinite, useIsMobile, useMediaQuery } from '../../lib/hooks'
 import { useFlechasPublicaciones } from '../../lib/useFlechas'
 import { repostsDelFeed } from '../../services/temporal'
-import { ANUNCIO_CADA, anunciosActivos } from '../../services/temporal/anuncios'
+import { ANUNCIO_CADA, anuncios as cargarAnuncios } from '../../services/anuncios'
+import type { Anuncio } from '../../types/api'
 import * as postsApi from '../../services/posts'
 import * as usuariosApi from '../../services/usuarios'
 import { useYo } from '../../stores/session'
@@ -120,7 +121,18 @@ export function HomePage() {
   const yo = useYo()
   const isMobile = useIsMobile()
   const xl = useMediaQuery('(min-width: 1280px)')
-  const [anuncios, setAnuncios] = useState(anunciosActivos)
+  const [anuncios, setAnuncios] = useState<Anuncio[]>([])
+  useEffect(() => {
+    let vivo = true
+    cargarAnuncios()
+      .then((a) => {
+        if (vivo) setAnuncios(a)
+      })
+      .catch(() => undefined) // sin anuncios el feed sigue igual
+    return () => {
+      vivo = false
+    }
+  }, [])
   const { items, error, loading, done, reload, setItems, sentinelRef } = useInfinite(
     (offset, limit) => postsApi.feed(yo.id, { limit, offset }),
     [yo.id],
@@ -171,7 +183,7 @@ export function HomePage() {
                 {isMobile && i === 3 && <CarruselSugerencias />}
                 {anuncios.length > 0 && (i + 1) % ANUNCIO_CADA === 0 && (() => {
                   const ad = anuncios[((i + 1) / ANUNCIO_CADA - 1) % anuncios.length]
-                  return <AdCard key={`ad-${i}`} anuncio={ad} onHide={() => setAnuncios(anunciosActivos())} />
+                  return <AdCard key={`ad-${i}`} anuncio={ad} onHide={() => setAnuncios((l) => l.filter((x) => x.id !== ad.id))} />
                 })()}
               </Fragment>
             ))}

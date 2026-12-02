@@ -9,6 +9,7 @@ import type {
   EstadoSeguimiento,
   ISODate,
   Mensaje,
+  TipoMedia,
   RolAlbum,
   TipoPost,
   Usuario,
@@ -45,6 +46,15 @@ export interface DbComentario {
   post_id: number
   usuario_id: number
   texto: string
+  fecha: ISODate
+  respuesta_a?: number | null
+  media_url?: string | null
+  media_tipo?: TipoMedia | null
+}
+/** Posts guardados */
+export interface DbGuardado {
+  usuario_id: number
+  post_id: number
   fecha: ISODate
 }
 export interface DbStory {
@@ -161,6 +171,9 @@ export interface Db {
   mensajes: DbMensaje[]
   notificaciones: DbNotificacion[]
   reposts: DbRepost[]
+  guardados: DbGuardado[]
+  /** "usuario_id:anuncio_id" de los anuncios ocultos */
+  anunciosOcultos: string[]
   seq: Record<string, number>
 }
 
@@ -185,6 +198,8 @@ export function emptyDb(): Db {
     mensajes: [],
     notificaciones: [],
     reposts: [],
+    guardados: [],
+    anunciosOcultos: [],
     seq: {},
   }
 }

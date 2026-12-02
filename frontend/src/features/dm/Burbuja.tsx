@@ -9,13 +9,12 @@ import { horaCorta } from '../../lib/time'
 import { aceptarInvitacion, obtenerAlbum } from '../../services/albums'
 import { mensajeDeError } from '../../services/client'
 import { obtenerPost } from '../../services/posts'
-import { albumDeInvitacion } from '../../services/temporal/invitacionDm'
 import { useBadges } from '../../stores/badges'
 import { useYo } from '../../stores/session'
 import { snackbar } from '../../stores/ui'
 import type { Album, Mensaje, Post, UsuarioResumen } from '../../types/api'
 import { usuarioPorId } from '../../services/temporal'
-import { decodificar } from '../../services/temporal/comentariosExtra'
+import { albumDeMensaje, leerMensaje } from '../../lib/adjuntos'
 import { AvatarStack } from '../albums/common'
 import { MediaAdjunta } from '../post/comentarios'
 import { etiquetaEstado, fechaHoraLarga, ICONO_ESTADO, reaccionesAgrupadas, resumenMensaje } from './util'
@@ -61,8 +60,8 @@ function PostCard({ postId, mio }: { postId: number; mio: boolean }) {
 }
 
 /**
- * TEMPORAL (hueco 12): tarjeta de invitación a álbum con call to action dentro del chat.
- * Se dibuja cuando el texto del mensaje es una invitación (ver services/temporal/invitacionDm.ts).
+ * Tarjeta de invitación a álbum con call to action dentro del chat.
+ * Se dibuja para mensajes con album_id (o invitaciones viejas con el enlace en el texto).
  */
 function InvitacionAlbumCard({ albumId, mio }: { albumId: number; mio: boolean }) {
   const yo = useYo()
@@ -259,9 +258,8 @@ export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, yo
       : {}),
   }
   const mostrarAvatar = grupal && !mio && !conNext
-  const invitacion = albumDeInvitacion(m.texto)
-  const { texto: textoLimpio, media } = decodificar(m.texto ?? '')
-  const textoVisible = textoLimpio.replace(/\u200b/g, '')
+  const invitacion = albumDeMensaje(m)
+  const { texto: textoVisible, media } = leerMensaje(m)
   const esStory = m.story_id != null
   const vacio = !esStory && m.post_id === null && !textoVisible && !media && invitacion === null
   const cita = m.respuesta_a ?? null
@@ -292,7 +290,7 @@ export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, yo
             )}
           >
             <span className="type-label-s emphasized block truncate">{cita.emisor_id === yoId ? 'Vos' : (porId.get(cita.emisor_id)?.username ?? 'Mensaje')}</span>
-            <span className="type-body-s line-clamp-2 break-words">{resumenMensaje(cita.texto, cita.tiene_post === true, cita.tiene_story === true)}</span>
+            <span className="type-body-s line-clamp-2 break-words">{resumenMensaje(cita.texto, cita.tiene_post === true, cita.tiene_story === true, cita.media_tipo ?? null, cita.tiene_album === true)}</span>
           </button>
         )}
         {esStory && textoVisible && (

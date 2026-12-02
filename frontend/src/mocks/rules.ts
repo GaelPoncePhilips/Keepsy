@@ -128,6 +128,7 @@ export function postDTO(db: Db, p: DbPost, yo: number, motivo?: string): Post {
     cantidad_likes: likes.length,
     cantidad_comentarios: comentarios.length,
     me_gusta: likes.some((l) => l.usuario_id === yo),
+    guardado: (db.guardados ?? []).some((g) => g.post_id === p.id && g.usuario_id === yo),
     // TEMPORAL (hueco 13)
     cantidad_reposts: (db.reposts ?? []).filter((r) => r.post_id === p.id).length,
     me_republique: (db.reposts ?? []).some((r) => r.post_id === p.id && r.usuario_id === yo),
@@ -144,6 +145,9 @@ export function comentarioDTO(db: Db, c: DbComentario): Comentario {
     autor_username: usuario(db, c.usuario_id).username,
     texto: c.texto,
     fecha: c.fecha,
+    respuesta_a: c.respuesta_a ?? null,
+    media_url: c.media_url ?? null,
+    media_tipo: c.media_tipo ?? null,
   }
 }
 
@@ -239,9 +243,20 @@ export function mensajeDTO(db: Db, m: DbMensaje, yo: number): Mensaje {
     story_url_imagen: st?.url_imagen ?? null,
     story_usuario_id: st?.usuario_id ?? null,
     respuesta_a: c
-      ? { id: c.id, emisor_id: c.emisor_id, texto: c.texto, tiene_post: c.post_id !== null, tiene_story: (c.story_id ?? null) !== null }
+      ? {
+          id: c.id,
+          emisor_id: c.emisor_id,
+          texto: c.texto,
+          tiene_post: c.post_id !== null,
+          tiene_story: (c.story_id ?? null) !== null,
+          media_tipo: c.media_tipo ?? null,
+          tiene_album: (c.album_id ?? null) !== null,
+        }
       : null,
     editado_en: m.editado_en ?? null,
+    media_url: m.media_url ?? null,
+    media_tipo: m.media_tipo ?? null,
+    album_id: m.album_id ?? null,
     reacciones: m.reacciones ?? [],
     estado,
   }

@@ -19,6 +19,12 @@ import { api } from './client'
 /** POST /auth/login — body {email, password} → {access_token, token_type} */
 export const login = (body: LoginBody) => api.post<TokenDTO>('/auth/login', body)
 
+/** PATCH /usuarios/{id}/password — {actual, nueva (8–72)} → tokens nuevos (cierra las demás sesiones). */
+export const cambiarPassword = (id: number, body: { actual: string; nueva: string }) => api.patch<TokenDTO>(`/usuarios/${id}/password`, body)
+
+/** DELETE /usuarios/{id} — body {password}; borrado lógico de la cuenta. */
+export const borrarCuenta = (id: number, password: string) => api.del(`/usuarios/${id}`, { password })
+
 /** POST /auth/logout — body {refresh_token} → 204. Revoca la familia del refresh token (solo backend real). */
 export const logout = (refresh_token: string) => api.post<void>('/auth/logout', { refresh_token })
 

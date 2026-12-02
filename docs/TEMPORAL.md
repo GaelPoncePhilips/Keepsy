@@ -78,13 +78,6 @@ No es un parche: las formas de respuesta se tomaron de los DTOs Pydantic (`backe
 - Alternativa: que `GET /usuarios/{id}/solicitudes` devuelva `UsuarioResumen` y que `AlbumItem` incluya `autor_username`.
 - Al implementar: borrar `usuarioPorId`/`recordarUsuario` de `src/services/temporal/index.ts` y sus usos, y el handler en `src/mocks/temporal/handlers.ts`.
 
-## 10. Guardar posts
-
-- Flag: `VITE_TEMPORAL_GUARDADOS`.
-- Falta: no existe la función de guardar. Hoy `estaGuardado`/`alternarGuardado` en `src/services/temporal/local.ts` usan localStorage (por navegador, no por cuenta).
-- Endpoints propuestos: `POST /posts/{id}/guardado` → 204; `DELETE /posts/{id}/guardado` → 204; `GET /usuarios/{id}/guardados?limit&offset` → `Post[]` (solo dueño). Conviene sumar `guardado: boolean` al `Post`.
-- Al implementar: borrar las funciones de guardados de `src/services/temporal/local.ts` y editar las pantallas que las usan (post, perfil).
-
 ## 11. Cuentas de desarrollo del switcher
 
 - Flag: `VITE_TEMPORAL_DEV_CUENTAS`.
@@ -95,12 +88,15 @@ No es un parche: las formas de respuesta se tomaron de los DTOs Pydantic (`backe
 ## Agregados durante la construcción
 
 - **Usuario temporal en el mock con backend real**: `setTemporalIdentity` en `src/services/client.ts` + `tokenParaUsername` en `src/mocks/server.ts`. Con el backend real, los endpoints temporales identifican al usuario por su `username`. Se borra junto con el último parche temporal.
-- **Conversación por id**: no existe `GET /conversaciones/{id}`. El chat busca la conversación entre `GET /conversaciones` y `GET /conversaciones/solicitudes` (`src/features/dm/Chat.tsx`). Endpoint propuesto: `GET /conversaciones/{id}` → `ConversacionDTO`. No hace falta flag: es una lectura con los endpoints que ya existen.
-- **Relación en listas**: las listas de seguidores, likes y sugerencias no traen `relacion`. Se deduce cargando `seguidos(yo)`, o se muestra "Ver perfil". Propuesta: agregar `relacion` a `UsuarioResumen` cuando el que consulta no es el dueño.
-- **Hueco 12 — Invitación a álbum por DM con call to action** (`VITE_TEMPORAL_DM_INVITACION`). Al invitar, además de la notificación se manda un DM al invitado. El contrato no tiene un mensaje con `album_id`, así que el DM viaja como `texto` con el enlace `/albumes/{id}` y el chat lo detecta para dibujar una tarjeta con portada, participantes y los botones **Unirme** / **Ver**.
-  - Archivos: `src/services/temporal/invitacionDm.ts`, llamada en `invitar()` de `src/services/albums.ts`, tarjeta `InvitacionAlbumCard` en `src/features/dm/Burbuja.tsx`, vista previa en `src/features/dm/Inbox.tsx`, DM de ejemplo en `src/mocks/seed.ts`.
-  - Propuesta para el backend: que `POST /albums/{id}/invitaciones` cree el DM en el mismo paso, con `Mensaje.album_id: int | null` (análogo a `post_id`). Respuesta de `GET /conversaciones/{id}/mensajes`: `{"id": 1, "conversacion_id": 3, "emisor_id": 7, "texto": null, "post_id": null, "album_id": 2, "fecha": "..."}`.
-  - Cuando exista: borrar `invitacionDm.ts`, sacar la llamada en `invitar()` y leer `album_id` en `Burbuja.tsx`.
+
+## Resueltos en el backend (ya no son parches)
+
+- **10 guardados**: `POST|DELETE /posts/{id}/guardado`, `GET /usuarios/{id}/guardados` y `Post.guardado`. Pestaña "Guardados" del perfil propio.
+- **12 invitación a álbum por DM**: el backend manda el DM con `Mensaje.album_id` al invitar. Las invitaciones viejas (texto con el enlace `/albumes/{id}`) se siguen leyendo en `src/lib/adjuntos.ts`.
+- **14 respuestas y adjuntos** en comentarios y mensajes: `respuesta_a`/`respuesta_a_id`, `media_url` y `media_tipo` reales. Los comentarios y mensajes viejos con tokens U+2063 se siguen leyendo (`decodificarLegado` en `src/lib/adjuntos.ts`). GIFs buscados en GIPHY por `GET /gifs`.
+- **16 anuncios**: `GET /anuncios` y `POST /anuncios/{id}/ocultar` (por cuenta, no por dispositivo).
+- **Conversación por id**: `GET /conversaciones/{id}`.
+- **Relación en listas**: `UsuarioResumen.relacion` en seguidores, seguidos, likes, búsqueda, no-me-siguen y `/usuarios/{id}/resumen`.
 
 
 ## 13. Republicaciones
@@ -110,22 +106,10 @@ No es un parche: las formas de respuesta se tomaron de los DTOs Pydantic (`backe
 - Endpoints propuestos: `POST /posts/{id}/repost` y `DELETE /posts/{id}/repost` → `{"cantidad_reposts": 2, "me_republique": true}`; `GET /usuarios/{id}/reposts?limit&offset` → `Post[]` con `repostado_por` y `fecha_repost`; `GET /usuarios/{id}/feed/reposts` → republicaciones de las cuentas seguidas (el cliente las mezcla con el feed por fecha). `Post` suma `cantidad_reposts`, `me_republique`.
 - Mock: `src/mocks/temporal/handlers.ts` (+ tabla `reposts` en `mocks/db.ts`). Cliente: `src/services/temporal/index.ts`, `useRepost` en `features/post/PostCard.tsx`, pestaña "Republicaciones" del perfil.
 
-## 14. Respuestas y multimedia en comentarios y mensajes (y stickers / GIF)
-
-- Flag: `VITE_TEMPORAL_COMENTARIOS_EXTRA`.
-- Falta: el comentario/mensaje solo tiene `texto`. Propuesta: `comentario.respuesta_a` (id) y `comentario.media_url`/`media_tipo` (`imagen|gif|sticker`), idem en mensajes.
-- Hoy se codifican como tokens invisibles (U+2063) al final del texto (`services/temporal/comentariosExtra.ts`), así funciona también contra el backend real.
-- Imágenes: URL de objeto (hueco 4, vive mientras la pestaña esté abierta). GIF: ezgif.com no tiene API de búsqueda; se crea el GIF allí y se pega el enlace directo (`features/post/StickerPicker.tsx`). Stickers: emojis grandes.
-
 ## 15. Likes y comentarios de ítems de álbum
 
 - Flag: `VITE_TEMPORAL_ALBUM_SOCIAL`.
 - Falta: `AlbumItem` no tiene likes ni comentarios. Hoy se guardan en `localStorage` (`services/temporal/albumSocial.ts`), solo visibles en ese dispositivo.
 - Propuesta: `POST|DELETE /albums/{id}/items/{item_id}/like`, `GET|POST /albums/{id}/items/{item_id}/comentarios`.
 
-## 16. Publicidad en el feed
 
-- Flag: `VITE_TEMPORAL_ANUNCIOS`.
-- `src/services/temporal/anuncios.ts`: catálogo fijo de anuncios en el cliente; se intercala uno cada `ANUNCIO_CADA` (5) publicaciones en el inicio (`features/feed/AdCard.tsx`).
-- "Ocultar anuncio" se guarda en `localStorage` del dispositivo.
-- Para el backend: `GET /anuncios?limit` → `Anuncio[]` (`id, anunciante, logo, url_imagen, titulo, texto, cta, url_destino`) y, opcional, `POST /anuncios/{id}/ocultar` y métricas de impresión/clic.

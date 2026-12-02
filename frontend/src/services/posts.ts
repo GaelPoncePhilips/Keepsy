@@ -4,6 +4,7 @@
 const SEMILLA = 1 + Math.floor(Math.random() * 1_000_000)
 import type {
   Comentario,
+  CreateComentarioBody,
   CreatePostBody,
   HashtagTendencia,
   Paginacion,
@@ -45,7 +46,16 @@ export const likesDePost = (id: number, p: Paginacion = {}) => api.get<UsuarioRe
 export const comentarios = (id: number, p: Paginacion = {}) => api.get<Comentario[]>(`/posts/${id}/comentarios`, { limit: 50, ...p })
 
 /** POST /posts/{id}/comentarios — body {texto} (1–300) → Comentario */
-export const comentar = (id: number, texto: string) => api.post<Comentario>(`/posts/${id}/comentarios`, { texto })
+export const comentar = (id: number, body: CreateComentarioBody) => api.post<Comentario>(`/posts/${id}/comentarios`, body)
+
+/** POST /posts/{id}/guardado → 204. Idempotente */
+export const guardarPost = (id: number) => api.post<void>(`/posts/${id}/guardado`)
+
+/** DELETE /posts/{id}/guardado → 204 */
+export const quitarGuardado = (id: number) => api.del(`/posts/${id}/guardado`)
+
+/** GET /usuarios/{id}/guardados?limit&offset → Post[] (último guardado primero). Solo el dueño */
+export const guardados = (id: number, p: Paginacion = {}) => api.get<Post[]>(`/usuarios/${id}/guardados`, { ...p })
 
 /** DELETE /comentarios/{id} → 204. Autor del comentario o dueño del post */
 export const borrarComentario = (id: number) => api.del(`/comentarios/${id}`)

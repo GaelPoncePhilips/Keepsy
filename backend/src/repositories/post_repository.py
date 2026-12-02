@@ -131,23 +131,52 @@ class PostRepository:
         )
 
     # ---------- comentarios (HU5)
-    def comentar(self, usuario_id: int, post: Post, texto: str) -> Comentario:
-        c = Comentario(usuario_id=usuario_id, post_id=post.id, texto=texto)
+    def comentar(self, usuario_id: int, post: Post, texto: str, respuesta_a: int | None = None,
+                 media_url: str | None = None, media_tipo: str | None = None) -> Comentario:
+        c = Comentario(usuario_id=usuario_id, post_id=post.id, texto=texto, respuesta_a=respuesta_a,
+                       media_url=media_url, media_tipo=media_tipo)
         self.db.add(c)
         self.db.flush()
-        NotificacionRepository(self.db).crear(post.usuario_id, usuario_id, "comentario",
-                                              post_id=post.id, comentario_id=c.id)
+        notis = NotificacionRepository(self.db)
+        notis.crear(post.usuario_id, usuario_id, "comentario", post_id=post.id, comentario_id=c.id)
+        if respuesta_a is not None:
+            original = self.db.get(Comentario, respuesta_a)
+            # al dueño del post ya le llega 'comentario'
+            if original is not None and original.usuario_id not in (usuario_id, post.usuario_id):
+                notis.crear(original.usuario_id, usuario_id, "respuesta", post_id=post.id, comentario_id=c.id)
         self.db.commit()
         self.db.refresh(c)
         return c
 
     def comentarios(self, post_id: int, limit: int, offset: int) -> list[dict]:
         return self._filas(
-            f"""SELECT c.id, c.post_id, c.usuario_id, u.username AS autor_username, c.texto, c.fecha, c.fecha_edicion
+            f"""SELECT c.id, c.post_id, c.usuario_id, u.username AS autor_username, c.texto, c.fecha, c.fecha_edicion,
+                       c.respuesta_a, c.media_url, c.media_tipo
                 FROM comentario c JOIN usuario u ON u.id = c.usuario_id AND u.eliminado_en IS NULL JOIN post p ON p.id = c.post_id
                 WHERE c.post_id = :pid AND {NO_BLOQUEADO_POR_DUENO('c.usuario_id')}
                 ORDER BY c.fecha, c.id LIMIT :limit OFFSET :offset""",
             pid=post_id, limit=limit, offset=offset,
+        )
+
+    # ---------- guardados (EXTRA)
+    def guardar(self, usuario_id: int, post_id: int) -> None:
+        self.db.execute(text("INSERT INTO guardados (usuario_id, post_id) VALUES (:u, :p) ON CONFLICT DO NOTHING"),
+                        {"u": usuario_id, "p": post_id})
+        self.db.commit()
+
+    def quitar_guardado(self, usuario_id: int, post_id: int) -> None:
+        self.db.execute(text("DELETE FROM guardados WHERE usuario_id = :u AND post_id = :p"),
+                        {"u": usuario_id, "p": post_id})
+        self.db.commit()
+
+    def guardados(self, yo: int, limit: int, offset: int) -> list[dict]:
+        """Posts que guardé y todavía puedo ver, del último guardado al primero."""
+        return self._filas(
+            f"""SELECT {POST_COLUMNAS} {POST_FROM}
+                JOIN guardados g ON g.post_id = p.id AND g.usuario_id = :yo
+                WHERE {puede_ver('u')}
+                ORDER BY g.fecha DESC, p.id DESC LIMIT :limit OFFSET :offset""",
+            yo=yo, limit=limit, offset=offset,
         )
 
     def buscar_comentario(self, comentario_id: int) -> Comentario | None:

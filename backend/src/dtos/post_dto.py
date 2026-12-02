@@ -43,6 +43,7 @@ class PostDetalleDTO(BaseModel):
     cantidad_likes: int
     cantidad_comentarios: int
     me_gusta: bool
+    guardado: bool = False  # EXTRA: si :yo lo guardó
     fecha_edicion: datetime | None = None
     imagenes_extra: list[str] = []
     motivo: str | None = None
@@ -61,3 +62,6 @@ class ComentarioDTO(BaseModel):
     texto: str
     fecha: datetime
     fecha_edicion: datetime | None = None
+    respuesta_a: int | None = None  # comentario al que responde
+    media_url: str | None = None  # imagen o gif; en sticker es el emoji
+    media_tipo: str | None = None

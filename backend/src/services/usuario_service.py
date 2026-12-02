@@ -53,7 +53,10 @@ class UsuarioService:
         )
 
     def buscar(self, q: str, yo: int, limit: int, offset: int) -> list[UsuarioResumenDTO]:
-        return [UsuarioResumenDTO(**f) for f in self.repo.buscar(q.strip().lstrip("@"), yo, limit, offset)]
+        q = q.strip().lstrip("@")
+        if not q or "\x00" in q:
+            return []
+        return [UsuarioResumenDTO(**f) for f in self.seguidores.con_relacion(yo, self.repo.buscar(q, yo, limit, offset))]
 
     def actualizar(self, usuario_id: int, dto: UpdateUsuarioDTO) -> UsuarioResponseDTO:
         usuario = self.repo.buscar_por_id(usuario_id)

@@ -40,34 +40,6 @@ export function avatarUrl(username: string): string | null {
   return `${env.apiUrl}/usuarios/${encodeURIComponent(username)}/avatar${v ? `?v=${v}` : ''}`
 }
 
-// ---------- Hueco 10: guardar posts (sin endpoint)
-const KEY_GUARDADOS = 'keepsy.temporal.guardados'
-function leerGuardados(): number[] {
-  try {
-    const raw = localStorage.getItem(KEY_GUARDADOS)
-    const v: unknown = raw ? JSON.parse(raw) : []
-    return Array.isArray(v) ? v.filter((x): x is number => typeof x === 'number') : []
-  } catch {
-    return []
-  }
-}
-/** TEMPORAL: guardados en localStorage. Flag VITE_TEMPORAL_GUARDADOS. */
-export function estaGuardado(postId: number): boolean {
-  return temporal.guardados && leerGuardados().includes(postId)
-}
-export function alternarGuardado(postId: number): boolean {
-  const set = new Set(leerGuardados())
-  const nuevo = !set.has(postId)
-  if (nuevo) set.add(postId)
-  else set.delete(postId)
-  try {
-    localStorage.setItem(KEY_GUARDADOS, JSON.stringify([...set]))
-  } catch {
-    /* sin almacenamiento */
-  }
-  return nuevo
-}
-
 // ---------- Hueco 4: subida de archivos (el contrato recibe URLs)
 /** TEMPORAL: un archivo local se convierte en URL de objeto (vive mientras la pestaña esté abierta). */
 export function urlDeArchivo(file: File): string {

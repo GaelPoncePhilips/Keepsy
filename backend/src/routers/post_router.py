@@ -9,7 +9,7 @@ from src.dtos.post_dto import ComentarioDTO, CreatePostDTO, PostDetalleDTO
 from src.dtos.usuario_dto import UsuarioResumenDTO
 from src.middlewares.auth_middleware import get_current_user, verificar_dueno
 from src.routers.deps import Pagina
-from src.schemas.post_schema import CreateComentarioSchema, CreatePostSchema, UpdatePostSchema
+from src.schemas.post_schema import CreateComentarioSchema, CreatePostSchema, UpdateComentarioSchema, UpdatePostSchema
 from src.services.post_service import PostService
 from src.services.recomendacion_service import RecomendacionService
 
@@ -103,11 +103,12 @@ def comentarios(post_id: int, pag: Pagina = Depends(), db: Session = Depends(get
 @router.post("/posts/{post_id}/comentarios", response_model=ComentarioDTO, status_code=status.HTTP_201_CREATED)
 def comentar(post_id: int, payload: CreateComentarioSchema, db: Session = Depends(get_db),
              actual: Usuario = Depends(get_current_user)):
-    return PostService(db).comentar(post_id, actual.id, payload.texto)
+    return PostService(db).comentar(post_id, actual.id, payload.texto, payload.respuesta_a,
+                                   payload.media_url, payload.media_tipo)
 
 
 @router.patch("/comentarios/{comentario_id}", response_model=ComentarioDTO)
-def editar_comentario(comentario_id: int, payload: CreateComentarioSchema, db: Session = Depends(get_db),
+def editar_comentario(comentario_id: int, payload: UpdateComentarioSchema, db: Session = Depends(get_db),
                       actual: Usuario = Depends(get_current_user)):
     return PostService(db).editar_comentario(comentario_id, actual.id, payload.texto)
 
@@ -116,3 +117,22 @@ def editar_comentario(comentario_id: int, payload: CreateComentarioSchema, db: S
 def eliminar_comentario(comentario_id: int, db: Session = Depends(get_db),
                         actual: Usuario = Depends(get_current_user)):
     PostService(db).eliminar_comentario(comentario_id, actual.id)
+
+
+# ---------- Guardados (EXTRA)
+@router.post("/posts/{post_id}/guardado", status_code=status.HTTP_204_NO_CONTENT)
+def guardar(post_id: int, db: Session = Depends(get_db), actual: Usuario = Depends(get_current_user)):
+    PostService(db).guardar(post_id, actual.id)
+
+
+@router.delete("/posts/{post_id}/guardado", status_code=status.HTTP_204_NO_CONTENT)
+def quitar_guardado(post_id: int, db: Session = Depends(get_db), actual: Usuario = Depends(get_current_user)):
+    PostService(db).quitar_guardado(post_id, actual.id)
+
+
+@router.get("/usuarios/{usuario_id}/guardados", response_model=list[PostDetalleDTO])
+def guardados(usuario_id: int, pag: Pagina = Depends(), db: Session = Depends(get_db),
+              actual: Usuario = Depends(get_current_user)):
+    """Solo el dueño ve sus guardados."""
+    verificar_dueno(usuario_id, actual)
+    return PostService(db).guardados(actual.id, pag.limit, pag.offset)

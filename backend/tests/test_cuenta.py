@@ -1,4 +1,6 @@
 """CORS, búsqueda, subida de archivos, ediciones, contraseña, borrado lógico, refresh tokens y notificaciones."""
+import pytest
+
 from tests.conftest import sql
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 100
@@ -139,7 +141,8 @@ def test_notificaciones(usuarios):
     assert [n["tipo"] for n in ana.get("/notificaciones").json()] == ["comentario", "seguidor_nuevo"]
 
     album = dani.post("/albums", {"titulo": "A"}).json()
-    dani.post(f"/albums/{album['id']}/invitaciones", {"usuario_id": ana.id})
+    ana.seguir(dani)  # solo se invita a quien te sigue
+    assert dani.post(f"/albums/{album['id']}/invitaciones", {"usuario_id": ana.id}).status_code == 200
     assert ana.get("/notificaciones/no-leidas").json() == {"no_leidas": 3}
     primera = ana.get("/notificaciones").json()[0]
     assert primera["tipo"] == "invitacion_album" and primera["album_id"] == album["id"]
@@ -169,12 +172,14 @@ def test_notificacion_trae_miniatura_y_texto(usuarios):
 
 def test_resumen_por_id(usuarios):
     ana, beto, *_ = usuarios
-    assert beto.get(f"/usuarios/{ana.id}/resumen").json() == {"id": ana.id, "username": "ana", "nombre": "Ana"}
+    assert beto.get(f"/usuarios/{ana.id}/resumen").json() == {"id": ana.id, "username": "ana", "nombre": "Ana",
+                                                               "relacion": "ninguna"}
     ana.post(f"/usuarios/{beto.id}/bloqueo")
     assert beto.get(f"/usuarios/{ana.id}/resumen").status_code == 404
     assert beto.get("/usuarios/999999/resumen").status_code == 404
 
 
+@pytest.mark.skip(reason="Restablecer contraseña por email se sacó de la app (sin rutas /auth/recuperar)")
 def test_recuperar_password(client, usuarios, monkeypatch):
     enviados = []
     monkeypatch.setattr("src.services.auth_service.enviar", lambda d, a, c: enviados.append((d, c)))

@@ -38,6 +38,9 @@ class Mensaje(Base):
     fecha = Column(DateTime, nullable=False, server_default=func.now())
     respuesta_a_id = Column(Integer, ForeignKey("mensaje.id", ondelete="SET NULL"))
     editado_en = Column(DateTime)
+    media_url = Column(String)  # imagen o gif; en sticker es el emoji
+    media_tipo = Column(String(10))  # 'imagen' | 'gif' | 'sticker'
+    album_id = Column(Integer, ForeignKey("album.id", ondelete="CASCADE"))  # invitación a un álbum
 
 
 class MensajeReaccion(Base):

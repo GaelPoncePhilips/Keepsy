@@ -8,6 +8,8 @@ import { useAsync, useInfinite, useIsDesktop, useIsMobile } from '../../lib/hook
 import { albumsRecomendados } from '../../services/albums'
 import { explorar } from '../../services/posts'
 import { useYo } from '../../stores/session'
+import { useUi } from '../../stores/ui'
+import { ExploreDesktop } from './ExploreDesktop'
 
 /** Grilla de posts recomendados (reutilizada por la búsqueda en escritorio). */
 export function ExploreGrid() {
@@ -69,6 +71,8 @@ function DeAlbumes() {
 export function ExplorePage() {
   const mobile = useIsMobile()
   const navigate = useNavigate()
+  const blob = useUi((s) => s.estilo.ui) === 'blob'
+  if (!mobile && blob) return <ExploreDesktop />
   return (
     <div className="mx-auto w-full max-w-[935px] px-0 md:px-4 md:py-6">
       {mobile && (

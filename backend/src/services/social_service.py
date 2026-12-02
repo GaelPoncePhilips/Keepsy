@@ -25,11 +25,11 @@ class SocialService:
     # ---------- listas
     def seguidores_de(self, usuario_id: int, yo: int, limit: int, offset: int):
         self.permisos.exigir_ver_contenido(usuario_id, yo)
-        return _resumenes(self.seguidores.seguidores_de(usuario_id, limit, offset))
+        return _resumenes(self.seguidores.con_relacion(yo, self.seguidores.seguidores_de(usuario_id, limit, offset)))
 
     def seguidos_de(self, usuario_id: int, yo: int, limit: int, offset: int):
         self.permisos.exigir_ver_contenido(usuario_id, yo)
-        return _resumenes(self.seguidores.seguidos_de(usuario_id, limit, offset))
+        return _resumenes(self.seguidores.con_relacion(yo, self.seguidores.seguidos_de(usuario_id, limit, offset)))
 
     def quitar_seguidor(self, yo: int, seguidor_id: int) -> None:
         seguimiento = self.seguidores.obtener(seguidor_id, yo)
@@ -38,7 +38,7 @@ class SocialService:
         self.seguidores.eliminar(seguimiento)
 
     def no_me_siguen(self, yo: int, limit: int, offset: int):
-        return _resumenes(self.seguidores.no_me_siguen(yo, limit, offset))
+        return _resumenes(self.seguidores.con_relacion(yo, self.seguidores.no_me_siguen(yo, limit, offset)))
 
     def sugerencias(self, yo: int, limit: int, offset: int):
         return [SugerenciaDTO(**f) for f in self.seguidores.sugerencias(yo, limit, offset)]

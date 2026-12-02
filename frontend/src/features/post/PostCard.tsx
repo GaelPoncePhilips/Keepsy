@@ -16,9 +16,9 @@ import { env } from '../../config/env'
 import { mensajeDeError } from '../../services/client'
 import * as devApi from '../../services/dev'
 import * as postsApi from '../../services/posts'
-import { alternarGuardado, estaGuardado } from '../../services/temporal/local'
+import { useGuardado } from './useGuardado'
 import { quitarRepublicacion, republicar } from '../../services/temporal'
-import { decodificar } from '../../services/temporal/comentariosExtra'
+import { leerComentario } from '../../lib/adjuntos'
 import * as usuariosApi from '../../services/usuarios'
 import { useYo } from '../../stores/session'
 import { snackbar, useUi } from '../../stores/ui'
@@ -444,7 +444,7 @@ export function PostActions({
 }) {
   const yo = useYo()
   const rep = useRepost(post)
-  const [guardado, setGuardado] = useState(() => estaGuardado(post.id))
+  const { guardado, alternar: alternarGuardado } = useGuardado(post)
   return (
     <div className="flex items-center">
       <IconButton
@@ -476,11 +476,7 @@ export function PostActions({
         label={guardado ? 'Quitar de guardados' : 'Guardar'}
         active={guardado}
         aria-pressed={guardado}
-        onClick={() => {
-          const v = alternarGuardado(post.id)
-          setGuardado(v)
-          snackbar(v ? 'Guardado' : 'Eliminado de guardados')
-        }}
+        onClick={() => void alternarGuardado()}
       />
     </div>
   )
@@ -601,7 +597,7 @@ export function PostCard({ post, onDeleted }: { post: Post; onDeleted?: () => vo
           </button>
         )}
         {misComentarios.map((c) => {
-          const d = decodificar(c.texto)
+          const d = leerComentario(c)
           return (
             <div key={c.id} className="anim-fade-in">
               <p className="type-body-m break-words">

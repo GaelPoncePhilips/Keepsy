@@ -38,6 +38,7 @@ class UsuarioResumenDTO(BaseModel):
     id: int
     username: str
     nombre: str
+    relacion: str | None = None  # en listas, desde quien consulta: 'yo' | 'siguiendo' | 'pendiente' | 'ninguna'
 
     model_config = {"from_attributes": True}
 

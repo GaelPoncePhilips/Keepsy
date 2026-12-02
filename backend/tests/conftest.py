@@ -51,6 +51,7 @@ class Usuario:
         self.username = username
         self.tokens = client.post("/api/auth/login", json={"email": f"{username}@x.com", "password": "secreta123"}).json()
         self.h = {"Authorization": f"Bearer {self.tokens['access_token']}"}
+        client.cookies.clear()  # el login deja cookies de sesión; los tests usan el header de cada usuario
 
     def get(self, url, **kw): return self.c.get("/api" + url, headers=self.h, **kw)
     def post(self, url, json=None): return self.c.post("/api" + url, headers=self.h, json=json)

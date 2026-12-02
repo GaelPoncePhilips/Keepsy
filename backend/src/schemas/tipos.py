@@ -15,3 +15,17 @@ def _validar_url(url: str) -> str:
 
 
 UrlMedia = Annotated[str, Field(min_length=1, max_length=2048), AfterValidator(_validar_url)]
+
+
+def validar_adjunto(media_url: str | None, media_tipo: str | None) -> str | None:
+    """Adjunto de comentarios y mensajes: imagen/gif = URL http(s) o del servidor; sticker = emoji corto."""
+    if (media_url is None) != (media_tipo is None):
+        raise ValueError("media_url y media_tipo van juntos")
+    if media_url is None:
+        return None
+    if media_tipo == "sticker":
+        media_url = media_url.strip()
+        if not media_url or len(media_url) > 16 or any(ord(c) < 32 for c in media_url):
+            raise ValueError("Un sticker es un emoji")
+        return media_url
+    return _validar_url(media_url)

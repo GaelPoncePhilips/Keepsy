@@ -14,7 +14,7 @@ from src.repositories.sql import sin_bloqueo
 from src.routers.deps import Pagina
 from src.schemas.post_schema import CreateComentarioSchema
 from src.services.album_service import AlbumService
-from src.utils.errors import ForbiddenError, NotFoundError
+from src.utils.errors import BadRequestError, ForbiddenError, NotFoundError
 
 router = APIRouter(prefix="/albums/{album_id}/items/{item_id}", tags=["álbumes"])
 
@@ -32,6 +32,9 @@ class ComentarioItemDTO(BaseModel):
     autor_username: str
     texto: str
     fecha: datetime
+    respuesta_a: int | None = None
+    media_url: str | None = None
+    media_tipo: str | None = None
 
 
 def _estado(db: Session, item_id: int, yo: int) -> EstadoLikeItemDTO:
@@ -72,7 +75,8 @@ def likes(album_id: int, item_id: int, pag: Pagina = Depends(), db: Session = De
     return [UsuarioResumenDTO(**f) for f in filas]
 
 
-_COMENTARIO = """SELECT c.id, c.item_id, c.item_id AS post_id, c.usuario_id, u.username AS autor_username, c.texto, c.fecha
+_COMENTARIO = """SELECT c.id, c.item_id, c.item_id AS post_id, c.usuario_id, u.username AS autor_username, c.texto, c.fecha,
+                        c.respuesta_a, c.media_url, c.media_tipo
                  FROM album_item_comentario c JOIN usuario u ON u.id = c.usuario_id"""
 
 
@@ -92,8 +96,14 @@ def comentarios(album_id: int, item_id: int, pag: Pagina = Depends(), db: Sessio
 def comentar(album_id: int, item_id: int, payload: CreateComentarioSchema, db: Session = Depends(get_db),
              actual: Usuario = Depends(get_current_user)):
     AlbumService(db).item_visible(album_id, item_id, actual.id)
-    cid = db.execute(text("INSERT INTO album_item_comentario (item_id, usuario_id, texto) VALUES (:id, :yo, :t) RETURNING id"),
-                     {"id": item_id, "yo": actual.id, "t": payload.texto}).scalar()
+    if payload.respuesta_a is not None and db.execute(text(
+            "SELECT item_id FROM album_item_comentario WHERE id = :c"), {"c": payload.respuesta_a}).scalar() != item_id:
+        raise BadRequestError("respuesta_a tiene que ser un comentario de este item")
+    cid = db.execute(text(
+        """INSERT INTO album_item_comentario (item_id, usuario_id, texto, respuesta_a, media_url, media_tipo)
+           VALUES (:id, :yo, :t, :r, :mu, :mt) RETURNING id"""),
+        {"id": item_id, "yo": actual.id, "t": payload.texto, "r": payload.respuesta_a,
+         "mu": payload.media_url, "mt": payload.media_tipo}).scalar()
     db.commit()
     return ComentarioItemDTO(**db.execute(text(f"{_COMENTARIO} WHERE c.id = :cid"), {"cid": cid}).mappings().one())
 

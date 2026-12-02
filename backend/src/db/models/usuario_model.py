@@ -17,4 +17,5 @@ class Usuario(Base):
     es_privada = Column(Boolean, nullable=False, server_default="false")
     reels_desactivados = Column(Boolean, nullable=False, server_default="false")  # EXTRA
     eliminado_en = Column(DateTime)  # EXTRA: borrado lógico
+    token_version = Column(Integer, nullable=False, server_default="0")  # EXTRA: invalida access tokens (claim "tv")
     fecha_registro = Column(DateTime, nullable=False, server_default=func.now())

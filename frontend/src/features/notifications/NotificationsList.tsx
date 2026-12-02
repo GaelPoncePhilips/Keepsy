@@ -9,7 +9,7 @@ import { tiempoCorto } from '../../lib/time'
 import { aceptarInvitacion, invitacionesAlbum, quitarMiembro } from '../../services/albums'
 import { emitirInvitacionAlbum, useEventoInvitacionAlbum } from '../../lib/eventos'
 import { mensajeDeError } from '../../services/client'
-import { decodificar } from '../../services/temporal/comentariosExtra'
+import { decodificarLegado as decodificar } from '../../lib/adjuntos'
 import { marcarTodasLeidas, notificaciones } from '../../services/temporal'
 import { responderSolicitud, solicitudes } from '../../services/usuarios'
 import { useBadges } from '../../stores/badges'
@@ -109,6 +109,10 @@ function Fila({
       break
     case 'comentario':
       accion = `comentó: ${n.texto ? decodificar(n.texto).texto : ''}`
+      derecha = <Miniatura to={postTo} url={n.url_miniatura} onNavigate={onNavigate} />
+      break
+    case 'respuesta':
+      accion = `respondió tu comentario: ${n.texto ? decodificar(n.texto).texto : ''}`
       derecha = <Miniatura to={postTo} url={n.url_miniatura} onNavigate={onNavigate} />
       break
     case 'invitacion_album':

@@ -1,1 +1,4 @@
 backups/
+
+# Base PostgreSQL local de run.bat
+.localdb/

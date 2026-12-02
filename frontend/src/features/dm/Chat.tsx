@@ -13,7 +13,7 @@ import { mensajeDeError } from '../../services/client'
 import {
   aceptarConversacion,
   anularMensaje,
-  conversaciones,
+  conversacion,
   editarMensaje,
   enviarMensaje,
   marcarLeido,
@@ -21,9 +21,8 @@ import {
   quitarReaccion,
   reaccionar,
   salirDeConversacion,
-  solicitudesDeMensaje,
 } from '../../services/dms'
-import { codificar, type MediaComentario } from '../../services/temporal/comentariosExtra'
+import { albumDeMensaje, type MediaComentario } from '../../lib/adjuntos'
 import { perfil } from '../../services/usuarios'
 import { useYo } from '../../stores/session'
 import { useBadges } from '../../stores/badges'
@@ -53,12 +52,9 @@ function NoDisponible({ isMobile }: { isMobile: boolean }) {
   )
 }
 
-/** Resuelve la conversación (no hay GET por id: se busca en aceptadas + solicitudes). */
+/** Carga la conversación con GET /conversaciones/{id} (404 si no participo). */
 export function ChatPane({ convId, isMobile, onActividad }: { convId: number; isMobile: boolean; onActividad: () => void }) {
-  const { data, error, loading, reload, setData } = useAsync(async () => {
-    const [a, s] = await Promise.all([conversaciones(), solicitudesDeMensaje()])
-    return [...a, ...s].find((c) => c.id === convId) ?? null
-  }, [convId])
+  const { data, error, loading, reload, setData } = useAsync(() => conversacion(convId), [convId])
   if (loading && data === undefined) return <CenteredLoader className="pt-24" />
   if (error) return esStatus(error, 404) ? <NoDisponible isMobile={isMobile} /> : <ErrorState error={error} onRetry={reload} />
   if (!data) return <NoDisponible isMobile={isMobile} />
@@ -242,7 +238,12 @@ function ChatView({
         cancelarAccion()
         onActividad()
       } else {
-        const m = await enviarMensaje(conv.id, { texto: codificar(t || '\u200b', { media }), respuesta_a_id: respondiendo?.id ?? null })
+        const m = await enviarMensaje(conv.id, {
+          texto: t || null,
+          respuesta_a_id: respondiendo?.id ?? null,
+          media_url: media?.valor ?? null,
+          media_tipo: media?.tipo ?? null,
+        })
         pendiente.current = { tipo: 'fondo' }
         setMsgs((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]))
         setTexto('')
@@ -307,7 +308,7 @@ function ChatView({
 
   const copiar = async (m: Mensaje) => {
     try {
-      await navigator.clipboard.writeText(textoVisible(m.texto))
+      await navigator.clipboard.writeText(textoVisible(m))
       snackbar('Copiado')
     } catch {
       snackbar('No se pudo copiar')
@@ -453,7 +454,14 @@ function ChatView({
               <p className="type-body-s truncate text-on-surface-variant">
                 {editando
                   ? resumenMensaje(editando.texto, false, false)
-                  : respondiendo && resumenMensaje(respondiendo.texto, respondiendo.post_id !== null, (respondiendo.story_id ?? null) !== null)}
+                  : respondiendo &&
+                    resumenMensaje(
+                      respondiendo.texto,
+                      respondiendo.post_id !== null,
+                      (respondiendo.story_id ?? null) !== null,
+                      respondiendo.media_tipo ?? null,
+                      albumDeMensaje(respondiendo) !== null,
+                    )}
               </p>
             </div>
             <IconButton icon="close" label={editando ? 'Cancelar edición' : 'Cancelar respuesta'} size={20} onClick={cancelarAccion} />

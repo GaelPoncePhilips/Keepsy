@@ -2,7 +2,6 @@
 import type { Album, AlbumItem, CreateAlbumBody, CreateAlbumItemBody, Paginacion, UpdateAlbumBody } from '../types/api'
 import { api } from './client'
 import { conVideo, guardarVideo } from './temporal/albumVideo'
-import { enviarInvitacionPorDm } from './temporal/invitacionDm'
 
 /** POST /albums — body {titulo, descripcion?, portada_url?} → Album. El creador entra como admin aceptado */
 export const crearAlbum = (body: CreateAlbumBody) => api.post<Album>('/albums', body)
@@ -21,13 +20,9 @@ export const albumsDeUsuario = (id: number) => api.get<Album[]>(`/usuarios/${id}
 
 /**
  * POST /albums/{id}/invitaciones — body {usuario_id} → Album. Solo admin; 400 si hay bloqueo.
- * TEMPORAL (hueco 12): además manda un DM con la invitación (ver services/temporal/invitacionDm.ts).
+ * El backend además le manda al invitado un DM con album_id (tarjeta con "Unirme").
  */
-export const invitar = async (id: number, usuarioId: number) => {
-  const album = await api.post<Album>(`/albums/${id}/invitaciones`, { usuario_id: usuarioId })
-  await enviarInvitacionPorDm(album, usuarioId)
-  return album
-}
+export const invitar = (id: number, usuarioId: number) => api.post<Album>(`/albums/${id}/invitaciones`, { usuario_id: usuarioId })
 
 /** GET /usuarios/{id}/invitaciones-album → Album[] con invitación pendiente. Solo dueño */
 export const invitacionesAlbum = (id: number) => api.get<Album[]>(`/usuarios/${id}/invitaciones-album`)

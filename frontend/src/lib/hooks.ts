@@ -118,6 +118,8 @@ export function useAsync<T>(fn: () => Promise<T>, deps: readonly unknown[]): Asy
     return () => {
       vivo = false
     }
+    // deps dinámicas por diseño: las define quien llama
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, tick])
 
   const reload = useCallback(() => setTick((t) => t + 1), [])
@@ -242,6 +244,7 @@ export function useInfinite<T>(
     setItemsState([])
     setDone(false)
     loadMore()
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, gen])
 
   const sentinelRef = useCallback(

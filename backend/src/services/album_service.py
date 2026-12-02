@@ -110,7 +110,18 @@ class AlbumService:
         self.db.add(AlbumMiembro(album_id=album_id, usuario_id=invitado_id))
         NotificacionRepository(self.db).crear(invitado_id, yo, "invitacion_album", album_id=album_id)
         self.db.commit()
+        self._invitar_por_dm(album_id, yo, invitado_id)
         return self._dto(a)
+
+    def _invitar_por_dm(self, album_id: int, yo: int, invitado_id: int) -> None:
+        """La invitación también llega como mensaje 1 a 1 (con album_id). Si falla, la invitación igual queda hecha."""
+        from src.services.dm_service import DMService  # import local: dm_service importa servicios de posts
+        try:
+            dms = DMService(self.db)
+            conv = dms.crear(yo, [invitado_id], None)
+            dms.enviar(conv.id, yo, None, None, album_id=album_id)
+        except Exception:
+            self.db.rollback()
 
     def invitaciones(self, yo: int) -> list[AlbumDTO]:
         ids = [i for (i,) in self.db.query(AlbumMiembro.album_id).filter(

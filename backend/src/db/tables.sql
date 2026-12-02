@@ -21,6 +21,7 @@ CREATE TABLE Usuario (
     es_privada     BOOLEAN   NOT NULL DEFAULT FALSE,
     reels_desactivados BOOLEAN NOT NULL DEFAULT FALSE,      -- EXTRA: no ver reels
     eliminado_en   TIMESTAMP,                              -- EXTRA: borrado lógico (NULL = activa)
+    token_version  INT       NOT NULL DEFAULT 0,           -- EXTRA: sube en logout/cambio de contraseña e invalida los access tokens (claim 'tv')
     fecha_registro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -46,9 +47,13 @@ CREATE TABLE Comentario (
     id         SERIAL PRIMARY KEY,
     post_id    INT NOT NULL REFERENCES Post(id)    ON DELETE CASCADE,
     usuario_id INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
-    texto      VARCHAR(300) NOT NULL CHECK (length(trim(texto)) > 0),
+    texto      VARCHAR(300) NOT NULL DEFAULT '',
     fecha      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    fecha_edicion TIMESTAMP                                -- EXTRA
+    fecha_edicion TIMESTAMP,                               -- EXTRA
+    respuesta_a INT REFERENCES Comentario(id) ON DELETE CASCADE,   -- EXTRA: respuesta a otro comentario del mismo post
+    media_url   VARCHAR,                                           -- EXTRA: imagen o gif; en sticker es el emoji
+    media_tipo  VARCHAR(10) CHECK (media_tipo IN ('imagen', 'gif', 'sticker')),
+    CONSTRAINT comentario_contenido_check CHECK (length(trim(texto)) > 0 OR media_url IS NOT NULL)
 );
 CREATE INDEX idx_comentario_post ON Comentario (post_id, fecha);
 
@@ -225,7 +230,10 @@ CREATE TABLE Mensaje (
     story_id        INT REFERENCES Story(id) ON DELETE SET NULL,  -- respuesta (con texto) o story reenviada
     fecha           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     respuesta_a_id  INT REFERENCES Mensaje(id) ON DELETE SET NULL,  -- mensaje al que responde
-    editado_en      TIMESTAMP
+    editado_en      TIMESTAMP,
+    media_url       VARCHAR,                                        -- imagen o gif; en sticker es el emoji
+    media_tipo      VARCHAR(10) CHECK (media_tipo IN ('imagen', 'gif', 'sticker')),
+    album_id        INT REFERENCES Album(id) ON DELETE CASCADE      -- invitación a un álbum
     -- texto, post_id o story_id: lo valida la API (un CHECK chocaría con ON DELETE SET NULL)
 );
 CREATE INDEX idx_mensaje_conv_fecha ON Mensaje (conversacion_id, id DESC);
@@ -253,7 +261,7 @@ CREATE TABLE Notificacion (
     tipo          VARCHAR(20) NOT NULL CHECK (tipo IN (
                       'seguidor_nuevo', 'solicitud', 'solicitud_aceptada',
                       'like', 'comentario', 'invitacion_album',
-                      'mencion', 'mencion_comentario', 'like_story', 'mencion_story')),
+                      'mencion', 'mencion_comentario', 'like_story', 'mencion_story', 'respuesta')),
     post_id       INT REFERENCES Post(id)       ON DELETE CASCADE,
     comentario_id INT REFERENCES Comentario(id) ON DELETE CASCADE,
     album_id      INT REFERENCES Album(id)      ON DELETE CASCADE,
@@ -333,8 +341,12 @@ CREATE TABLE album_item_comentario (
     id         SERIAL PRIMARY KEY,
     item_id    INT NOT NULL REFERENCES album_item(id) ON DELETE CASCADE,
     usuario_id INT NOT NULL REFERENCES Usuario(id)    ON DELETE CASCADE,
-    texto      VARCHAR(300) NOT NULL CHECK (length(trim(texto)) > 0),
-    fecha      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    texto      VARCHAR(300) NOT NULL DEFAULT '',
+    fecha      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    respuesta_a INT REFERENCES album_item_comentario(id) ON DELETE CASCADE,
+    media_url   VARCHAR,
+    media_tipo  VARCHAR(10) CHECK (media_tipo IN ('imagen', 'gif', 'sticker')),
+    CONSTRAINT album_item_comentario_contenido_check CHECK (length(trim(texto)) > 0 OR media_url IS NOT NULL)
 );
 CREATE INDEX idx_album_item_comentario_item ON album_item_comentario (item_id, fecha);
 
@@ -350,3 +362,39 @@ CREATE TABLE story_like (
     PRIMARY KEY (usuario_id, story_id)
 );
 CREATE INDEX idx_story_like_story ON story_like (story_id, fecha DESC);
+-- ---------------------------------------------------------------------
+-- EXTRA: posts guardados y anuncios
+-- ---------------------------------------------------------------------
+
+CREATE TABLE guardados (
+    usuario_id INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
+    post_id    INT NOT NULL REFERENCES Post(id)    ON DELETE CASCADE,
+    fecha      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (usuario_id, post_id)
+);
+CREATE INDEX idx_guardados_usuario_fecha ON guardados (usuario_id, fecha DESC);
+
+CREATE TABLE anuncio (
+    id             SERIAL PRIMARY KEY,
+    anunciante     VARCHAR(60)  NOT NULL,
+    logo           VARCHAR(8),
+    url_imagen     VARCHAR      NOT NULL,
+    titulo         VARCHAR(100) NOT NULL,
+    texto          VARCHAR(300),
+    cta            VARCHAR(30)  NOT NULL,
+    url_destino    VARCHAR      NOT NULL,
+    activo         BOOLEAN   NOT NULL DEFAULT TRUE,
+    fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE anuncio_oculto (
+    usuario_id INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
+    anuncio_id INT NOT NULL REFERENCES anuncio(id) ON DELETE CASCADE,
+    PRIMARY KEY (usuario_id, anuncio_id)
+);
+
+INSERT INTO anuncio (anunciante, logo, url_imagen, titulo, texto, cta, url_destino) VALUES
+    ('Café del Puerto', '☕', 'https://picsum.photos/seed/keepsy-ad-cafe/1080/1080', '2x1 en cafés de especialidad', 'Todos los martes en nuestras sucursales. Mostrá este anuncio en caja.', 'Ver sucursales', 'https://example.com/cafe'),
+    ('RunFast', '👟', 'https://picsum.photos/seed/keepsy-ad-run/1080/1080', 'Zapatillas para tu próximo 10K', 'Envío gratis y 6 cuotas sin interés.', 'Comprar', 'https://example.com/run'),
+    ('Mochila Viajes', '✈️', 'https://picsum.photos/seed/keepsy-ad-viaje/1080/1080', 'Escapadas de fin de semana', 'Paquetes a la costa y a las sierras desde $89.000.', 'Ver paquetes', 'https://example.com/viajes'),
+    ('Aprendé Foto', '📷', 'https://picsum.photos/seed/keepsy-ad-foto/1080/1080', 'Curso online de fotografía con celular', 'Sacá mejores fotos para tus álbumes en 4 clases cortas.', 'Inscribirme', 'https://example.com/foto');

@@ -19,16 +19,16 @@ import { crearConversacion } from '../../services/dms'
 import * as storiesApi from '../../services/stories'
 import * as usuariosApi from '../../services/usuarios'
 import { useYo } from '../../stores/session'
-import { snackbar } from '../../stores/ui'
+import { snackbar, useUi } from '../../stores/ui'
 import type { Perfil, Relacion } from '../../types/api'
 import { AlbumsTab } from '../albums/AlbumsTab'
 import { HighlightsRow } from '../highlights/HighlightsRow'
 import { ProfileFab } from './ProfileFab'
-import { ArchivoTab, PostsTab, ReelsTab, RepostsTab } from './ProfileTabs'
+import { ArchivoTab, GuardadosTab, PostsTab, ReelsTab, RepostsTab } from './ProfileTabs'
 
-export type ProfileTab = 'publicaciones' | 'reels' | 'albumes' | 'republicaciones' | 'archivo'
+export type ProfileTab = 'publicaciones' | 'reels' | 'albumes' | 'republicaciones' | 'guardados' | 'archivo'
 
-const RUTA: Record<ProfileTab, string> = { publicaciones: '', reels: '/reels', albumes: '/albumes', republicaciones: '/republicaciones', archivo: '/archivo' }
+const RUTA: Record<ProfileTab, string> = { publicaciones: '', reels: '/reels', albumes: '/albumes', republicaciones: '/republicaciones', guardados: '/guardados', archivo: '/archivo' }
 
 export function ProfilePage({ tab }: { tab: ProfileTab }) {
   const { username = '' } = useParams()
@@ -56,9 +56,14 @@ export function ProfilePage({ tab }: { tab: ProfileTab }) {
     { id: 'reels', label: 'Keeps', icon: 'movie' },
     { id: 'albumes', label: 'Álbumes', icon: 'photo_album', tone: 'tertiary' },
     { id: 'republicaciones', label: 'Republicaciones', icon: 'repeat', tone: 'primary' },
-    ...(esPropio ? [{ id: 'archivo', label: 'Archivo', icon: 'history' }] : []),
+    ...(esPropio
+      ? [
+          { id: 'guardados', label: 'Guardados', icon: 'bookmark' },
+          { id: 'archivo', label: 'Archivo', icon: 'history' },
+        ]
+      : []),
   ]
-  const tabActual: ProfileTab = tab === 'archivo' && !esPropio ? 'publicaciones' : tab
+  const tabActual: ProfileTab = (tab === 'archivo' || tab === 'guardados') && !esPropio ? 'publicaciones' : tab
 
   return (
     <div className="relative isolate mx-auto w-full max-w-[935px] pb-8">
@@ -88,14 +93,15 @@ export function ProfilePage({ tab }: { tab: ProfileTab }) {
         </div>
       ) : (
         <>
-          <div className="border-t border-outline-variant/60">
+          <div className="tabs-lamina border-t border-outline-variant/60">
             <Tabs items={items} value={tabActual} onChange={(id) => navigate(`/${p.username}${RUTA[id as ProfileTab]}`)} iconOnlyMobile />
           </div>
-          <div key={tabActual} className="anim-fade-in pt-[2px]">
+          <div key={tabActual} className="anim-fade-in pt-[2px] [[data-estilo=blob]_&]:md:mx-4 [[data-estilo=blob]_&]:md:overflow-hidden [[data-estilo=blob]_&]:md:rounded-[28px]">
             {tabActual === 'publicaciones' && <PostsTab usuarioId={p.id} esPropio={esPropio} />}
             {tabActual === 'reels' && <ReelsTab usuarioId={p.id} esPropio={esPropio} />}
             {tabActual === 'albumes' && <AlbumsTab usuarioId={p.id} esPropio={esPropio} />}
             {tabActual === 'republicaciones' && <RepostsTab usuarioId={p.id} esPropio={esPropio} />}
+            {tabActual === 'guardados' && <GuardadosTab usuarioId={p.id} />}
             {tabActual === 'archivo' && <ArchivoTab usuarioId={p.id} onDestacada={() => setDestKey((k) => k + 1)} />}
           </div>
           {esPropio && <ProfileFab tab={tabActual} />}
@@ -121,15 +127,22 @@ function Privada() {
   return <EmptyState icon="lock" title="Esta cuenta es privada" text="Seguila para ver sus fotos y videos." />
 }
 
-function Contador({ n, label, to }: { n: number; label: string; to?: string }) {
-  const contenido = (
+function Contador({ n, label, to, ficha }: { n: number; label: string; to?: string; ficha?: boolean }) {
+  const contenido = ficha ? (
+    <>
+      <span className="num type-headline-s block">{numeroCorto(n)}</span>
+      <span className="type-body-m block truncate text-on-surface-variant">{label}</span>
+    </>
+  ) : (
     <>
       <span className="num">{numeroCorto(n)}</span> <span className="max-md:text-on-surface-variant @[19rem]:block">{label}</span>
     </>
   )
-  const cls = 'type-body-l min-w-0 max-md:type-body-m max-md:@[19rem]:text-center'
+  const cls = ficha
+    ? cn('block min-w-0 rounded-[20px] bg-surface-container-highest px-4 py-3', to && 'transition-transform spring-spatial-fast hover:scale-[1.03] active:scale-95')
+    : 'type-body-l min-w-0 max-md:type-body-m max-md:@[19rem]:text-center'
   return to ? (
-    <Link to={to} className={cn(cls, 'hover:opacity-80')}>
+    <Link to={to} className={cn(cls, !ficha && 'hover:opacity-80')}>
       {contenido}
     </Link>
   ) : (
@@ -153,6 +166,7 @@ function Encabezado({
   const yo = useYo()
   const navigate = useNavigate()
   const isMobile = useIsMobile()
+  const blob = useUi((s) => s.estilo.ui) === 'blob'
   const [menu, setMenu] = useState(false)
   const [confirmarBloqueo, setConfirmarBloqueo] = useState(false)
   const [rel, setRel] = useState<Relacion>(p.relacion)
@@ -221,7 +235,7 @@ function Encabezado({
         aria-label={vigentes.length ? `Ver stories de ${p.username}` : esPropio ? 'Cambiar foto de perfil' : `Foto de perfil de ${p.username}`}
         className="rounded-full disabled:cursor-default"
       >
-        <Avatar username={p.username} size={isMobile ? 86 : 150} anillo={anillo} />
+        <Avatar username={p.username} size={isMobile ? 86 : blob ? 176 : 150} anillo={anillo} />
       </button>
       {esPropio && (
         // Cambiar la foto en cualquier momento, aunque haya stories activas.
@@ -301,6 +315,23 @@ function Encabezado({
             {botones}
           </div>
         </>
+      ) : blob ? (
+        // Ficha de perfil: foto grande, datos y contadores como bloques.
+        <div className="mx-4 mt-4 mb-2 flex items-center gap-6 rounded-[32px] bg-surface-container/80 p-6 [corner-shape:squircle] lg:gap-10 lg:p-8">
+          {avatar}
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h1 className="type-headline-l emphasized min-w-0 truncate">{p.username}</h1>
+              {botones}
+            </div>
+            {bio}
+            <div className="grid grid-cols-3 gap-3">
+              <Contador ficha n={p.cantidad_posts} label="publicaciones" />
+              <Contador ficha n={p.cantidad_seguidores} label="seguidores" to={sinPermiso ? undefined : `/${p.username}/seguidores`} />
+              <Contador ficha n={p.cantidad_seguidos} label="seguidos" to={sinPermiso ? undefined : `/${p.username}/seguidos`} />
+            </div>
+          </div>
+        </div>
       ) : (
         <div className="flex items-start gap-8 px-4 pt-8 pb-4 lg:gap-24 lg:px-12">
           <div className="flex w-[150px] justify-center lg:w-[230px]">{avatar}</div>

@@ -9,10 +9,10 @@ import { cn } from '../../lib/hooks'
 import { tiempoCorto } from '../../lib/time'
 import { mensajeDeError } from '../../services/client'
 import * as postsApi from '../../services/posts'
-import { agruparHilos, codificar, decodificar, type MediaComentario } from '../../services/temporal/comentariosExtra'
+import { agruparHilos, leerComentario, type MediaComentario } from '../../lib/adjuntos'
 import { subirArchivo } from '../../services/media'
 import { snackbar } from '../../stores/ui'
-import type { Comentario } from '../../types/api'
+import type { Comentario, CreateComentarioBody } from '../../types/api'
 import { RichText } from './RichText'
 import { StickerPicker } from './StickerPicker'
 
@@ -21,13 +21,13 @@ export const MAX_COMENTARIO = 300
 /** De dónde salen los comentarios: un post (API) o un ítem de álbum (local). */
 export interface FuenteComentarios {
   listar: () => Promise<Comentario[]>
-  comentar: (texto: string) => Promise<Comentario>
+  comentar: (body: CreateComentarioBody) => Promise<Comentario>
   borrar: (id: number) => Promise<void>
 }
 
 export const fuenteDePost = (postId: number): FuenteComentarios => ({
   listar: () => postsApi.comentarios(postId, { limit: 50 }),
-  comentar: (t) => postsApi.comentar(postId, t),
+  comentar: (body) => postsApi.comentar(postId, body),
   borrar: (id) => postsApi.borrarComentario(id),
 })
 
@@ -67,7 +67,7 @@ export function ComentarioItem({
   borrar?: (id: number) => Promise<void>
 }) {
   const [busy, setBusy] = useState(false)
-  const { texto, media } = decodificar(comentario.texto)
+  const { texto, media } = leerComentario(comentario)
   const borrar = async () => {
     setBusy(true)
     try {
@@ -88,7 +88,7 @@ export function ComentarioItem({
           {comentario.autor_username}
         </Link>
         <p className="type-body-m break-words">
-          <RichText text={texto.replace(/​/g, '')} />
+          <RichText text={texto} />
         </p>
         {media && <MediaAdjunta media={media} className="mt-1.5" />}
         <p className="type-label-s mt-0.5 flex items-center gap-3 text-on-surface-variant">
@@ -170,9 +170,7 @@ export function CajaComentario({
   const menciones = useMenciones(texto, setTexto, input)
   const limpio = texto.trim()
   const hayContenido = limpio.length > 0 || media !== null
-  // El backend limita el texto guardado (con las marcas de respuesta/multimedia) a MAX_COMENTARIO.
-  const guardado = codificar(limpio || '​', { respuestaA: respondiendoA?.id, media })
-  const valido = hayContenido && guardado.length <= MAX_COMENTARIO
+  const valido = hayContenido && limpio.length <= MAX_COMENTARIO
 
   // Al empezar a responder se enfoca la caja con la mención del autor, como Instagram.
   const respId = respondiendoA?.id ?? null
@@ -190,9 +188,12 @@ export function CajaComentario({
     if (!valido || busy) return
     setBusy(true)
     try {
-      // El backend exige texto: con solo multimedia se manda un carácter de ancho cero.
-      const base = limpio || '​'
-      const c = await origen.comentar(codificar(base, { respuestaA: respondiendoA?.id, media }))
+      const c = await origen.comentar({
+        texto: limpio,
+        respuesta_a: respondiendoA?.id ?? null,
+        media_url: media?.valor ?? null,
+        media_tipo: media?.tipo ?? null,
+      })
       vibrar('exito')
       onComentado(c)
       setTexto('')
@@ -205,7 +206,7 @@ export function CajaComentario({
       setBusy(false)
     }
   }
-  const excede = guardado.length > MAX_COMENTARIO
+  const excede = limpio.length > MAX_COMENTARIO
   return (
     <div className={className}>
       {respondiendoA && (
@@ -249,7 +250,7 @@ export function CajaComentario({
         />
         {texto.length > 0 && (
           <span className={cn('type-label-s mr-1', excede ? 'text-error' : 'text-on-surface-variant')}>
-            {guardado.length}/{MAX_COMENTARIO}
+            {limpio.length}/{MAX_COMENTARIO}
           </span>
         )}
         <input

@@ -413,7 +413,7 @@ _destacada y la story pertenecen al mismo usuario._
 |---|---|---|
 | `Usuario` | HU1 | Cuenta. `username` solo admite `[a-z0-9._]`. `es_privada` arranca en `false`. **EXTRA:** `password_hash` para el login. |
 | `Post` | HU2 | Foto con descripción (máx. 2200). `fecha_publicacion` automática. |
-| `Comentario` | HU5 | Máx. 300 caracteres, no puede ser vacío. |
+| `Comentario` | HU5 | Máx. 300 caracteres, no puede ser vacío. **EXTRA:** `respuesta_a` (otro comentario del mismo post, se borra en cascada) y adjunto `media_url` + `media_tipo` ∈ `imagen`, `gif`, `sticker` (en sticker es el emoji); con adjunto el texto puede quedar vacío. |
 | `Story` | HU7 | `fecha_vencimiento` = publicación + 24 h, calculada por la base. Las vencidas **no se borran**: se filtran en las consultas y quedan en el archivo del dueño. |
 | `Hashtag` | HU2, HU11 | `nombre` único y en minúsculas. |
 | `Bloqueo` | HU10 | Un bloqueo por par (`UNIQUE`), no se puede bloquear a uno mismo. |
@@ -471,7 +471,7 @@ Un reel es un `Post` con `tipo = 'reel'` y `url_video` obligatorio (`url_imagen`
 |---|---|
 | `Conversacion` | 1 a 1 o grupal (`es_grupal`, `nombre`). |
 | `conversacion_participante` | `estado` ∈ `solicitud`, `aceptada`; `ultima_lectura` para contar no leídos. |
-| `Mensaje` | `texto` y/o `post_id` (post compartido; si se borra el post queda `NULL`). |
+| `Mensaje` | `texto`, `post_id` (post compartido; si se borra el post queda `NULL`), `story_id`, `respuesta_a_id`, `editado_en`, adjunto `media_url` + `media_tipo` (`imagen`, `gif`, `sticker`) y `album_id` (invitación a un álbum: la manda el backend al invitar; se borra con el álbum). |
 
 Reglas del service: una conversación 1 a 1 por par; si el destinatario no sigue al emisor entra como `solicitud`; con bloqueo no se puede escribir; compartir un post respeta su privacidad.
 
@@ -484,6 +484,10 @@ Reglas del service: una conversación 1 a 1 por par; si el destinatario no sigue
 | `Notificacion` | Destinatario, `actor`, `tipo` y referencia opcional a post / comentario / álbum; `leida`. |
 | `afinidad_usuario` | Similitud entre usuarios para el recomendador; la recalcula `python -m src.jobs.recalcular_afinidad`. |
 | `refresh_token` | sha256 del token, `familia` (cadena de rotación), `expira_en`, `revocado_en`. |
+| `Usuario.token_version` | Va en el access token (claim `tv`). Cerrar sesión o cambiar la contraseña la suben e invalidan los access tokens anteriores. |
+| `guardados` | Posts guardados por cada usuario (`usuario_id`, `post_id`, `fecha`). Solo los ve el dueño. |
+| `anuncio`, `anuncio_oculto` | Anuncios del feed (`anunciante`, `logo`, `url_imagen`, `titulo`, `texto`, `cta`, `url_destino`, `activo`) y los que cada cuenta ocultó. |
+| `album_item_comentario` | Además del texto: `respuesta_a`, `media_url`, `media_tipo` (como `Comentario`). |
 
 ### Reglas que no están en la base (van en los services)
 

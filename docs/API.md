@@ -1,6 +1,7 @@
 # Documentación de la API
 
-Base: `/api`. Todas las rutas (salvo registro, login y `/health`) requieren `Authorization: Bearer <token>`.
+Base: `/api`. Todas las rutas (salvo registro, login y `/health`) requieren `Authorization: Bearer <token>`
+o, en su lugar, la cookie httpOnly `keepsy_access` que dejan `/auth/login` y `/auth/refresh`.
 `{yo}` = el `id` del usuario logueado: si una ruta tiene `{id}` y es "solo dueño", el token tiene que ser de ese usuario o devuelve **403**.
 
 Paginación: `?limit=20&offset=0` (máx. `limit` = 50) en todos los listados.
@@ -28,13 +29,21 @@ Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `
 |---|---|---|---|---|---|
 | POST | `/api/media` | Bearer | Sube una imagen o un video y devuelve la URL para usar en posts, stories, álbumes, etc. | Body multipart: `archivo` (archivo) | `MediaDTO` · HTTP 201 |
 
+### Anuncios y GIFs
+
+| Método | Ruta | Auth | Qué hace | Parámetros | Devuelve |
+|---|---|---|---|---|---|
+| GET | `/api/anuncios` | Bearer | Anuncios activos que no oculté (el cliente intercala uno cada 5 posts del inicio). | Query: `limit` (int) = 10, 1–50 | lista de `AnuncioDTO` (`id`: `int`, `anunciante`: `str`, `logo`: `str \| None`, `url_imagen`: `str`, `titulo`: `str`, `texto`: `str \| None`, `cta`: `str`, `url_destino`: `str`) |
+| POST | `/api/anuncios/{anuncio_id}/ocultar` | Bearer | No vuelve a mostrarse para esta cuenta. 404 si no existe. | Ruta: `anuncio_id` | 204 sin cuerpo |
+| GET | `/api/gifs` | Bearer | Busca GIFs en GIPHY (proxy, la API key queda en el servidor); sin `q`, tendencias. 503 si no hay `GIPHY_API_KEY`, 502 si GIPHY falla. | Query: `q` (str) = "", `limit` (int) = 24, 1–50, `offset` (int) = 0 | lista de `GifDTO` (`id`: `str`, `titulo`: `str`, `url`: `str`, `preview_url`: `str`, `ancho`: `int`, `alto`: `int`) |
+
 ### Auth y cuenta
 
 | Método | Ruta | Auth | Qué hace | Parámetros | Devuelve |
 |---|---|---|---|---|---|
 | POST | `/api/auth/login` | Público | Login | Body `LoginSchema`: `email`: `EmailStr`, `password`: `str` | `TokenDTO` (`access_token`: `str`, `refresh_token`: `str`, `token_type`?: `str`, `expira_en_segundos`: `int`) |
-| POST | `/api/auth/refresh` | Público | Cambia un refresh token por un access token nuevo y un refresh token nuevo (rotación). | Body `RefreshSchema`: `refresh_token`: `str` | `TokenDTO` (`access_token`: `str`, `refresh_token`: `str`, `token_type`?: `str`, `expira_en_segundos`: `int`) |
-| POST | `/api/auth/logout` | Público | Logout | Body `RefreshSchema`: `refresh_token`: `str` | 204 sin cuerpo |
+| POST | `/api/auth/refresh` | Público | Cambia un refresh token (body o cookie `keepsy_refresh`) por un access token nuevo y un refresh token nuevo (rotación). Deja las cookies nuevas. | Body `RefreshSchema` (opcional): `refresh_token`?: `str` | `TokenDTO` (`access_token`: `str`, `refresh_token`: `str`, `token_type`?: `str`, `expira_en_segundos`: `int`) |
+| POST | `/api/auth/logout` | Público | Revoca la familia del refresh token (body o cookie), invalida los access tokens vigentes de la cuenta (`token_version`) y borra las cookies. | Body `RefreshSchema` (opcional): `refresh_token`?: `str` | 204 sin cuerpo |
 | GET | `/api/auth/me` | Bearer | Me | — | `UsuarioResponseDTO` (`id`: `int`, `username`: `str`, `email`: `str`, `nombre`: `str`, `bio`: `str \| None`, `es_privada`: `bool`, `reels_desactivados`: `bool`, `foto_url`?: `str \| None`, `fecha_registro`: `datetime`) |
 | PATCH | `/api/usuarios/{usuario_id}/password` | Bearer | Cierra las demás sesiones y devuelve tokens nuevos para la sesión actual. | Ruta: `usuario_id`<br>Body `CambiarPasswordSchema`: `actual`: `str`, `nueva`: `str` | `TokenDTO` (`access_token`: `str`, `refresh_token`: `str`, `token_type`?: `str`, `expira_en_segundos`: `int`) |
 
@@ -58,9 +67,10 @@ Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `
 |---|---|---|---|---|---|
 | GET | `/api/conversaciones` | Bearer | Conversaciones | — | lista de `ConversacionDTO` (`id`: `int`, `es_grupal`: `bool`, `nombre`: `str \| None`, `estado`: `str`, `participantes`: `list[UsuarioResumenDTO]`, `ultimo_mensaje`: `MensajeDTO \| None`, `no_leidos`: `int`) |
 | GET | `/api/conversaciones/solicitudes` | Bearer | Solicitudes | — | lista de `ConversacionDTO` (`id`: `int`, `es_grupal`: `bool`, `nombre`: `str \| None`, `estado`: `str`, `participantes`: `list[UsuarioResumenDTO]`, `ultimo_mensaje`: `MensajeDTO \| None`, `no_leidos`: `int`) |
+| GET | `/api/conversaciones/{conv_id}` | Bearer | Una conversación de la que soy parte (404 si no). | Ruta: `conv_id` | `ConversacionDTO` |
 | POST | `/api/conversaciones` | Bearer | Crear conversacion | Body `CreateConversacionSchema`: `participantes`: `list[int]`, `nombre`?: `str \| None` | `ConversacionDTO` (`id`: `int`, `es_grupal`: `bool`, `nombre`: `str \| None`, `estado`: `str`, `participantes`: `list[UsuarioResumenDTO]`, `ultimo_mensaje`: `MensajeDTO \| None`, `no_leidos`: `int`) |
 | GET | `/api/conversaciones/{conv_id}/mensajes` | Bearer | Mensajes | Ruta: `conv_id`<br>Query: `limit` (int) = Query(30, ge=1, le=100), `antes_de` (int \| None) = None | lista de `MensajeDTO` (`id`: `int`, `conversacion_id`: `int`, `emisor_id`: `int`, `texto`: `str \| None`, `post_id`: `int \| None`, `story_id`?: `int \| None`, `story_url_imagen`?: `str \| None`, `story_usuario_id`?: `int \| None`, `fecha`: `datetime`) |
-| POST | `/api/conversaciones/{conv_id}/mensajes` | Bearer | Enviar | Ruta: `conv_id`<br>Body `CreateMensajeSchema`: `texto`?: `str \| None`, `post_id`?: `int \| None`, `story_id`?: `int \| None` | `MensajeDTO` (`id`: `int`, `conversacion_id`: `int`, `emisor_id`: `int`, `texto`: `str \| None`, `post_id`: `int \| None`, `story_id`?: `int \| None`, `story_url_imagen`?: `str \| None`, `story_usuario_id`?: `int \| None`, `fecha`: `datetime`) · HTTP 201 |
+| POST | `/api/conversaciones/{conv_id}/mensajes` | Bearer | Enviar. Hace falta texto, `post_id`, `story_id` o un adjunto. En sticker `media_url` es el emoji; imagen/gif: URL http(s) o `/media/...`. | Ruta: `conv_id`<br>Body `CreateMensajeSchema`: `texto`?: `str \| None`, `post_id`?: `int \| None`, `story_id`?: `int \| None`, `respuesta_a_id`?: `int \| None`, `media_url`?: `str \| None`, `media_tipo`?: `'imagen' \| 'gif' \| 'sticker'` (van juntos) | `MensajeDTO` (además: `respuesta_a`?: `RespuestaDTO \| None` con `media_tipo` y `tiene_album`, `editado_en`?, `reacciones`?, `estado`?, `media_url`?: `str \| None`, `media_tipo`?: `'imagen' \| 'gif' \| 'sticker' \| None`, `album_id`?: `int \| None`) · HTTP 201 |
 | POST | `/api/conversaciones/{conv_id}/aceptar` | Bearer | Aceptar conversacion | Ruta: `conv_id` | `ConversacionDTO` (`id`: `int`, `es_grupal`: `bool`, `nombre`: `str \| None`, `estado`: `str`, `participantes`: `list[UsuarioResumenDTO]`, `ultimo_mensaje`: `MensajeDTO \| None`, `no_leidos`: `int`) |
 | POST | `/api/conversaciones/{conv_id}/leido` | Bearer | Marcar leido | Ruta: `conv_id` | — |
 | DELETE | `/api/mensajes/{mensaje_id}` | Bearer | Anular | Ruta: `mensaje_id` | — |
@@ -97,10 +107,13 @@ Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `
 | POST | `/api/posts/{post_id}/like` | Bearer | Dar like | Ruta: `post_id` | `PostDetalleDTO` (`id`: `int`, `usuario_id`: `int`, `autor_username`: `str`, `autor_nombre`: `str`, `tipo`: `str`, `url_imagen`: `str`, `url_video`: `str \| None`, `duracion_seg`: `int \| None`, `descripcion`: `str \| None`, `fecha_publicacion`: `datetime`, `cantidad_likes`: `int`, `cantidad_comentarios`: `int`, `me_gusta`: `bool`, `fecha_edicion`?: `datetime \| None`, `imagenes_extra`?: `list[str]`, `motivo`?: `str \| None`, `cantidad_reposts`?: `int`, `me_republique`?: `bool`, `repostado_por`?: `UsuarioResumenDTO \| None`, `fecha_repost`?: `datetime \| None`) |
 | DELETE | `/api/posts/{post_id}/like` | Bearer | Quitar like | Ruta: `post_id` | 204 sin cuerpo |
 | GET | `/api/posts/{post_id}/likes` | Bearer | Likes | Ruta: `post_id` | lista de `UsuarioResumenDTO` (`id`: `int`, `username`: `str`, `nombre`: `str`) |
-| GET | `/api/posts/{post_id}/comentarios` | Bearer | Comentarios | Ruta: `post_id` | lista de `ComentarioDTO` (`id`: `int`, `post_id`: `int`, `usuario_id`: `int`, `autor_username`: `str`, `texto`: `str`, `fecha`: `datetime`, `fecha_edicion`?: `datetime \| None`) |
-| POST | `/api/posts/{post_id}/comentarios` | Bearer | Comentar | Ruta: `post_id`<br>Body `CreateComentarioSchema`: `texto`: `str` | `ComentarioDTO` (`id`: `int`, `post_id`: `int`, `usuario_id`: `int`, `autor_username`: `str`, `texto`: `str`, `fecha`: `datetime`, `fecha_edicion`?: `datetime \| None`) · HTTP 201 |
-| PATCH | `/api/comentarios/{comentario_id}` | Bearer | Editar comentario | Ruta: `comentario_id`<br>Body `CreateComentarioSchema`: `texto`: `str` | `ComentarioDTO` (`id`: `int`, `post_id`: `int`, `usuario_id`: `int`, `autor_username`: `str`, `texto`: `str`, `fecha`: `datetime`, `fecha_edicion`?: `datetime \| None`) |
+| GET | `/api/posts/{post_id}/comentarios` | Bearer | Comentarios | Ruta: `post_id` | lista de `ComentarioDTO` (`id`, `post_id`, `usuario_id`, `autor_username`, `texto`, `fecha`, `fecha_edicion`?, `respuesta_a`?: `int \| None`, `media_url`?: `str \| None`, `media_tipo`?: `str \| None`) |
+| POST | `/api/posts/{post_id}/comentarios` | Bearer | Comentar o responder. Texto y/o adjunto (imagen, gif o sticker). `respuesta_a` tiene que ser un comentario del mismo post (400 si no); avisa al autor con la notificación `respuesta`. | Ruta: `post_id`<br>Body `CreateComentarioSchema`: `texto`?: `str` (≤300, puede ser "" con adjunto), `respuesta_a`?: `int \| None`, `media_url`?: `str \| None`, `media_tipo`?: `'imagen' \| 'gif' \| 'sticker'` | `ComentarioDTO` (`id`, `post_id`, `usuario_id`, `autor_username`, `texto`, `fecha`, `fecha_edicion`?, `respuesta_a`?: `int \| None`, `media_url`?: `str \| None`, `media_tipo`?: `str \| None`) · HTTP 201 |
+| PATCH | `/api/comentarios/{comentario_id}` | Bearer | Editar comentario (solo el texto) | Ruta: `comentario_id`<br>Body `UpdateComentarioSchema`: `texto`: `str` | `ComentarioDTO` (`id`: `int`, `post_id`: `int`, `usuario_id`: `int`, `autor_username`: `str`, `texto`: `str`, `fecha`: `datetime`, `fecha_edicion`?: `datetime \| None`) |
 | DELETE | `/api/comentarios/{comentario_id}` | Bearer | Eliminar comentario | Ruta: `comentario_id` | 204 sin cuerpo |
+| POST | `/api/posts/{post_id}/guardado` | Bearer | Guardar (idempotente). 403/404 si no podés ver el post. | Ruta: `post_id` | 204 sin cuerpo |
+| DELETE | `/api/posts/{post_id}/guardado` | Bearer | Quitar de guardados | Ruta: `post_id` | 204 sin cuerpo |
+| GET | `/api/usuarios/{usuario_id}/guardados` | Bearer | Mis guardados que todavía puedo ver, del último guardado al primero. Solo dueño. | Ruta: `usuario_id`<br>Query: `limit`, `offset` | lista de `PostDetalleDTO` (los mismos campos que en el resto, con `guardado`: `bool`) |
 | POST | `/api/posts/{post_id}/repost` | Bearer | Idempotente. 403/404 si no podés ver el post. | Ruta: `post_id` | `EstadoRepostDTO` |
 | DELETE | `/api/posts/{post_id}/repost` | Bearer | Quitar | Ruta: `post_id` | `EstadoRepostDTO` |
 | GET | `/api/usuarios/{usuario_id}/feed/reposts` | Bearer | Republicaciones de las cuentas que sigo (para mezclar con el feed). Solo dueño. | Ruta: `usuario_id` | lista de `PostDetalleDTO` (`id`: `int`, `usuario_id`: `int`, `autor_username`: `str`, `autor_nombre`: `str`, `tipo`: `str`, `url_imagen`: `str`, `url_video`: `str \| None`, `duracion_seg`: `int \| None`, `descripcion`: `str \| None`, `fecha_publicacion`: `datetime`, `cantidad_likes`: `int`, `cantidad_comentarios`: `int`, `me_gusta`: `bool`, `fecha_edicion`?: `datetime \| None`, `imagenes_extra`?: `list[str]`, `motivo`?: `str \| None`, `cantidad_reposts`?: `int`, `me_republique`?: `bool`, `repostado_por`?: `UsuarioResumenDTO \| None`, `fecha_repost`?: `datetime \| None`) |
@@ -187,7 +200,7 @@ Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `
 
 ## Notificaciones: tipos
 
-`seguidor_nuevo`, `solicitud`, `solicitud_aceptada`, `like`, `comentario`, `invitacion_album`, `mencion`, `mencion_comentario`, `like_story`, `mencion_story`. No se notifica a uno mismo; quitar el like o rechazar/cancelar la solicitud borra la notificación; las de bloqueados o cuentas borradas no se muestran.
+`seguidor_nuevo`, `solicitud`, `solicitud_aceptada`, `like`, `comentario`, `respuesta`, `invitacion_album`, `mencion`, `mencion_comentario`, `like_story`, `mencion_story`. Invitar a un álbum además manda un DM 1 a 1 con `album_id` (tarjeta con "Unirme"). No se notifica a uno mismo; quitar el like o rechazar/cancelar la solicitud borra la notificación; las de bloqueados o cuentas borradas no se muestran.
 
 ## Archivos (`/media`)
 
@@ -195,7 +208,9 @@ Las tablas se generan leyendo el código de `backend/src/routers`, `schemas` y `
 
 ## Configuración (`.env`)
 
-`CORS_ORIGINS` (orígenes del frontend separados por coma, default `http://localhost:3000`), `MEDIA_DIR`, `MEDIA_URL` (puede ser relativa, p. ej. `/media`, si el frontend hace de proxy de `/media` como el de Vite), `ACCESS_TOKEN_MINUTOS`, `REFRESH_TOKEN_DIAS`.
+`CORS_ORIGINS` (orígenes del frontend separados por coma, default `http://localhost:3000`), `MEDIA_DIR`, `MEDIA_URL` (puede ser relativa, p. ej. `/media`, si el frontend hace de proxy de `/media` como el de Vite), `ACCESS_TOKEN_MINUTOS`, `REFRESH_TOKEN_DIAS`, `COOKIE_SAMESITE` (default `lax`), `COOKIE_SECURE` (`true` con HTTPS), `GIPHY_API_KEY` (sin ella `/api/gifs` responde 503).
+
+Sesión: el access token lleva el claim `tv` (= `usuario.token_version`). Cerrar sesión o cambiar la contraseña suben `token_version`, así que los access tokens anteriores dejan de servir (401) y el cliente renueva con su refresh token.
 
 ## Entorno de pruebas (`/api/dev/*`)
 

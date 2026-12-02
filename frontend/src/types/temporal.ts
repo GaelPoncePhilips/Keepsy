@@ -9,6 +9,8 @@ export type TipoNotificacion =
   | 'solicitud_aceptada'
   | 'like'
   | 'comentario'
+  /** Respondieron tu comentario (post_id + texto de la respuesta). */
+  | 'respuesta'
   | 'invitacion_album'
   | 'invitacion_aceptada'
   | 'album_contenido'

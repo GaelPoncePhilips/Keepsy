@@ -103,6 +103,28 @@ export function RepostsTab({ usuarioId, esPropio }: { usuarioId: number; esPropi
   return <PostGrid posts={items} sentinelRef={done ? undefined : sentinelRef} linkState={linkState} />
 }
 
+/** Publicaciones y keeps que guardé (solo visible en mi perfil). */
+export function GuardadosTab({ usuarioId }: { usuarioId: number }) {
+  const linkState = useLinkState()
+  const { items, error, loading, done, reload, sentinelRef } = useInfinite(
+    (offset, limit) => postsApi.guardados(usuarioId, { offset, limit }),
+    [usuarioId],
+    12,
+  )
+  if (error && items.length === 0) return <ErrorState error={error} onRetry={reload} />
+  if (loading && items.length === 0) return <GridSkeleton />
+  if (done && items.length === 0) {
+    return (
+      <EmptyState
+        icon="bookmark"
+        title="Guardá lo que quieras volver a ver"
+        text="Tocá el ícono de guardar en una publicación. Solo vos ves lo que guardaste."
+      />
+    )
+  }
+  return <PostGrid posts={items} sentinelRef={done ? undefined : sentinelRef} linkState={linkState} />
+}
+
 export function ArchivoTab({ usuarioId, onDestacada }: { usuarioId: number; onDestacada?: () => void }) {
   const { data, error, loading, reload } = useAsync(() => storiesApi.archivoStories(usuarioId), [usuarioId])
   const [seleccionando, setSeleccionando] = useState(false)

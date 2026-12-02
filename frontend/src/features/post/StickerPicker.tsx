@@ -1,12 +1,15 @@
-// TEMPORAL (hueco 14): stickers y GIFs. ezgif.com no tiene API pública de búsqueda: el flujo es
-// crear/buscar el GIF en ezgif y pegar el enlace directo acá. Los stickers son emojis grandes.
-import { useState } from 'react'
+// Stickers (emojis grandes) y GIFs buscados en GIPHY vía /api/gifs, con "Pegar enlace" de respaldo.
+import { useEffect, useState } from 'react'
 import { Button } from '../../components/ui/Button'
+import { SearchBar } from '../../components/ui/Controls'
+import { LoadingShape } from '../../components/ui/Feedback'
 import { Icon } from '../../components/ui/Icon'
 import { Sheet } from '../../components/ui/Overlay'
 import { vibrar } from '../../lib/haptics'
-import { cn } from '../../lib/hooks'
-import { STICKERS, type MediaComentario } from '../../services/temporal/comentariosExtra'
+import { cn, useInfinite } from '../../lib/hooks'
+import { ApiError } from '../../services/client'
+import { buscarGifs } from '../../services/gifs'
+import { STICKERS, type MediaComentario } from '../../lib/adjuntos'
 
 const KEY_RECIENTES = 'keepsy.temporal.gifsRecientes'
 
@@ -27,6 +30,57 @@ function guardarReciente(url: string): void {
 }
 
 const esUrlHttp = (v: string) => /^https?:\/\/\S+$/i.test(v)
+
+function useDebounced<T>(valor: T, ms: number): T {
+  const [v, setV] = useState(valor)
+  useEffect(() => {
+    const id = window.setTimeout(() => setV(valor), ms)
+    return () => window.clearTimeout(id)
+  }, [valor, ms])
+  return v
+}
+
+function GifBuscador({ onElegir }: { onElegir: (url: string) => void }) {
+  const [texto, setTexto] = useState('')
+  const q = useDebounced(texto.trim(), 350)
+  const { items, error, loading, done, sentinelRef, reload } = useInfinite((offset, limit) => buscarGifs(q, offset, limit), [q], 24)
+  const noDisponible = error instanceof ApiError && error.status === 503
+
+  return (
+    <div className="flex flex-col gap-3">
+      <SearchBar value={texto} onChange={setTexto} placeholder="Buscar GIFs" />
+      {noDisponible ? (
+        <p className="type-body-m py-6 text-center text-on-surface-variant">Los GIF no están disponibles</p>
+      ) : error && items.length === 0 ? (
+        <div className="flex flex-col items-center gap-2 py-6">
+          <p className="type-body-m text-on-surface-variant">No se pudieron cargar los GIF</p>
+          <Button variant="tonal" onClick={reload}>
+            Reintentar
+          </Button>
+        </div>
+      ) : !loading && done && items.length === 0 ? (
+        <p className="type-body-m py-6 text-center text-on-surface-variant">Sin resultados</p>
+      ) : (
+        <div className="grid grid-cols-3 gap-1">
+          {items.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              aria-label={`Usar GIF ${g.titulo}`}
+              className="state aspect-square overflow-hidden rounded-xs bg-surface-container-high"
+              onClick={() => onElegir(g.url)}
+            >
+              <img decoding="async" src={g.preview_url} alt={g.titulo} loading="lazy" className="size-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+      {loading && <LoadingShape size={32} className="mx-auto" />}
+      {!done && !error && <div ref={sentinelRef} className="h-1" />}
+      <p className="type-label-s text-center text-on-surface-variant">Powered by GIPHY</p>
+    </div>
+  )
+}
 
 export function StickerPicker({
   open,
@@ -90,19 +144,13 @@ export function StickerPicker({
         </div>
       ) : (
         <div className="flex flex-col gap-3 p-4">
-          <a
-            href="https://ezgif.com/maker"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="state type-label-l flex items-center gap-2 rounded-md bg-tertiary-container px-4 py-3 text-on-tertiary-container"
-          >
-            <Icon name="gif_box" size={22} />
-            <span className="flex-1">Crear o editar un GIF en ezgif.com</span>
-            <Icon name="open_in_new" size={18} />
-          </a>
-          <p className="type-body-s text-on-surface-variant">
-            Armá tu GIF en ezgif, copiá el enlace directo de la imagen (termina en .gif) y pegalo acá.
-          </p>
+          <GifBuscador onElegir={elegirGif} />
+          <details className="group">
+            <summary className="state type-label-l flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-2 text-on-surface-variant">
+              <Icon name="link" size={20} />
+              Pegar enlace
+            </summary>
+            <div className="flex flex-col gap-3 pt-2">
           <div className="flex items-center gap-2">
             <div className="flex h-11 min-w-0 flex-1 items-center rounded-full border border-outline-variant px-4 focus-within:border-primary">
               <input
@@ -119,6 +167,8 @@ export function StickerPicker({
             </Button>
           </div>
           {valida && <img decoding="async" src={url.trim()} alt="Vista previa del GIF" className="max-h-40 w-fit max-w-full rounded-md" />}
+            </div>
+          </details>
           {recientes.length > 0 && (
             <>
               <h3 className="type-label-l emphasized text-on-surface-variant">Recientes</h3>

@@ -1,6 +1,5 @@
-import { decodificar } from '../../services/temporal/comentariosExtra'
+import { albumDeMensaje, leerMensaje } from '../../lib/adjuntos'
 import { useEffect } from 'react'
-import { albumDeInvitacion } from '../../services/temporal/invitacionDm'
 import { Link, useNavigate } from 'react-router'
 import { navegarConZoom } from '../../lib/transicion'
 import { Avatar } from '../../components/ui/Avatar'
@@ -10,7 +9,7 @@ import { cn, useAsync } from '../../lib/hooks'
 import { tiempoCorto } from '../../lib/time'
 import { conversaciones, solicitudesDeMensaje } from '../../services/dms'
 import { useYo } from '../../stores/session'
-import type { Conversacion } from '../../types/api'
+import type { Conversacion, Mensaje } from '../../types/api'
 import { nombreConversacion, otros } from './util'
 
 function FilaAvatar({ c, yoId }: { c: Conversacion; yoId: number }) {
@@ -33,14 +32,14 @@ function Fila({ c, yoId, activa }: { c: Conversacion; yoId: number; activa: bool
   if (um) {
     const mio = um.emisor_id === yoId
     if (um.story_id != null) {
-      const t = um.texto ? previewTexto(um.texto) : ''
+      const t = um.texto || um.media_url ? previewMensaje(um) : ''
       linea = t
         ? `${mio ? 'Respondiste a su story' : 'Respondió a tu story'}: ${t}`
         : mio
           ? 'Enviaste una story'
           : 'Envió una story'
     } else {
-      const base = albumDeInvitacion(um.texto) !== null ? 'Invitación a un álbum compartido 📸' : previewTexto(um.texto, um.post_id !== null)
+      const base = albumDeMensaje(um) !== null ? 'Invitación a un álbum compartido 📸' : previewMensaje(um, um.post_id !== null)
       linea = mio ? `Vos: ${base}` : base
     }
   }
@@ -120,11 +119,11 @@ export function Inbox({
   )
 }
 
-/** Texto del último mensaje sin los tokens de respuesta/multimedia (TEMPORAL hueco 14). */
-function previewTexto(texto: string | null, conPost = true): string {
-  if (!texto) return conPost ? 'Compartió una publicación' : 'Story no disponible'
-  const d = decodificar(texto)
-  const limpio = d.texto.replace(/​/g, '').trim()
-  if (limpio) return limpio
-  return d.media ? (d.media.tipo === 'sticker' ? 'Envió un sticker' : d.media.tipo === 'gif' ? 'Envió un GIF' : 'Envió una foto') : 'Mensaje'
+/** Vista previa del último mensaje: el texto, o qué adjunto mandó. */
+function previewMensaje(m: Mensaje, conPost = true): string {
+  const d = leerMensaje(m)
+  if (d.texto) return d.texto
+  if (d.media) return d.media.tipo === 'sticker' ? 'Envió un sticker' : d.media.tipo === 'gif' ? 'Envió un GIF' : 'Envió una foto'
+  if (!m.texto) return conPost ? 'Compartió una publicación' : 'Story no disponible'
+  return 'Mensaje'
 }

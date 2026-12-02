@@ -1,4 +1,5 @@
 import { badRequest } from '../rules'
+import type { TipoMedia } from '../../types/api'
 
 export type Body = Record<string, unknown>
 
@@ -38,6 +39,15 @@ export function optNum(b: Body, key: string): number | null | undefined {
   if (v === null) return null
   if (typeof v !== 'number' || !Number.isFinite(v)) throw badRequest(`${key} debe ser numérico`)
   return v
+}
+
+/** Adjunto de comentario o mensaje: {media_url, media_tipo} juntos o ninguno. */
+export function adjunto(b: Body): { media_url: string | null; media_tipo: TipoMedia | null } {
+  const url = typeof b.media_url === 'string' && b.media_url.trim() ? b.media_url.trim() : null
+  const t = b.media_tipo
+  const tipo: TipoMedia | null = t === 'imagen' || t === 'gif' || t === 'sticker' ? t : null
+  if ((url === null) !== (tipo === null)) throw badRequest('media_url y media_tipo van juntos')
+  return { media_url: url, media_tipo: tipo }
 }
 
 export function numArray(b: Body, key: string): number[] {

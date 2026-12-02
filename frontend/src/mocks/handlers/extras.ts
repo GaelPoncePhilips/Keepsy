@@ -23,7 +23,7 @@ import {
   usuario,
 } from '../rules'
 import { route } from '../server'
-import { idParam, numArray, obj, optStr, reqStr } from './util'
+import { adjunto, idParam, numArray, obj, optStr, reqStr } from './util'
 
 // ================= Álbumes
 
@@ -119,8 +119,38 @@ route('POST', '/albums/{id}/invitaciones', ({ db, yo, params, body }) => {
   if (!sigue(db, uid, yo)) throw badRequest('Solo podés invitar a personas que te siguen')
   db.miembros.push({ album_id: a.id, usuario_id: uid, rol: 'miembro', estado: 'pendiente', fecha: nowIso() })
   notificar(db, uid, 'invitacion_album', yo, { album_id: a.id, url_miniatura: albumDTO(db, a).portada_url, texto: a.titulo })
+  invitarPorDm(db, yo, uid, a.id)
   return albumDTO(db, a)
 })
+
+/** Como el backend: la invitación también llega como DM 1 a 1 con album_id. */
+function invitarPorDm(db: Db, yo: number, uid: number, albumId: number): void {
+  let conv = db.conversaciones.find(
+    (c) =>
+      !c.es_grupal &&
+      db.participantes.some((p) => p.conversacion_id === c.id && p.usuario_id === yo) &&
+      db.participantes.some((p) => p.conversacion_id === c.id && p.usuario_id === uid),
+  )
+  if (!conv) {
+    conv = { id: nextId(db, 'conversaciones'), es_grupal: false, nombre: null, fecha: nowIso() }
+    db.conversaciones.push(conv)
+    db.participantes.push({ conversacion_id: conv.id, usuario_id: yo, estado: 'aceptada', ultima_lectura: null, oculta: false })
+    db.participantes.push({ conversacion_id: conv.id, usuario_id: uid, estado: sigue(db, uid, yo) ? 'aceptada' : 'solicitud', ultima_lectura: null, oculta: false })
+  }
+  const m: DbMensaje = {
+    id: nextId(db, 'mensajes'),
+    conversacion_id: conv.id,
+    emisor_id: yo,
+    texto: null,
+    post_id: null,
+    story_id: null,
+    fecha: nowIso(),
+    album_id: albumId,
+  }
+  db.mensajes.push(m)
+  const p = db.participantes.find((x) => x.conversacion_id === conv.id && x.usuario_id === yo)
+  if (p) p.ultima_lectura = m.fecha
+}
 
 route('GET', '/usuarios/{id}/invitaciones-album', ({ db, yo, params }) => {
   const id = idParam(params, 'id')
@@ -286,6 +316,12 @@ route('POST', '/conversaciones', ({ db, yo, body }) => {
   return conversacionDTO(db, c.id, yo)
 })
 
+route('GET', '/conversaciones/{id}', ({ db, yo, params }) => {
+  const id = idParam(params, 'id')
+  participante(db, id, yo)
+  return conversacionDTO(db, id, yo)
+})
+
 route('GET', '/conversaciones/{id}/mensajes', ({ db, yo, params, query }) => {
   const id = idParam(params, 'id')
   participante(db, id, yo).ultima_entrega = nowIso()
@@ -308,7 +344,8 @@ route('POST', '/conversaciones/{id}/mensajes', ({ db, yo, params, body }) => {
   const texto = optStr(b, 'texto', 1000)?.trim() || null
   const postId = typeof b.post_id === 'number' ? b.post_id : null
   const storyId = typeof b.story_id === 'number' ? b.story_id : null
-  if (!texto && postId === null && storyId === null) throw badRequest('Escribí un mensaje o compartí un post o una story')
+  const media = adjunto(b)
+  if (!texto && postId === null && storyId === null && !media.media_url) throw badRequest('Escribí un mensaje o compartí un post o una story')
   if (storyId !== null) {
     const st = db.stories.find((x) => x.id === storyId)
     if (!st) throw notFound('Story no encontrada')
@@ -331,6 +368,7 @@ route('POST', '/conversaciones/{id}/mensajes', ({ db, yo, params, body }) => {
     story_id: storyId,
     fecha: nowIso(),
     respuesta_a_id: respuestaId,
+    ...media,
   }
   db.mensajes.push(m)
   p.ultima_lectura = m.fecha

@@ -390,7 +390,7 @@ function ItemViewer({
   const fuente = useMemo<FuenteComentarios>(
     () => ({
       listar: () => listarComentariosItem(item),
-      comentar: (t) => comentarItemApi(item, yo, t),
+      comentar: (body) => comentarItemApi(item, yo, body),
       borrar: (id) => borrarComentarioItemApi(item, id),
     }),
     [item, yo],

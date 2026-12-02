@@ -40,6 +40,8 @@ export interface UsuarioResumen {
   id: number
   username: string
   nombre: string
+  /** En listas: mi relación con este usuario. */
+  relacion?: 'yo' | 'siguiendo' | 'pendiente' | 'ninguna' | null
 }
 
 export type Relacion = 'yo' | 'siguiendo' | 'pendiente' | 'ninguna'
@@ -124,6 +126,8 @@ export interface Post {
   cantidad_likes: number
   cantidad_comentarios: number
   me_gusta: boolean
+  /** Si lo guardé (POST/DELETE /posts/{id}/guardado). */
+  guardado?: boolean
   motivo?: string | null
   /** TEMPORAL (hueco 13): republicaciones. */
   cantidad_reposts?: number
@@ -140,13 +144,42 @@ export interface CreatePostBody {
   descripcion?: string | null
   imagenes_extra?: string[]
 }
+/** Tipo de adjunto en comentarios y mensajes. En `sticker`, `media_url` es el emoji. */
+export type TipoMedia = 'imagen' | 'gif' | 'sticker'
 export interface Comentario {
   id: number
   post_id: number
   usuario_id: number
   autor_username: string
+  /** Puede ser "" si hay adjunto. */
   texto: string
   fecha: ISODate
+  /** Comentario al que responde. */
+  respuesta_a?: number | null
+  media_url?: string | null
+  media_tipo?: TipoMedia | null
+}
+export interface CreateComentarioBody {
+  texto: string
+  respuesta_a?: number | null
+  media_url?: string | null
+  media_tipo?: TipoMedia | null
+}
+
+// ---------- Anuncios
+export interface Anuncio {
+  id: number
+  /** Nombre que se muestra como "autor" del anuncio */
+  anunciante: string
+  /** Inicial/emoji para el avatar del anunciante */
+  logo: string | null
+  url_imagen: string
+  titulo: string
+  texto: string | null
+  /** Texto del botón de acción ("Ver más", "Comprar"…) */
+  cta: string
+  /** Destino externo; se abre en una pestaña nueva */
+  url_destino: string
 }
 
 // ---------- Stories
@@ -280,6 +313,11 @@ export interface Mensaje {
   /** Marca de "editado". */
   editado_en?: ISODate | null
   reacciones?: ReaccionMensaje[]
+  /** Imagen o GIF (URL) o sticker (emoji). */
+  media_url?: string | null
+  media_tipo?: TipoMedia | null
+  /** Invitación a un álbum (la manda el backend al invitar). */
+  album_id?: number | null
   /** Solo en mis mensajes: enviado → recibido (abrieron la bandeja/chat) → leído. */
   estado?: EstadoMensaje | null
 }
@@ -294,6 +332,9 @@ export interface RespuestaMensaje {
   texto: string | null
   tiene_post?: boolean
   tiene_story?: boolean
+  /** Adjunto del citado, si tenía. */
+  media_tipo?: TipoMedia | null
+  tiene_album?: boolean
 }
 export type EstadoConversacion = 'solicitud' | 'aceptada'
 export interface Conversacion {
@@ -316,6 +357,9 @@ export interface CreateMensajeBody {
   story_id?: number | null
   /** Responder a un mensaje de la misma conversación. */
   respuesta_a_id?: number | null
+  /** Imagen o GIF (URL) o sticker (emoji). */
+  media_url?: string | null
+  media_tipo?: TipoMedia | null
 }
 
 // ---------- Paginación

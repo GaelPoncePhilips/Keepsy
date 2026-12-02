@@ -2,7 +2,7 @@
 // El backend solo conoce ítems con url_imagen; para que funcionen como publicaciones normales
 // se guardan acá. Flag: VITE_TEMPORAL_ALBUM_SOCIAL. Borrar cuando exista /albums/{id}/items/{item}/likes|comentarios.
 import { env, temporal } from '../../config/env'
-import type { AlbumItem, Comentario, UsuarioResumen } from '../../types/api'
+import type { AlbumItem, Comentario, CreateComentarioBody, UsuarioResumen } from '../../types/api'
 import { api } from '../client'
 
 const KEY_LIKES = 'keepsy.temporal.albumLikes'
@@ -43,7 +43,7 @@ export function comentariosDeItem(itemId: number): Comentario[] {
   return leer<Comentario[]>(KEY_COMS)[String(itemId)] ?? []
 }
 
-export function comentarItem(itemId: number, yo: { id: number; username: string }, texto: string): Comentario {
+export function comentarItem(itemId: number, yo: { id: number; username: string }, body: CreateComentarioBody): Comentario {
   const todo = leer<Comentario[]>(KEY_COMS)
   const lista = todo[String(itemId)] ?? []
   const c: Comentario = {
@@ -51,7 +51,10 @@ export function comentarItem(itemId: number, yo: { id: number; username: string 
     post_id: itemId,
     usuario_id: yo.id,
     autor_username: yo.username,
-    texto,
+    texto: body.texto,
+    respuesta_a: body.respuesta_a ?? null,
+    media_url: body.media_url ?? null,
+    media_tipo: body.media_tipo ?? null,
     fecha: new Date().toISOString(),
   }
   todo[String(itemId)] = [...lista, c]
@@ -112,9 +115,9 @@ export function listarComentariosItem(item: AlbumItem): Promise<Comentario[]> {
 }
 
 /** POST …/comentarios {texto} → Comentario */
-export function comentarItemApi(item: AlbumItem, yo: { id: number; username: string }, texto: string): Promise<Comentario> {
-  if (local()) return Promise.resolve(comentarItem(item.id, yo, texto))
-  return api.post<Comentario>(`${base(item)}/comentarios`, { texto })
+export function comentarItemApi(item: AlbumItem, yo: { id: number; username: string }, body: CreateComentarioBody): Promise<Comentario> {
+  if (local()) return Promise.resolve(comentarItem(item.id, yo, body))
+  return api.post<Comentario>(`${base(item)}/comentarios`, body)
 }
 
 /** DELETE …/comentarios/{id} → 204 */

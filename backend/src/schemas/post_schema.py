@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from src.schemas.tipos import UrlMedia
+from src.schemas.tipos import UrlMedia, validar_adjunto
 
 
 class CreatePostSchema(BaseModel):
@@ -29,7 +29,30 @@ class UpdatePostSchema(BaseModel):
     descripcion: str | None = Field(max_length=2200)  # obligatorio (null la borra): {} no la pisa
 
 
+MediaTipo = Literal["imagen", "gif", "sticker"]
+
+
 class CreateComentarioSchema(BaseModel):
+    """Texto y/o adjunto (imagen, gif o sticker; en sticker media_url es el emoji).
+    respuesta_a: id de otro comentario del mismo post (o item de álbum)."""
+    texto: str = Field(default="", max_length=300)
+    respuesta_a: int | None = None
+    media_url: str | None = Field(default=None, min_length=1, max_length=2048)
+    media_tipo: MediaTipo | None = None
+
+    @model_validator(mode="after")
+    def contenido(self):
+        self.media_url = validar_adjunto(self.media_url, self.media_tipo)
+        if "\x00" in self.texto:
+            raise ValueError("El texto no puede contener caracteres NUL")
+        self.texto = self.texto.strip()
+        if not self.texto and self.media_url is None:
+            raise ValueError("El comentario no puede estar vacío")
+        return self
+
+
+class UpdateComentarioSchema(BaseModel):
+    """Editar solo cambia el texto."""
     texto: str = Field(min_length=1, max_length=300)
 
     @model_validator(mode="after")

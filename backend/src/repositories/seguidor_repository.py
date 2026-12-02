@@ -53,6 +53,17 @@ class SeguidorRepository:
             Seguidor.seguido_id == usuario_id, Seguidor.estado == "pendiente"
         ).order_by(Seguidor.fecha).all()
 
+    def con_relacion(self, yo: int, filas: list[dict]) -> list[dict]:
+        """Agrega 'relacion' (desde :yo) a cada fila de usuario, con una sola consulta."""
+        ids = [f["id"] for f in filas]
+        estados = {}
+        if ids:
+            estados = dict(self.db.execute(text(
+                "SELECT seguido_id, estado FROM seguidores WHERE seguidor_id = :yo AND seguido_id = ANY(:ids)"),
+                {"yo": yo, "ids": ids}).all())
+        rel = {"aceptado": "siguiendo", "pendiente": "pendiente"}
+        return [{**f, "relacion": "yo" if f["id"] == yo else rel.get(estados.get(f["id"]), "ninguna")} for f in filas]
+
     def _usuarios(self, sql: str, **params) -> list[dict]:
         return [dict(r) for r in self.db.execute(text(sql), params).mappings().all()]
 

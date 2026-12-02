@@ -13,6 +13,7 @@ import { mensajeDeError } from '../../services/client'
 import * as usuariosApi from '../../services/usuarios'
 import { useSession, useYo } from '../../stores/session'
 import { snackbar, useUi } from '../../stores/ui'
+import { BorrarCuentaDialog, PasswordDialog } from './CuentaDialogs'
 import { SelectorPaleta } from './SelectorPaleta'
 import type { UpdateUsuarioBody } from '../../types/api'
 import { esIOS, usePwa } from '../../pwa'
@@ -56,6 +57,7 @@ export function SettingsPage() {
   const [dev, setDev] = useState(false)
   const [confirmarPull, setConfirmarPull] = useState(false)
   const [pulling, setPulling] = useState(false)
+  const [dialogoCuenta, setDialogoCuenta] = useState<'password' | 'borrar' | null>(null)
   const [confirmarPublica, setConfirmarPublica] = useState(false)
   const [busy, setBusy] = useState(false)
   const pendientes = useAsync(() => usuariosApi.solicitudes(yo.id, { limit: 50 }).catch(() => []), [yo.id])
@@ -161,6 +163,12 @@ export function SettingsPage() {
         {env.devMode && <Fila icon="switch_account" label="Cambiar de cuenta (dev)" onClick={() => setDev(true)} />}
         <Fila icon="logout" label="Cerrar sesión" destructive onClick={() => useSession.getState().logout()} />
       </Seccion>
+      <Seccion titulo="Cuenta">
+        <Fila icon="lock" label="Cambiar contraseña" onClick={() => setDialogoCuenta('password')} />
+        <Fila icon="delete_forever" label="Eliminar cuenta" destructive onClick={() => setDialogoCuenta('borrar')} />
+      </Seccion>
+      <PasswordDialog open={dialogoCuenta === 'password'} onClose={() => setDialogoCuenta(null)} />
+      <BorrarCuentaDialog open={dialogoCuenta === 'borrar'} onClose={() => setDialogoCuenta(null)} />
       <DevSwitcherDialog open={dev} onClose={() => setDev(false)} />
       <Confirm
         open={confirmarPull}

@@ -63,6 +63,8 @@ class RespuestaDTO(BaseModel):
     texto: str | None
     tiene_post: bool = False
     tiene_story: bool = False
+    media_tipo: str | None = None  # 'imagen' | 'gif' | 'sticker' si el citado tenía adjunto
+    tiene_album: bool = False
 
 
 class MensajeDTO(BaseModel):
@@ -77,6 +79,9 @@ class MensajeDTO(BaseModel):
     fecha: datetime
     respuesta_a: RespuestaDTO | None = None  # null si no responde a nadie o el citado se eliminó
     editado_en: datetime | None = None
+    media_url: str | None = None  # imagen o gif; en sticker es el emoji
+    media_tipo: Literal["imagen", "gif", "sticker"] | None = None
+    album_id: int | None = None  # invitación a un álbum
     reacciones: list[ReaccionDTO] = []
     # Solo en mis mensajes: 'enviado' | 'recibido' (todos abrieron su bandeja/chat) | 'leido' (todos lo vieron)
     estado: Literal["enviado", "recibido", "leido"] | None = None

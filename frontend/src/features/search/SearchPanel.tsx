@@ -1,5 +1,5 @@
 /** Contenido de búsqueda para el panel deslizable de escritorio y la página /buscar. */
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { UserRow } from '../../components/shared'
 import { Button } from '../../components/ui/Button'
@@ -11,51 +11,17 @@ import { plural } from '../../lib/time'
 import { tendencias } from '../../services/posts'
 import { buscarUsuarios } from '../../services/temporal'
 import type { UsuarioResumen } from '../../types/api'
-
-const KEY_RECIENTES = 'keepsy.busquedas.recientes'
-
-function leerRecientes(): UsuarioResumen[] {
-  try {
-    const v: unknown = JSON.parse(localStorage.getItem(KEY_RECIENTES) ?? '[]')
-    if (!Array.isArray(v)) return []
-    return v.filter(
-      (x): x is UsuarioResumen =>
-        typeof x === 'object' && x !== null && typeof (x as UsuarioResumen).id === 'number' && typeof (x as UsuarioResumen).username === 'string',
-    )
-  } catch {
-    return []
-  }
-}
-
-function guardarRecientes(lista: UsuarioResumen[]): void {
-  try {
-    localStorage.setItem(KEY_RECIENTES, JSON.stringify(lista.slice(0, 8)))
-  } catch {
-    /* sin almacenamiento */
-  }
-}
-
-/** Debounce simple de un valor. */
-function useDebounced(value: string, ms: number): string {
-  const [v, setV] = useState(value)
-  useEffect(() => {
-    const t = window.setTimeout(() => setV(value), ms)
-    return () => window.clearTimeout(t)
-  }, [value, ms])
-  return v
-}
+import { useDebounced, useRecientes } from './estado'
 
 /** Resultados / recientes / tendencias para un texto de búsqueda dado. */
 export function SearchResults({ q, onNavigate }: { q: string; onNavigate?: () => void }) {
   const consulta = useDebounced(q.trim(), 250)
-  const [recientes, setRecientes] = useState<UsuarioResumen[]>(leerRecientes)
+  const { recientes, agregar, borrar } = useRecientes()
   const resultados = useAsync(() => (consulta ? buscarUsuarios(consulta) : Promise.resolve([] as UsuarioResumen[])), [consulta])
   const trend = useAsync(() => tendencias(), [])
 
   const elegir = (u: UsuarioResumen) => {
-    const nueva = [u, ...recientes.filter((r) => r.id !== u.id)].slice(0, 8)
-    setRecientes(nueva)
-    guardarRecientes(nueva)
+    agregar(u)
     onNavigate?.()
   }
 
@@ -81,14 +47,7 @@ export function SearchResults({ q, onNavigate }: { q: string; onNavigate?: () =>
         <section aria-label="Recientes" className="pb-2">
           <div className="flex items-center justify-between px-4 pt-2">
             <h2 className="type-title-m emphasized">Recientes</h2>
-            <Button
-              variant="text"
-              size="xs"
-              onClick={() => {
-                setRecientes([])
-                guardarRecientes([])
-              }}
-            >
+            <Button variant="text" size="xs" onClick={borrar}>
               Borrar todo
             </Button>
           </div>

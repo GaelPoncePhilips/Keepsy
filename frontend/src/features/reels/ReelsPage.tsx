@@ -15,7 +15,7 @@ import { cn, useAsync, useInfinite, useIsMobile } from '../../lib/hooks'
 import { numeroCorto } from '../../lib/time'
 import { ApiError, mensajeDeError } from '../../services/client'
 import { borrarPost, darLike, obtenerPost, quitarLike, reelsFeed } from '../../services/posts'
-import { alternarGuardado, estaGuardado } from '../../services/temporal/local'
+import { useGuardado } from '../post/useGuardado'
 import { useRepost } from '../post/PostCard'
 import { perfil } from '../../services/usuarios'
 import { useYo } from '../../stores/session'
@@ -86,7 +86,7 @@ function ReelItem({
   const [liked, setLiked] = useState(post.me_gusta)
   const [likes, setLikes] = useState(post.cantidad_likes)
   const [comentarios, setComentarios] = useState(post.cantidad_comentarios)
-  const [guardado, setGuardado] = useState(() => estaGuardado(post.id))
+  const { guardado, alternar: alternarGuardado } = useGuardado(post)
   const [verComentarios, setVerComentarios] = useState(false)
   const [compartir, setCompartir] = useState(false)
   const [relacion, setRelacion] = useState<Relacion | null>(null)
@@ -233,7 +233,7 @@ function ReelItem({
         active={guardado}
         aria-pressed={guardado}
         className={claseIcono}
-        onClick={() => setGuardado(alternarGuardado(post.id))}
+        onClick={() => void alternarGuardado(false)}
       />
     </div>
   )

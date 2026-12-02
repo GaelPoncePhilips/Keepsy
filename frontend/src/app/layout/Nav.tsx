@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { Avatar } from '../../components/ui/Avatar'
 import { Icon } from '../../components/ui/Icon'
-import { cn } from '../../lib/hooks'
+import { cn, useIsMobile } from '../../lib/hooks'
 import { useBadges } from '../../stores/badges'
 import { useYo } from '../../stores/session'
 import { useTecladoAbierto } from '../../lib/useTeclado'
@@ -27,8 +27,11 @@ export function Logo({ size = 28 }: { size?: number }) {
  */
 export function BottomNav() {
   const clasica = useUi((s) => s.estilo.ui) === 'clasica'
-  // Mientras se escribe, la barra se oculta: si no, el teclado la empuja hacia arriba.
-  if (useTecladoAbierto()) return null
+  // En escritorio no se monta (su blob seguiría animándose oculto) y mientras se escribe se oculta:
+  // si no, el teclado la empuja hacia arriba.
+  const movil = useIsMobile()
+  const teclado = useTecladoAbierto()
+  if (!movil || teclado) return null
   return clasica ? <BottomNavClasica /> : <BottomNavBlob />
 }
 
@@ -83,14 +86,14 @@ function BottomNavBlob() {
     else navigate(RUTAS[id] ?? '/')
   }
   // Fuera de una pestaña (p. ej. /p/123) la gota se queda donde estaba.
-  const ultimo = useRef(0)
+  const [ultimo, setUltimo] = useState(0)
   const i = activo ? MOBILE_TABS.indexOf(activo) : -1
-  if (i >= 0) ultimo.current = i
+  if (i >= 0 && i !== ultimo) setUltimo(i)
   return (
     <>
       {/* Fondo sólido de la barra; la gota del blob se dibuja encima y los íconos encima de ella */}
       <div id="nav-barra-fondo" aria-hidden="true" className={cn('barra-fija fixed inset-x-0 bottom-0 z-30 h-[calc(var(--nav-h)+env(safe-area-inset-bottom))] bg-surface-container md:hidden', !solido && 'rounded-t-[28px]')} />
-      <NavBlob index={ultimo.current} count={MOBILE_TABS.length} lamina={!pathname.startsWith('/reels')} solido={solido} />
+      <NavBlob index={i >= 0 ? i : ultimo} count={MOBILE_TABS.length} lamina={!pathname.startsWith('/reels')} solido={solido} />
       <nav aria-label="Navegación principal" className="barra-fija fixed inset-x-0 bottom-0 z-[32] pb-[env(safe-area-inset-bottom)] md:hidden">
         <ul className="relative z-10 flex h-[var(--nav-h)] items-stretch justify-around">
           {MOBILE_TABS.map((id) => {
@@ -133,9 +136,12 @@ function BottomNavBlob() {
   )
 }
 
+const PASO_ITEM = 52 // alto del ítem (48) + separación (4)
+
 /**
- * Barra lateral de escritorio al estilo Instagram. ≥1024px: 244px con texto;
- * 768–1023px (o con un panel abierto): 72px solo íconos. Activo = negrita + ícono relleno, sin píldora.
+ * Barra lateral de escritorio. ≥1024px: 244px con texto; 768–1023px (o con un panel abierto): 72px
+ * solo íconos. Activo = negrita + ícono relleno, sin píldora; en estilo blob lo envuelve la lámina
+ * como una pestaña (`.pestana-lateral`) y los íconos usan los mismos colores que la barra móvil.
  */
 export function SideNav() {
   const yo = useYo()
@@ -148,10 +154,13 @@ export function SideNav() {
   const [switcher, setSwitcher] = useState(false)
   const colapsada = panel !== null || pathname.startsWith('/direct')
   const activoRuta = activoDesdeRuta(pathname, yo.username)
+  const estilo = useUi((s) => s.estilo)
+  const blob = estilo.ui === 'blob'
   const activo: NavId | null = panel === 'buscar' ? 'buscar' : panel === 'notificaciones' ? 'notificaciones' : activoRuta
 
   const click = (id: NavId) => {
-    if (id === 'buscar' || id === 'notificaciones') {
+    // En blob, Buscar es una pantalla propia que usa todo el ancho; en clásica, el panel tipo Instagram.
+    if (id === 'notificaciones' || (id === 'buscar' && !blob)) {
       setPanel(id)
       return
     }
@@ -161,13 +170,24 @@ export function SideNav() {
     else navigate(RUTAS[id] ?? '/')
   }
 
+  const ancho = cn(
+    'transition-[width] spring-spatial',
+    colapsada ? 'w-[var(--sidebar-w-collapsed)]' : 'w-[var(--sidebar-w-collapsed)] lg:w-[var(--sidebar-w)]',
+  )
+  const indice = DESKTOP_ITEMS.findIndex((i) => i.id === activo)
+  const colorIcono = (on: boolean) => {
+    if (!blob) return undefined
+    return on ? 'text-[var(--keepsy-nav-icono)]' : 'text-[color-mix(in_srgb,var(--keepsy-nav-icono)_70%,transparent)]'
+  }
+
   return (
+    <>
     <nav
       aria-label="Navegación principal"
       className={cn(
-        'fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-outline-variant bg-surface px-3 pt-6 pb-5 md:flex',
-        'transition-[width] spring-spatial',
-        colapsada ? 'w-[var(--sidebar-w-collapsed)]' : 'w-[var(--sidebar-w-collapsed)] lg:w-[var(--sidebar-w)]',
+        'fixed inset-y-0 left-0 z-40 hidden flex-col px-3 pt-6 pb-5 md:flex',
+        !blob && 'border-r border-outline-variant bg-surface',
+        ancho,
       )}
     >
       <Link to="/" onClick={() => setPanel(null)} aria-label="Keepsy, inicio" className="mb-6 flex h-12 items-center px-3">
@@ -178,7 +198,11 @@ export function SideNav() {
           <Logo size={26} />
         </span>
       </Link>
-      <ul className="flex flex-1 flex-col gap-1">
+      <ul className="relative flex flex-1 flex-col gap-1">
+        {blob && indice >= 0 && (
+          // Pestaña de la lámina: viaja con un resorte hasta el ítem activo.
+          <li aria-hidden="true" className="pestana-lateral spring-spatial" style={{ transform: `translateY(${indice * PASO_ITEM}px)` }} />
+        )}
         {DESKTOP_ITEMS.map((item) => {
           const on = activo === item.id
           const badge = item.id === 'mensajes' ? msgs : item.id === 'notificaciones' ? notifs : 0
@@ -189,15 +213,15 @@ export function SideNav() {
                 onClick={() => click(item.id)}
                 aria-label={item.label}
                 aria-current={on ? 'page' : undefined}
-                className="state group flex h-12 w-full items-center gap-4 rounded-md px-3 text-left"
+                className={cn('group relative flex h-12 w-full items-center gap-4 rounded-full px-3 text-left', !(blob && on) && 'state')}
               >
-                <span className="relative flex size-7 shrink-0 items-center justify-center transition-transform spring-spatial-fast group-hover:scale-105">
+                <span key={String(on)} className={cn('relative flex size-7 shrink-0 items-center justify-center transition-transform spring-spatial-fast group-hover:scale-105', blob && on && 'select-pop')}>
                   {item.id === 'perfil' ? (
                     <span className={cn('flex shrink-0 rounded-full p-[2px]', on && 'ring-2 ring-on-surface')}>
                       <Avatar username={yo.username} size={24} alt="" />
                     </span>
                   ) : (
-                    <Icon name={item.icon} fill={on} size={26} />
+                    <Icon name={item.icon} fill={on} size={26} className={colorIcono(on)} />
                   )}
                   {badge > 0 && (
                     <span className="absolute -top-1.5 -right-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-error px-1 text-on-error type-label-s ring-2 ring-surface">
@@ -205,7 +229,7 @@ export function SideNav() {
                     </span>
                   )}
                 </span>
-                <span className={cn('type-body-l hidden truncate', !colapsada && 'lg:inline', on && 'font-bold')}>{item.label}</span>
+                <span className={cn('type-body-l hidden truncate', !colapsada && 'lg:inline', on && 'font-bold', blob && !on && 'text-on-surface-variant')}>{item.label}</span>
               </button>
             </li>
           )
@@ -219,12 +243,13 @@ export function SideNav() {
           aria-label="Más"
           className="state flex h-12 w-full items-center gap-4 rounded-md px-3"
         >
-          <Icon name="menu" fill={masAbierto} size={26} />
-          <span className={cn('type-body-l hidden', !colapsada && 'lg:inline', masAbierto && 'font-bold')}>Más</span>
+          <Icon name="menu" fill={masAbierto} size={26} className={colorIcono(masAbierto)} />
+          <span className={cn('type-body-l hidden', !colapsada && 'lg:inline', masAbierto && 'font-bold', blob && !masAbierto && 'text-on-surface-variant')}>Más</span>
         </button>
         {masAbierto && <MoreMenu onClose={() => setMasAbierto(false)} onSwitch={() => setSwitcher(true)} />}
       </div>
       <DevSwitcherDialog open={switcher} onClose={() => setSwitcher(false)} />
     </nav>
+    </>
   )
 }

@@ -11,6 +11,9 @@ export const solicitudesDeMensaje = () => api.get<Conversacion[]>('/conversacion
 /** POST /conversaciones — body {participantes: ids, nombre?} → Conversacion (1 a 1 devuelve la existente) */
 export const crearConversacion = (body: CreateConversacionBody) => api.post<Conversacion>('/conversaciones', body)
 
+/** GET /conversaciones/{id} → Conversacion (404 si no participo) */
+export const conversacion = (id: number) => api.get<Conversacion>(`/conversaciones/${id}`)
+
 /** GET /conversaciones/{id}/mensajes?limit&antes_de → Mensaje[] (id desc, cursor = id de mensaje) */
 export const mensajes = (id: number, antesDe?: number, limit = 30) =>
   api.get<Mensaje[]>(`/conversaciones/${id}/mensajes`, { limit, antes_de: antesDe })

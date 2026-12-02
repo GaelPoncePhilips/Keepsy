@@ -30,7 +30,10 @@ def buscar(q: str = Query(min_length=1, max_length=30), pag: Pagina = Depends(),
 @router.get("/{usuario_id}/resumen", response_model=UsuarioResumenDTO)
 def resumen(usuario_id: int, db: Session = Depends(get_db), actual: Usuario = Depends(get_current_user)):
     """Usuario por id (para datos que solo traen el id, p. ej. solicitudes o items de álbum). 404 si hay bloqueo."""
-    return UsuarioResumenDTO.model_validate(PermisosService(db).usuario_visible(usuario_id, actual.id))
+    from src.repositories.seguidor_repository import SeguidorRepository
+    u = PermisosService(db).usuario_visible(usuario_id, actual.id)
+    fila = {"id": u.id, "username": u.username, "nombre": u.nombre}
+    return UsuarioResumenDTO(**SeguidorRepository(db).con_relacion(actual.id, [fila])[0])
 
 
 @router.get("/{username}/avatar", include_in_schema=False)

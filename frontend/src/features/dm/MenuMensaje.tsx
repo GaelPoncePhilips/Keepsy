@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Icon } from '../../components/ui/Icon'
 import { Dialog, Sheet } from '../../components/ui/Overlay'
 import { cn, useIsMobile } from '../../lib/hooks'
-import { albumDeInvitacion } from '../../services/temporal/invitacionDm'
+import { albumDeMensaje } from '../../lib/adjuntos'
 import type { Mensaje } from '../../types/api'
 import { esEditable, etiquetaEstado, fechaHoraLarga, ICONO_ESTADO, textoVisible } from './util'
 
@@ -32,7 +32,7 @@ export function MenuMensaje({ m, mio, grupal, yoId, onClose, onReaccionar, onRes
   if (!msg) return null
 
   const miReaccion = msg.reacciones?.find((r) => r.usuario_id === yoId)?.emoji
-  const copiable = textoVisible(msg.texto) !== '' && albumDeInvitacion(msg.texto) === null
+  const copiable = textoVisible(msg) !== '' && albumDeMensaje(msg) === null
   const acciones = [
     { icon: 'reply', label: 'Responder', onClick: () => onResponder(msg) },
     ...(copiable ? [{ icon: 'content_copy', label: 'Copiar', onClick: () => onCopiar(msg) }] : []),
