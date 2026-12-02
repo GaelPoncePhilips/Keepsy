@@ -26,6 +26,46 @@ AHORA = datetime(2026, 11, 29, 12, 0)
 PASSWORD_HASH = "$2b$10$Qlt1fgM.dtOo7GYfPy7HUe6HHGvmiC1kzXnBpJkYn8.WSRcnlsjry"  # = keepsy2026 (cuentas de prueba)
 
 P = json.loads((DATA / "personas.json").read_text(encoding="utf-8"))
+
+# Apariencia visible (v2). gen_universo sorteaba rasgos uniformes y pocos (caras repetidas, bigotes en mujeres, "olive" = piel verdosa).
+# Se recalcula acá y no en gen_universo porque este no es reproducible y el SQL ya subido depende de sus datos.
+# RNG propio por username: no toca a R, así el SQL sigue idéntico.
+def _w(d, rng):
+    return rng.choices(list(d), list(d.values()))[0]
+
+def apariencia_v2(p):
+    ra = random.Random("apariencia-v2:" + p["username"])
+    g, edad = p["genero"], p["edad"]
+    asc = ra.choices(list(T.ASCENDENCIA), [v[0] for v in T.ASCENDENCIA.values()])[0]
+    _, pieles, pelos = T.ASCENDENCIA[asc]
+    color = _w(pelos, ra)
+    if edad > 62:
+        color = ra.choice(["gray", "white", "salt-and-pepper", "silver gray"])
+    elif edad > 45 and ra.random() < 0.5:
+        color = "graying " + color
+    estilo = _w(T.PELO_F if g == "f" else T.PELO_M if g == "m" else {**T.PELO_F, **T.PELO_M}, ra)
+    pelo = estilo.format(c=color)
+    if edad < 40 and ra.random() < 0.025:
+        pelo = _w(T.PELO_RARO, ra)
+    cara = ", ".join(ra.choice(T.CARA[k]) for k in ra.sample(list(T.CARA), 3))
+    dist = _w(T.DISTINTIVO_V2, ra)
+    if g == "m" and dist in T.SOLO_F_DIST:
+        dist = ""
+    barba = _w(T.BARBA, ra) if g == "m" and edad >= 17 else ""
+    col = ra.sample(T.COLORES, 2)
+    ropa = (f"a {col[0]} {ra.choice(T.ARRIBA_F if g == 'f' else T.ARRIBA_M)}, {ra.choice(T.ABAJO if g != 'm' else [x for x in T.ABAJO if 'skirt' not in x and 'leggings' not in x])} "
+            f"in {col[1]}, {ra.choice(T.CALZADO)}")
+    return dict(ascendencia=asc, piel=T.PIEL_TXT[_w(pieles, ra)], ojos=_w(T.OJOS_V2, ra) + " eyes", pelo=pelo, cara=cara,
+                barba=barba, distintivo=dist, ropa=ropa, altura=ra.choice(["short", "average height", "average height", "tall"]),
+                contextura=T.EN.get(p["apariencia"]["contextura"], p["apariencia"]["contextura"]))
+
+for p in P:
+    p["ap2"] = apariencia_v2(p)
+# adolescentes agregados después (gen_adolescentes.py): fuera de P hasta el final para no cambiar ids ni sorteos de lo existente
+TEENS = json.loads((DATA / "adolescentes.json").read_text(encoding="utf-8")) if (DATA / "adolescentes.json").exists() else []
+RELS_TEEN = json.loads((DATA / "relaciones_adolescentes.json").read_text(encoding="utf-8")) if TEENS else []
+for p in TEENS:
+    p["ap2"] = apariencia_v2(p)
 RELS = json.loads((DATA / "relaciones.json").read_text(encoding="utf-8"))
 EMPRESAS = json.loads((DATA / "empresas.json").read_text(encoding="utf-8"))
 CLANES = json.loads((DATA / "clanes.json").read_text(encoding="utf-8"))
@@ -107,6 +147,8 @@ LEJOS = ["Cusco", "Florianópolis", "Bariloche", "Jujuy", "Madrid", "Lisboa", "U
 CANCIONES = ["Fernet y Lágrimas", "La Bachata del Ascensor", "Flaca", "Muchachos", "Rodando"]
 FAMOSOS = [p for p in P if p["famoso"]]
 
+MATERIA = "matemática"  # lo cambian los chats de adolescentes; no consume R
+
 def ctx_para(a: dict, b: dict, r: dict | None = None) -> dict:
     fam = R.choice(FAMOSOS)
     emp = EMP.get(a.get("empresa_id") or "") or R.choice(EMPRESAS)
@@ -114,7 +156,7 @@ def ctx_para(a: dict, b: dict, r: dict | None = None) -> dict:
                 interes=R.choice(a["intereses"]), objeto=R.choice(OBJETOS), lejos=R.choice(LEJOS), famoso=f"{fam['nombre']} {fam['apellido']}",
                 polemica=(b.get("famoso") or fam["famoso"])["polemica"].rstrip(".").lower(), empresa=emp["nombre"], mascota=R.choice(["Toto", "Pancho", "Luna"]),
                 edad=b["edad"], anios=R.randint(2, 30), ciudad=a["ciudad"].split(",")[0], motivo=(r or {}).get("historia") or "lo que hiciste",
-                cancion=R.choice(CANCIONES), nombre=R.choice(P)["nombre"], producto=R.choice(emp["productos"]))
+                cancion=R.choice(CANCIONES), nombre=R.choice(P)["nombre"], producto=R.choice(emp["productos"]), materia=MATERIA)
 
 # ---------------------------------------------------------------- SQL helpers
 def q(v) -> str:
@@ -210,8 +252,9 @@ insert("bloqueo", ["bloqueador_id", "bloqueado_id", "fecha"], [(a, b, AHORA - ti
 
 # ---------------------------------------------------------------- conversaciones
 convs, parts, msgs = [], [], []
+CID_OFFSET = 0  # los chats de adolescentes usan ids desde 5001: el NAS ya tiene conversaciones reales en 1824-1831
 def nueva_conv(miembros: list[dict], nombre=None, inicio=None, estados=None):
-    cid = len(convs) + 1
+    cid = len(convs) + 1 + CID_OFFSET
     inicio = inicio or AHORA - timedelta(days=R.randint(1, 120), minutes=R.randint(0, 1440))
     convs.append((cid, len(miembros) > 2, nombre if len(miembros) > 2 else None, inicio))
     for i, m in enumerate(miembros):
@@ -295,18 +338,117 @@ insert("conversacion", ["id", "es_grupal", "nombre", "fecha_creacion"], convs)
 insert("conversacion_participante", ["conversacion_id", "usuario_id", "estado", "ultima_lectura", "fecha_ingreso"], [tuple(x) for x in parts])
 msgs.sort(key=lambda m: m[3])
 insert("mensaje", ["conversacion_id", "emisor_id", "texto", "fecha"], msgs)
-for tabla in ("usuario", "conversacion", "mensaje", "bloqueo"):
-    SQL.append(f"SELECT setval('{tabla}_id_seq', COALESCE((SELECT MAX(id) FROM {tabla}), 1));")
-(DATA / "keepsy_texto.sql").write_text("BEGIN;\n" + "\n".join(SQL) + "\nCOMMIT;\n", encoding="utf-8")
+N_SQL_BASE = len(SQL)  # todo lo que se agregue desde acá va a keepsy_adolescentes.sql (para cargarlo aparte sin duplicar lo ya subido)
+RT = random.Random(13170)
+TEEN_BY_ID = {p["id"]: p for p in TEENS}
+for p in TEENS:
+    p["registro"] = AHORA - timedelta(days=RT.randint(5, 700), minutes=RT.randint(0, 1440))
+if TEENS:
+    insert("usuario", ["id", "username", "email", "password_hash", "nombre", "bio", "es_privada", "fecha_registro"],
+           [(p["id"], p["username"], p["email"], PASSWORD_HASH, f"{p['nombre']} {p['apellido']}", p["bio"], p["es_privada"], p["registro"]) for p in TEENS])
+    seg_t = {}
+    TODOS = {**BY_ID, **TEEN_BY_ID}
+    BY_ID.update(TEEN_BY_ID)  # los chats de abajo resuelven ids de adolescentes con BY_ID
+    cercanos = {(r["a"], r["b"]) for r in RELS_TEEN} | {(r["b"], r["a"]) for r in RELS_TEEN}
+    def seguir_t(a, b, prob):
+        if a["id"] != b["id"] and RT.random() < prob:
+            privada = TODOS.get(b["id"], {}).get("es_privada")
+            seg_t[(a["id"], b["id"])] = "pendiente" if privada and (a["id"], b["id"]) not in cercanos and RT.random() < 0.4 else "aceptado"
+    for r in RELS_TEEN:
+        a, b = TODOS[r["a"]], TODOS[r["b"]]
+        if r["tipo"] in ("padre", "madre"):
+            seguir_t(a, b, 0.9); seguir_t(b, a, 0.7)
+        else:
+            seguir_t(a, b, 0.95); seguir_t(b, a, 0.95)
+    jovenes_fam = [f for f in FAMOSOS if f["edad"] < 35]
+    for p in TEENS:
+        for o in RT.sample(TEENS, RT.randint(3, 15)):  # otros colegios, amigos de amigos
+            seguir_t(p, o, 0.7)
+        for o in RT.sample([x for x in P if 16 <= x["edad"] <= 30], RT.randint(0, 6)):
+            seguir_t(p, o, 0.6)
+        for fa in FAMOSOS:
+            seguir_t(p, fa, 0.55 if fa in jovenes_fam else 0.08)
+        for e in EMPRESAS:
+            if e["rubro"] in ("esports", "moda", "app de delivery", "estudio de videojuegos", "sello discográfico", "club de fútbol", "cosmética"):
+                seguir_t(p, dict(id=e["uid"]), 0.25)
+    insert("seguidores", ["seguidor_id", "seguido_id", "estado", "fecha"],
+           [(a, b, est, max(TODOS.get(a, {}).get("registro", AHORA - timedelta(days=300)), TODOS.get(b, {}).get("registro", AHORA - timedelta(days=300))) + timedelta(days=RT.randint(0, 4)))
+            for (a, b), est in seg_t.items()])
+    mej_t = sorted({(r["a"], r["b"]) for r in RELS_TEEN if r["tipo"] in ("mejores_amigos", "novios") and (r["a"], r["b"]) in seg_t} |
+                   {(r["b"], r["a"]) for r in RELS_TEEN if r["tipo"] in ("mejores_amigos", "novios") and (r["b"], r["a"]) in seg_t})
+    insert("mejores_amigos", ["usuario_id", "amigo_id"], mej_t)
+    seg.update(seg_t)
+    # chats de adolescentes: RNG propio (R global se restaura al final) para no mover nada de lo ya generado
+    R_main, R = R, random.Random(13171)
+    n_c, n_p, n_m = len(convs), len(parts), len(msgs)
+    CID_OFFSET = 5001 - (len(convs) + 1)
+    for r in RELS_TEEN:
+        if r["tipo"] not in T.DM_TEEN or R.random() > {"mejores_amigos": 0.95, "novios": 1, "crush": 0.8, "amigos": 0.2, "hermanos": 0.7, "padre": 0.6, "madre": 0.75}[r["tipo"]]:
+            continue
+        a, b = BY_ID[r["a"]], BY_ID[r["b"]]
+        cid, inicio = nueva_conv([a, b])
+        MATERIA = R.choice(T.MATERIAS)
+        ctx_cache[cid] = ctx_para(a, b, r)
+        guion = R.choice(T.DM_TEEN[r["tipo"]])
+        volcar(cid, inicio, [({"A": a, "B": b}[w], txt) for w, txt in guion], lambda autor, a=a, b=b: b if autor is a else a)
+    por_colegio = defaultdict(list)  # grupos de colegio: componentes conectados por amistad
+    for r in RELS_TEEN:
+        if r["tipo"] in ("amigos", "mejores_amigos"):
+            por_colegio[r["a"]].append(r["b"]); por_colegio[r["b"]].append(r["a"])
+    vistos = set()
+    for ini in sorted(por_colegio):
+        if ini in vistos:
+            continue
+        comp, pila = set(), [ini]
+        while pila:
+            x = pila.pop()
+            if x not in comp:
+                comp.add(x); pila += por_colegio[x]
+        vistos |= comp
+        miembros = [BY_ID[i] for i in sorted(comp)]
+        for sub in (miembros[k:k + 8] for k in range(0, len(miembros), 8)):
+            if len(sub) >= 4:
+                MATERIA = R.choice(T.MATERIAS)
+                grupo(sub, R.choice(T.NOMBRES_GRUPO_TEEN).replace("{materia}", MATERIA), T.GRUPO_TEEN[:R.randint(8, len(T.GRUPO_TEEN))])
+    for pid, hijos_ in {x["a"]: [] for x in RELS_TEEN if x["tipo"] in ("padre", "madre")}.items():
+        hs = [BY_ID[x["b"]] for x in RELS_TEEN if x["a"] == pid and x["tipo"] in ("padre", "madre")]
+        pareja = [o for _, o in vecinos(pid, {"casados"})]
+        if len(hs) + 1 + len(pareja) >= 3:
+            grupo([BY_ID[pid]] + pareja + hs, f"Flia {BY_ID[pid]['apellido']} 🏠", T.GRUPO_FAMILIA[:R.randint(6, len(T.GRUPO_FAMILIA))])
+    MATERIA = "matemática"
+    CID_OFFSET = 0
+    nuevos = sorted(msgs[n_m:], key=lambda m: m[3])
+    insert("conversacion", ["id", "es_grupal", "nombre", "fecha_creacion"], convs[n_c:])
+    insert("conversacion_participante", ["conversacion_id", "usuario_id", "estado", "ultima_lectura", "fecha_ingreso"], [tuple(x) for x in parts[n_p:]])
+    insert("mensaje", ["conversacion_id", "emisor_id", "texto", "fecha"], nuevos)
+    R = R_main
+    print(f"adolescentes: {len(convs) - n_c} conversaciones · {len(nuevos)} mensajes · {sum(e == 'pendiente' for e in seg_t.values())} solicitudes pendientes")
+SQL_TEEN = SQL[N_SQL_BASE:]
+del SQL[N_SQL_BASE:]
+SETVAL = [f"SELECT setval('{tabla}_id_seq', COALESCE((SELECT MAX(id) FROM {tabla}), 1));" for tabla in ("usuario", "conversacion", "mensaje", "bloqueo")]
+(DATA / "keepsy_texto.sql").write_text("BEGIN;\n" + "\n".join(SQL + SETVAL) + "\nCOMMIT;\n", encoding="utf-8")
+# aparte: lo de adolescentes se carga UNA vez (los inserts de mensajes no son idempotentes), después de keepsy_texto.sql
+(DATA / "keepsy_adolescentes.sql").write_text("BEGIN;\n" + "\n".join(SQL_TEEN + SETVAL) + "\nCOMMIT;\n", encoding="utf-8")
 
 # ---------------------------------------------------------------- manifest de media
 NEG = "blurry, deformed hands, extra fingers, watermark, distorted face, lowres, jpeg artifacts, text artifacts, oversaturated, plastic skin"
 
 def descr(p: dict) -> str:
-    a = p["apariencia"]
-    partes = [T.EN.get(a["pelo"], a["pelo"]), T.EN.get(a["ojos"], a["ojos"]), T.EN.get(a["piel"], a["piel"]), T.EN.get(a["contextura"], a["contextura"])]
-    d = T.EN.get(a["distintivo"], "")
-    return f"a {p['edad']}-year-old Argentine {T.GENERO_EN[p['genero']]}, " + ", ".join(partes) + (f", {d}" if d else "") + f", wearing {T.EN.get(a['ropa'], a['ropa'])}"
+    a = p["ap2"]
+    gen = {"m": "man", "f": "woman", "nb": "person with an androgynous look"}[p["genero"]]
+    if p["edad"] < 18:
+        gen = {"m": "teenage boy", "f": "teenage girl", "nb": "teenager with an androgynous look"}[p["genero"]]
+    partes = [a["piel"], a["pelo"], a["ojos"], a["cara"], a["barba"], a["distintivo"], f"{a['altura']}, {a['contextura']} build"]
+    return f"a {p['edad']}-year-old {a['ascendencia']} {gen}, " + ", ".join(x for x in partes if x)
+
+def ref_txt(n=1, p=None):
+    """Cómo nombrar a la persona de la imagen de referencia n en un prompt de Qwen-Image-2.1.
+    Con p: suma un descriptor corto (sexo, pelo, barba) para que el modelo no fusione identidades cuando hay varias referencias."""
+    if p is None:
+        return f"the person from image {n}"
+    a = p["ap2"]
+    sexo = {"m": "man", "f": "woman", "nb": "person"}[p["genero"]] if p["edad"] >= 18 else {"m": "boy", "f": "girl", "nb": "teenager"}[p["genero"]]
+    return f"the {sexo} with {a['pelo']}{' and ' + a['barba'] if a['barba'] else ''} from image {n}"
 
 def ciudad_en(p):
     c = p["ciudad"]
@@ -332,20 +474,50 @@ def comentarios_para(autor: dict, n_max=6, marca=False) -> tuple[list, list]:
         coms.append(dict(usuario=o["username"], texto=resolver_genero(R.choice(T.COMENTARIOS[grupo_]), autor["genero"])))
     return coms, sorted(likes)
 
-MEDIA: dict[str, list] = {"perfiles": [], "posts": [], "stories": [], "reels": [], "publicidades": []}
+MEDIA: dict[str, list] = {"bases": [], "perfiles": [], "posts": [], "stories": [], "albumes": [], "reels": [], "publicidades": []}
 contador = 0
 def mid(pref):
     global contador
     contador += 1
     return f"{pref}{contador:05d}"
 
-for p in P:
-    MEDIA["perfiles"].append(dict(id=mid("pf"), usuario=p["username"], modelo="ming", width=1024, height=1024,
-        prompt=f"Social media profile picture, head and shoulders portrait of {descr(p)}, {R.choice(['soft smile', 'confident look', 'laughing', 'serious expression', 'playful grin'])}, "
-               f"{R.choice(['outdoor natural light', 'warm indoor light', 'golden hour', 'cafe background bokeh', 'plain colored wall'])}, realistic smartphone photo, shallow depth of field",
-        negative=NEG))
+# Imagen base de cuerpo entero por persona (Ming). Todo lo que muestre a la persona sale de acá con Qwen-Image-2.1 (refs).
+BASE = {}
+def media_bases(gente):
+    for p in gente:
+        BASE[p["username"]] = mid("bs")
+        MEDIA["bases"].append(dict(id=BASE[p["username"]], usuario=p["username"], modelo="ming", width=832, height=1472, refs=[],
+            prompt=f"Full-body reference photo of {descr(p)}, wearing {p['ap2']['ropa']}. Standing relaxed, facing the camera, calm neutral expression with a slight natural smile, "
+                   "entire body visible from head to shoes, plain light gray studio backdrop, even soft lighting, sharp focus, natural unretouched realistic photo"))
+
+media_bases(P)
+
+KEEP = ("Keep each person's face, hairstyle, skin tone, body shape and identity exactly as in their reference image. "
+        "Natural realistic photo, no text, no phone or app interface visible.")
+
+def outfit(p):
+    g = p["genero"]
+    c = R.sample(T.COLORES, 2)
+    abajo = [x for x in T.ABAJO if g != "m" or ("skirt" not in x and "leggings" not in x)]
+    return f"a {c[0]} {R.choice(T.ARRIBA_F if g == 'f' else T.ARRIBA_M)} and {c[1]} {R.choice(abajo)}"
+
+def con_persona(p, texto, otros=(), ropa_nueva=True):
+    """Prompt + refs para Qwen: image 1 = p, image 2.. = otros. Ropa y expresión explícitas para que no copie las de la base."""
+    gente = [p, *otros]
+    quien = " and ".join(ref_txt(i, x if len(gente) > 1 else None) for i, x in enumerate(gente, 1))
+    ropa = (" " + " ".join(f"{ref_txt(i, x if len(gente) > 1 else None).capitalize()} wears {outfit(x)} (not the clothes from the reference), expression: {R.choice(T.EXPRESION)}."
+                           for i, x in enumerate(gente, 1))) if ropa_nueva else ""
+    return f"{texto.replace('{quien}', quien)}.{ropa} {KEEP}", [BASE[x["username"]] for x in gente]
+
+def media_perfiles(gente):
+    for p in gente:
+        pr, refs = con_persona(p, f"Head and shoulders portrait photo of {{quien}} in front of {R.choice(T.FONDO_PERFIL)}, "
+                                  f"{R.choice(T.LUZ)}, shallow depth of field, square photo")
+        MEDIA["perfiles"].append(dict(id=mid("pf"), usuario=p["username"], modelo="qwen", width=1024, height=1024, prompt=pr, refs=refs))
+
+media_perfiles(P)
 for e in EMPRESAS:
-    MEDIA["perfiles"].append(dict(id=mid("pf"), usuario=e["username"], modelo="ming", width=1024, height=1024,
+    MEDIA["perfiles"].append(dict(id=mid("pf"), usuario=e["username"], modelo="ming", width=1024, height=1024, refs=[],
         prompt=f"Minimal flat vector logo for a {e['rubro']} brand called \"{e['nombre']}\", centered on solid background, {T.AD_ESTILO.get(e['rubro'], 'clean modern style')}, crisp typography, app icon style",
         negative="photo, clutter, misspelled text, gradient noise"))
 
@@ -356,62 +528,134 @@ def actividad(p):
         return R.randint(0, 2), 0, R.choice([0, 0, 1])
     return R.choices([0, 1, 2, 3, 4, 6], [8, 20, 25, 20, 15, 12])[0], (1 if R.random() < 0.22 else 0), R.choices([0, 1, 2, 3], [55, 25, 12, 8])[0]
 
-for p in P:
-    n_posts, n_reels, n_stories = actividad(p)
-    acomp = [o for r, o in vecinos(p["id"], {"mejores_amigos", "novios", "casados", "hermanos", "amigos"})]
-    for _ in range(n_posts):
-        interes = R.choice(p["intereses"])
-        escena, caps = T.ESCENA.get(interes, ("in their neighborhood on a sunny afternoon", T.CAPTIONS_GEN))
-        con = R.choice(acomp) if acomp and R.random() < 0.3 else None
-        caption = R.choice(caps + T.CAPTIONS_GEN)
-        sujeto = descr(p) + (f", together with {descr(con)}" if con else "")
-        if con:
-            caption += f" con @{con['username']}"
-        tags = [interes.replace(" ", "").lower()] + R.sample(["domingo", "argentina", "vida", "amigos", "finde", ciudad_en(p).replace(" ", "").lower()], 2)
-        caption += "\n" + " ".join("#" + re.sub(r"[^\wáéíóúñ]", "", t) for t in tags)
-        coms, likes = comentarios_para(p)
-        carrusel = R.random() < 0.15
-        MEDIA["posts"].append(dict(id=mid("po"), usuario=p["username"], modelo="ming", width=1024, height=1280,
-            prompt=f"Candid smartphone photo posted on social media: {sujeto}, {escena}, {ciudad_en(p)}, Argentina. Natural light, realistic skin texture, authentic amateur composition, 4:5",
-            prompts_extra=[f"Another candid photo from the same moment, different angle: {escena}, {ciudad_en(p)}, realistic, 4:5" for _ in range(R.randint(1, 3))] if carrusel else [],
-            negative=NEG, caption=caption, menciones=[con["username"]] if con else [], comentarios=coms, likes=likes,
-            dias_atras=round(R.uniform(0.2, min(300, (AHORA - p["registro"]).days or 1)), 2)))
-    for _ in range(n_reels):
-        interes = R.choice(p["intereses"])
-        escena, caps = T.ESCENA.get(interes, ("walking through the city", T.CAPTIONS_GEN))
-        if p["famoso"]:
-            cat = p["famoso"]["categoria"]
-            escena = {"streamer": "reacting loudly in front of a streaming setup with a microphone and RGB lights",
-                      "actriz": "behind the scenes on a TV set, makeup artist touching up", "actor": "rehearsing lines on a film set",
-                      "chef": "flipping meat on a huge open-fire grill, sparks flying", "cantante": "singing on stage to a huge crowd with confetti",
-                      "futbolista": "doing football freestyle tricks in a stadium", "fitness": "doing an intense workout on the beach at 5 AM",
-                      "comediante": "doing stand-up on a stage with a single spotlight", "DJ": "DJing in a dark club, hands on the mixer, lasers",
-                      "polémico": "ranting angrily straight to camera in a car", "influencer": "showing a morning routine in a bright luxury kitchen",
-                      "artista": "spray painting a colorful mural on a brick wall", "periodista": "talking to camera in a newsroom",
-                      "política": "walking through a neighborhood greeting neighbors", "empresario": "giving a speech at a business event",
-                      "empresaria": "on stage at a tech conference with a big screen", "modelo": "walking a runway with flashes",
-                      "tech influencer": "explaining code on a laptop to camera, desk setup"}.get(cat, escena)
-        coms, likes = comentarios_para(p, 8)
-        dur = R.choice([5, 6, 8, 10])
-        MEDIA["reels"].append(dict(id=mid("re"), usuario=p["username"], modelo_portada="ming", modelo_video=R.choice(["ltx", "minimax"]),
-            width=768, height=1344, duracion_seg=dur, fps=24,
-            prompt_portada=f"Vertical 9:16 frame from a social media reel: {descr(p)}, {escena}, {ciudad_en(p)}, realistic, vivid, phone camera",
-            prompt_video=f"Vertical handheld phone video. {descr(p)} is {escena}. The camera slowly pushes in and sways naturally as they move; "
-                         f"{R.choice(['they laugh and look at the camera', 'they gesture energetically', 'they turn around and wave', 'they focus intensely'])}. "
-                         f"Realistic motion, natural lighting, {dur} seconds, social media reel style.",
-            negative=NEG + ", static, morphing, flicker",
-            caption=R.choice(caps + T.CAPTIONS_GEN) + " 🎬", comentarios=coms, likes=likes, dias_atras=round(R.uniform(0.2, 120), 2)))
-    besties = {o["username"] for r, o in vecinos(p["id"], {"mejores_amigos", "novios", "casados"})}
-    for _ in range(n_stories):
-        interes = R.choice(p["intereses"])
-        escena, caps = T.ESCENA.get(interes, ("at home", T.CAPTIONS_GEN))
-        selfie = R.random() < 0.4
-        MEDIA["stories"].append(dict(id=mid("st"), usuario=p["username"], modelo="ming", width=768, height=1344,
-            prompt=(f"Vertical 9:16 front-camera selfie of {descr(p)}, {escena}" if selfie else
-                    f"Vertical 9:16 point-of-view phone photo, no people visible, {escena.split(',')[0].replace('playing', 'scene of').replace('doing', 'scene of')}") + f", {ciudad_en(p)}, casual story snapshot, realistic",
-            negative=NEG, texto=R.choice([None, None, R.choice(caps), R.choice(["buen día ☀️", "😴", "otro día más", "adivinen dónde estoy", "no puedo más 😂"])]),
-            solo_mejores_amigos=bool(besties) and R.random() < 0.2, horas_atras=round(R.uniform(0.2, 20), 2),
-            vistas=(lambda pool: sorted(R.sample(pool, k=min(15, len(pool)))))(sorted(besties | {o["username"] for r, o in vecinos(p["id"], {"amigos", "crush", "fan", "ex_pareja"})}))))
+def sin_persona(p, interes):
+    """~60% de los posts no muestran a la persona: memes, comida, lugares, objetos, mascotas, texto. None = foto con persona."""
+    tipo = R.choices(["persona", "meme", "comida", "lugar", "objeto", "mascota", "texto"], [40, 14, 13, 14, 9, 6, 4])[0]
+    if tipo == "meme":
+        escena, arriba, abajo = R.choice(T.MEMES)
+        return (f"Internet meme image: photo of {escena}, bold white Impact font with black outline, top text \"{arriba}\", bottom text \"{abajo}\", "
+                "slightly low quality reposted meme look, square crop", R.choice(["JAJAJA", "literal yo", "no puedo 😂", "me siento atacado/a", "😭😭", "posta"]))
+    if tipo == "texto":
+        t = R.choice(T.TEXTO_POST)
+        return f"Instagram text-only post: the phrase \"{t}\" in clean centered lowercase typography on a soft pastel gradient background, minimal, 4:5", t
+    if tipo == "objeto" and interes in T.OBJETOS:
+        return (f"Aesthetic smartphone photo of {T.OBJETOS[interes]}, no people, natural window light, {ciudad_en(p)}, realistic, 4:5",
+                R.choice(T.ESCENA.get(interes, ("", T.CAPTIONS_GEN))[1] + T.CAPTIONS_GEN))
+    pool = {"comida": T.COMIDA, "lugar": T.LUGAR, "mascota": T.MASCOTA}.get(tipo)
+    if pool:
+        escena, caps = R.choice(pool)
+        return f"Amateur photo taken with a phone camera, no people, no phone visible in frame: {escena}, realistic, natural colors, authentic amateur composition, 4:5", R.choice(caps)
+    return None
+
+def media_personas(gente):
+    for p in gente:
+        n_posts, n_reels, n_stories = actividad(p)
+        acomp = [o for r, o in vecinos(p["id"], {"mejores_amigos", "novios", "casados", "hermanos", "amigos"})]
+        for _ in range(n_posts):
+            interes = R.choice(p["intereses"])
+            escena, caps = T.ESCENA.get(interes, ("in their neighborhood on a sunny afternoon", T.CAPTIONS_GEN))
+            con = R.choice(acomp) if acomp and R.random() < 0.3 else None
+            caption = R.choice(caps + T.CAPTIONS_GEN)
+            if con:
+                caption += f" con @{con['username']}"
+            tags = [interes.replace(" ", "").lower()] + R.sample(["domingo", "argentina", "vida", "amigos", "finde", ciudad_en(p).replace(" ", "").lower()], 2)
+            caption += "\n" + " ".join("#" + re.sub(r"[^\wáéíóúñ]", "", t) for t in tags)
+            coms, likes = comentarios_para(p)
+            carrusel = R.random() < 0.15
+            prompt, refs = con_persona(p, f"Candid amateur photo of {{quien}} {escena}, {ciudad_en(p)}, Argentina, {R.choice(T.LUZ)}, {R.choice(T.VISTAS)}, 4:5", [con] if con else [])
+            alt = sin_persona(p, interes)
+            if alt:  # sin persona: Ming, sin carrusel ni mención
+                prompt, caption, refs = alt[0], alt[1] + "\n" + caption.rsplit("\n", 1)[-1], []
+                carrusel, con = False, None
+            id_ = mid("po")
+            MEDIA["posts"].append(dict(id=id_, usuario=p["username"], modelo="qwen" if refs else "ming", width=1024, height=1280,
+                prompt=prompt, refs=refs,
+                # carrusel: la foto principal es la única referencia (con las bases de estudio copiaba el fondo gris y duplicaba personas)
+            prompts_extra=[f"Re-photograph the exact same scene as image 1 (same people, clothes, place and lighting) with the camera moved to a clearly different position and framing: {v}. "
+                           "Keep every person's face, hair, skin tone, clothes and body exactly as in image 1. Do not add, remove or duplicate people. "
+                           "Natural realistic photo, no text, no phone or app interface visible."
+                           for v in R.sample(T.VISTAS, R.randint(1, 3))] if carrusel else [],
+            refs_extra=[id_],
+            caption=caption, menciones=[con["username"]] if con else [], comentarios=coms, likes=likes,
+                dias_atras=round(R.uniform(0.2, min(300, (AHORA - p["registro"]).days or 1)), 2)))
+        for _ in range(n_reels):
+            interes = R.choice(p["intereses"])
+            escena, caps = T.ESCENA.get(interes, ("walking through the city", T.CAPTIONS_GEN))
+            if p["famoso"]:
+                cat = p["famoso"]["categoria"]
+                escena = {"streamer": "reacting loudly in front of a streaming setup with a microphone and RGB lights",
+                          "actriz": "behind the scenes on a TV set, makeup artist touching up", "actor": "rehearsing lines on a film set",
+                          "chef": "flipping meat on a huge open-fire grill, sparks flying", "cantante": "singing on stage to a huge crowd with confetti",
+                          "futbolista": "doing football freestyle tricks in a stadium", "fitness": "doing an intense workout on the beach at 5 AM",
+                          "comediante": "doing stand-up on a stage with a single spotlight", "DJ": "DJing in a dark club, hands on the mixer, lasers",
+                          "polémico": "ranting angrily straight to camera in a car", "influencer": "showing a morning routine in a bright luxury kitchen",
+                          "artista": "spray painting a colorful mural on a brick wall", "periodista": "talking to camera in a newsroom",
+                          "política": "walking through a neighborhood greeting neighbors", "empresario": "giving a speech at a business event",
+                          "empresaria": "on stage at a tech conference with a big screen", "modelo": "walking a runway with flashes",
+                          "tech influencer": "explaining code on a laptop to camera, desk setup"}.get(cat, escena)
+            coms, likes = comentarios_para(p, 8)
+            dur = R.choice([5, 6, 8, 10])
+            portada, refs = con_persona(p, f"Vertical 9:16 still frame of {{quien}} {escena}, {ciudad_en(p)}, vivid, handheld phone video look")
+            MEDIA["reels"].append(dict(id=mid("re"), usuario=p["username"], modelo_portada="qwen", modelo_video=R.choice(["ltx", "minimax"]),
+                width=768, height=1344, duracion_seg=dur, fps=24, prompt_portada=portada, refs=refs,
+                prompt_video=f"Vertical handheld phone video. The person is {escena}. The camera slowly pushes in and sways naturally as they move; "
+                             f"{R.choice(['they laugh and look at the camera', 'they gesture energetically', 'they turn around and wave', 'they focus intensely'])}. "
+                             f"Realistic motion, natural lighting, {dur} seconds.",
+                negative=NEG + ", static, morphing, flicker",
+                caption=R.choice(caps + T.CAPTIONS_GEN) + " 🎬", comentarios=coms, likes=likes, dias_atras=round(R.uniform(0.2, 120), 2)))
+        besties = {o["username"] for r, o in vecinos(p["id"], {"mejores_amigos", "novios", "casados"})}
+        for _ in range(n_stories):
+            interes = R.choice(p["intereses"])
+            escena, caps = T.ESCENA.get(interes, ("at home", T.CAPTIONS_GEN))
+            selfie = R.random() < 0.3
+            meme = not selfie and R.random() < 0.25
+            refs = []
+            if meme:
+                m_esc, arriba, abajo = R.choice(T.MEMES)
+                prompt = f"Vertical 9:16 image resharing a meme: photo of {m_esc} with bold Impact text \"{arriba}\" and \"{abajo}\", centered on a dark background"
+            elif selfie:
+                prompt, refs = con_persona(p, f"Vertical 9:16 front-camera selfie of {{quien}} {escena}, {ciudad_en(p)}, arm's length, {R.choice(T.LUZ)}")
+            else:
+                prompt = (f"Vertical 9:16 point-of-view phone photo, no people visible, {escena.split(',')[0].replace('playing', 'scene of').replace('doing', 'scene of')}, "
+                          f"{ciudad_en(p)}, casual snapshot, realistic, no phone or app interface visible")
+            MEDIA["stories"].append(dict(id=mid("st"), usuario=p["username"], modelo="qwen" if refs else "ming", width=768, height=1344, prompt=prompt, refs=refs,
+                texto=R.choice([None, None, R.choice(caps), R.choice(["buen día ☀️", "😴", "otro día más", "adivinen dónde estoy", "no puedo más 😂"])]),
+                solo_mejores_amigos=bool(besties) and R.random() < 0.2, horas_atras=round(R.uniform(0.2, 20), 2),
+                vistas=(lambda pool: sorted(R.sample(pool, k=min(15, len(pool)))))(sorted(besties | {o["username"] for r, o in vecinos(p["id"], {"amigos", "crush", "fan", "ex_pareja"})}))))
+
+media_personas(P)
+
+# álbumes de viaje: grupos de 3-5 amigos, un lugar base (Ming) y varias fotos con distintos ángulos y combinaciones (Qwen)
+usados = set()
+LUZ_AFUERA = [x for x in T.LUZ if not any(w in x for w in ('indoor', 'window', 'night', 'neon'))]
+def media_albumes(gente, tope, viajes=T.VIAJES):
+    for p in R.sample(gente, len(gente)):
+        if len(MEDIA["albumes"]) >= tope or p["username"] in usados or p["edad"] > 70:
+            continue
+        amigos = [o for r, o in vecinos(p["id"], {"mejores_amigos", "amigos"}) if o["username"] not in usados and o["edad"] <= 70]
+        if len(amigos) < 2:
+            continue
+        grupo = [p] + R.sample(amigos, min(len(amigos), R.randint(2, 4)))
+        usados.update(x["username"] for x in grupo)
+        lugar, titulo, acciones = R.choice(viajes)
+        id_lugar = mid("lu")
+        MEDIA["bases"].append(dict(id=id_lugar, usuario=None, modelo="ming", width=1280, height=960, refs=[],
+            prompt=f"Wide travel photo of {lugar}, no people, {'night' if 'night' in lugar else R.choice(LUZ_AFUERA)}, realistic, natural colors, taken with a phone"))
+        fotos = []
+        for n in range(R.randint(5, 8)):
+            sub = grupo if n % 3 == 0 else R.sample(grupo, R.randint(1, len(grupo)))
+            quien = ", ".join(ref_txt(i + 2, x) for i, x in enumerate(sub))
+            fotos.append(dict(id=mid("ai"), usuario=R.choice([x for x in grupo if x not in sub] or grupo)["username"], modelo="qwen", width=1024, height=1280,
+                refs=[id_lugar] + [BASE[x["username"]] for x in sub],
+                prompt=f"Candid vacation photo at the place shown in image 1 ({lugar}), seen from a different viewpoint. {quien} {R.choice(acciones)}. "
+                       f"{R.choice(T.VISTAS)}, {'night lighting' if 'night' in lugar else R.choice(LUZ_AFUERA)}. "
+                       + " ".join(f"{ref_txt(i + 2, x).capitalize()} wears {outfit(x)}, expression: {R.choice(T.EXPRESION)}." for i, x in enumerate(sub)) + f" {KEEP}",
+                descripcion=R.choice([None, None, "jajaja", "😍", "qué día", "esta es la mejor", "la foto del año", "no se suben sin mi permiso"])))
+        MEDIA["albumes"].append(dict(id=mid("al"), creador=p["username"], miembros=[x["username"] for x in grupo], titulo=titulo,
+            descripcion=f"{titulo} con {', '.join(x['nombre'].split()[0] for x in grupo[1:])}", dias_atras=round(R.uniform(5, 200), 2), fotos=fotos))
+
+media_albumes(P, 40)
+
 
 # publicidades de empresas + canjes de famosos
 CANJE = {"abrilrossi.moda": "trama", "ezeweber.fit": "forja", "palomalombardi": "glow", "renatasosa": "noctambulo", "lubianchi.cocina": "brasabianchi",
@@ -442,15 +686,30 @@ for u, eid in CANJE.items():
     p, e = BY_USER[u], EMP[eid]
     prod = R.choice(e["productos"])
     coms, likes = comentarios_para(p, 8)
-    MEDIA["publicidades"].append(dict(id=mid("ad"), usuario=u, tipo="foto", modelo="ming", width=1024, height=1280, patrocinador=e["username"],
-        prompt=f"Sponsored influencer photo: {descr(p)}, posing with \"{prod}\" by {e['nombre']}, product clearly visible, {T.AD_ESTILO.get(e['rubro'], '')}, glossy lifestyle photo, 4:5",
-        negative=NEG, caption=f"{R.choice(['Les presento mi nuevo favorito', 'No saben lo que es esto', 'Por fin puedo contarles', 'Mi secreto revelado'])}: {prod} 🤍 gracias @{e['username']} #publicidad #ad",
+    prompt, refs = con_persona(p, f"Sponsored lifestyle photo of {{quien}} posing with \"{prod}\" by {e['nombre']}, product clearly visible, {T.AD_ESTILO.get(e['rubro'], '')}, glossy, 4:5")
+    MEDIA["publicidades"].append(dict(id=mid("ad"), usuario=u, tipo="foto", modelo="qwen", width=1024, height=1280, patrocinador=e["username"],
+        prompt=prompt, refs=refs,
+        caption=f"{R.choice(['Les presento mi nuevo favorito', 'No saben lo que es esto', 'Por fin puedo contarles', 'Mi secreto revelado'])}: {prod} 🤍 gracias @{e['username']} #publicidad #ad",
         menciones=[e["username"]], comentarios=coms + [dict(usuario=R.choice(P)["username"], texto=R.choice(['es canje 🙄', 'cuánto te pagaron?', 'lo quiero!!']))],
         likes=likes, dias_atras=round(R.uniform(0.5, 40), 2)))
+
+# adolescentes al final: ids nuevos después de todo lo existente
+if TEENS:
+    P.extend(TEENS)
+    BY_ID.update(TEEN_BY_ID)
+    BY_USER.update({p["username"]: p for p in TEENS})
+    for r in RELS_TEEN:
+        RELS.append(r)
+        REL_IDX.setdefault(r["a"], []).append(r)
+        REL_IDX.setdefault(r["b"], []).append(r)
+    media_bases(TEENS)
+    media_perfiles(TEENS)
+    media_personas(TEENS)
+    media_albumes(TEENS, len(MEDIA["albumes"]) + 15, T.VIAJES_TEEN)
 
 (DATA / "media_manifest.json").write_text(json.dumps(MEDIA, ensure_ascii=False, indent=1), encoding="utf-8")
 tot = {k: len(v) for k, v in MEDIA.items()}
 print(f"SQL: {len(P) + len(EMPRESAS)} usuarios · {len(filas_seg)} follows · {len(mejores)} mejores amigos · {len(BLOQUEOS)} bloqueos · "
       f"{len(convs)} conversaciones · {len(msgs)} mensajes")
-print("media:", tot, "· imágenes a generar ≈", tot["perfiles"] + tot["posts"] + sum(len(x["prompts_extra"]) for x in MEDIA["posts"]) + tot["stories"] + tot["reels"] + tot["publicidades"],
+print("media:", tot, "· imágenes a generar ≈", tot["bases"] + tot["perfiles"] + tot["posts"] + sum(len(x["prompts_extra"]) for x in MEDIA["posts"]) + tot["stories"] + tot["reels"] + tot["publicidades"] + sum(len(a["fotos"]) for a in MEDIA["albumes"]),
       "· videos ≈", tot["reels"] + sum(1 for x in MEDIA["publicidades"] if x["tipo"] == "reel"))

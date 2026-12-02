@@ -5,6 +5,7 @@ import { Button } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
 import { IconButton } from '../../components/ui/IconButton'
 import { cn } from '../../lib/hooks'
+import { horaCorta } from '../../lib/time'
 import { aceptarInvitacion, obtenerAlbum } from '../../services/albums'
 import { mensajeDeError } from '../../services/client'
 import { obtenerPost } from '../../services/posts'
@@ -17,6 +18,7 @@ import { usuarioPorId } from '../../services/temporal'
 import { decodificar } from '../../services/temporal/comentariosExtra'
 import { AvatarStack } from '../albums/common'
 import { MediaAdjunta } from '../post/comentarios'
+import { etiquetaEstado, fechaHoraLarga, ICONO_ESTADO, reaccionesAgrupadas, resumenMensaje } from './util'
 
 // Caché de posts compartidos (null = no disponible).
 const cachePosts = new Map<number, Promise<Post | null>>()
@@ -217,11 +219,18 @@ interface BurbujaProps {
   conPrev: boolean
   conNext: boolean
   isMobile: boolean
+  yoId: number
+  /** Participantes por id (para nombrar al autor de un mensaje citado). */
+  porId: Map<number, UsuarioResumen>
   onMenu: (m: Mensaje) => void
+  onReaccionar: (m: Mensaje, emoji: string) => void
+  /** Salta al mensaje citado. */
+  onIrA: (id: number) => void
 }
 
-export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, onMenu }: BurbujaProps) {
+export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, yoId, porId, onMenu, onReaccionar, onIrA }: BurbujaProps) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [detalle, setDetalle] = useState(false)
   const corto = '4px'
   const largo = '20px'
   const radio = mio
@@ -231,8 +240,13 @@ export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, on
     if (timer.current) clearTimeout(timer.current)
     timer.current = null
   }
-  const pressProps =
-    mio && isMobile
+  // Móvil: mantener apretado abre el menú. Escritorio: clic derecho o el botón ⋯ al pasar el mouse.
+  const pressProps = {
+    onContextMenu: (e: React.MouseEvent) => {
+      e.preventDefault()
+      onMenu(m)
+    },
+    ...(isMobile
       ? {
           onPointerDown: () => {
             cancelar()
@@ -241,30 +255,46 @@ export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, on
           onPointerUp: cancelar,
           onPointerLeave: cancelar,
           onPointerMove: cancelar,
-          onContextMenu: (e: React.MouseEvent) => {
-            e.preventDefault()
-            onMenu(m)
-          },
         }
-      : {}
+      : {}),
+  }
   const mostrarAvatar = grupal && !mio && !conNext
   const invitacion = albumDeInvitacion(m.texto)
   const { texto: textoLimpio, media } = decodificar(m.texto ?? '')
   const textoVisible = textoLimpio.replace(/\u200b/g, '')
   const esStory = m.story_id != null
   const vacio = !esStory && m.post_id === null && !textoVisible && !media && invitacion === null
+  const cita = m.respuesta_a ?? null
+  const reacciones = reaccionesAgrupadas(m, yoId)
+  const estado = mio ? (m.estado ?? null) : null
+  const pie = !conNext || detalle // el último de cada grupo muestra hora (y estado); tocar un mensaje muestra todo
+  const botonMenu = (
+    <span className="opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+      <IconButton icon="more_horiz" label="Opciones del mensaje" size={20} onClick={() => onMenu(m)} />
+    </span>
+  )
   return (
-    <div className={cn('group flex items-end gap-2', mio ? 'justify-end' : 'justify-start', conPrev ? 'mt-0.5' : 'mt-2')}>
+    <div id={`msg-${m.id}`} className={cn('group flex items-end gap-2 scroll-mt-20', mio ? 'justify-end' : 'justify-start', conPrev ? 'mt-0.5' : 'mt-2')}>
       {!mio && grupal && (
         <span className="w-7 shrink-0">{mostrarAvatar && emisor && <Avatar username={emisor.username} size={28} />}</span>
       )}
-      {mio && !isMobile && (
-        <span className="opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
-          <IconButton icon="more_horiz" label="Opciones del mensaje" size={20} onClick={() => onMenu(m)} />
-        </span>
-      )}
+      {mio && !isMobile && botonMenu}
       <div className={cn('flex max-w-[70%] flex-col', mio ? 'items-end' : 'items-start')}>
         {grupal && !mio && !conPrev && emisor && <span className="type-label-s mb-0.5 ml-3 text-on-surface-variant">{emisor.username}</span>}
+        {cita && (
+          <button
+            type="button"
+            onClick={() => onIrA(cita.id)}
+            aria-label="Ir al mensaje citado"
+            className={cn(
+              'mb-0.5 max-w-full rounded-lg border-l-4 px-3 py-1.5 text-left',
+              mio ? 'border-primary bg-primary-container/60 text-on-primary-container' : 'border-outline bg-surface-container text-on-surface-variant',
+            )}
+          >
+            <span className="type-label-s emphasized block truncate">{cita.emisor_id === yoId ? 'Vos' : (porId.get(cita.emisor_id)?.username ?? 'Mensaje')}</span>
+            <span className="type-body-s line-clamp-2 break-words">{resumenMensaje(cita.texto, cita.tiene_post === true, cita.tiene_story === true)}</span>
+          </button>
+        )}
         {esStory && textoVisible && (
           <span className="type-label-s mb-1 px-1 text-on-surface-variant">{mio ? 'Respondiste a su story' : 'Respondió a tu story'}</span>
         )}
@@ -283,7 +313,11 @@ export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, on
             Story no disponible
           </div>
         )}
-        {m.post_id !== null && <PostCard postId={m.post_id} mio={mio} />}
+        {m.post_id !== null && (
+          <div {...pressProps}>
+            <PostCard postId={m.post_id} mio={mio} />
+          </div>
+        )}
         {invitacion !== null && (
           <div {...pressProps}>
             <InvitacionAlbumCard albumId={invitacion} mio={mio} />
@@ -297,9 +331,19 @@ export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, on
         {textoVisible && invitacion === null && (
           <div
             {...pressProps}
+            role="button"
+            tabIndex={0}
+            aria-expanded={detalle}
+            onClick={() => setDetalle((d) => !d)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setDetalle((d) => !d)
+              }
+            }}
             style={{ borderRadius: radio }}
             className={cn(
-              'type-body-l px-4 py-2 break-words whitespace-pre-wrap select-text',
+              'type-body-l cursor-pointer px-4 py-2 break-words whitespace-pre-wrap select-text',
               m.post_id !== null && 'mt-0.5',
               mio ? 'bg-primary text-on-primary' : 'bg-surface-container-highest text-on-surface',
             )}
@@ -307,7 +351,41 @@ export function Burbuja({ m, mio, emisor, grupal, conPrev, conNext, isMobile, on
             {textoVisible}
           </div>
         )}
+        {reacciones.length > 0 && (
+          <div className={cn('relative z-10 -mt-2 flex flex-wrap gap-1 px-2', mio ? 'justify-end' : 'justify-start')}>
+            {reacciones.map((r) => (
+              <button
+                key={r.emoji}
+                type="button"
+                aria-label={`${r.emoji} ${r.n} ${r.n === 1 ? 'reacción' : 'reacciones'}${r.mia ? ', incluida la tuya' : ''}`}
+                aria-pressed={r.mia}
+                onClick={() => onReaccionar(m, r.emoji)}
+                className={cn(
+                  'state inline-flex h-6 items-center gap-0.5 rounded-full border px-1.5 type-label-m',
+                  r.mia ? 'border-primary bg-primary-container text-on-primary-container' : 'border-surface bg-surface-container-high text-on-surface',
+                )}
+              >
+                <span aria-hidden="true">{r.emoji}</span>
+                {r.n > 1 && <span>{r.n}</span>}
+              </button>
+            ))}
+          </div>
+        )}
+        {pie && (
+          <p className={cn('type-label-s mt-0.5 flex items-center gap-1 px-1 text-on-surface-variant', reacciones.length > 0 && 'mt-1')}>
+            {detalle && <span className="first-letter:uppercase">{fechaHoraLarga(m.fecha)}</span>}
+            {!detalle && <span>{horaCorta(m.fecha)}</span>}
+            {m.editado_en && <span>· Editado</span>}
+            {estado && (
+              <>
+                <Icon name={ICONO_ESTADO[estado]} size={14} className={cn(estado === 'leido' && 'text-primary')} />
+                <span className={cn(!detalle && 'sr-only')}>{etiquetaEstado(estado, grupal)}</span>
+              </>
+            )}
+          </p>
+        )}
       </div>
+      {!mio && !isMobile && botonMenu}
     </div>
   )
 }

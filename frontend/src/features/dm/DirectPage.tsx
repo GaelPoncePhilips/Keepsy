@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { Button } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
@@ -16,7 +16,7 @@ export function DirectPage() {
   const id = convId ? Number(convId) : null
   const nuevo = pathname === '/direct/nuevo'
   const tab = pathname === '/direct/solicitudes' ? 'solicitudes' : 'mensajes'
-  const actividad = () => setRefreshKey((k) => k + 1)
+  const actividad = useCallback(() => setRefreshKey((k) => k + 1), [])
   const irNuevo = () => navigate('/direct/nuevo')
 
   const chat = id !== null && Number.isFinite(id) ? <ChatPane key={id} convId={id} isMobile={isMobile} onActividad={actividad} /> : null

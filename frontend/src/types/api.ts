@@ -275,6 +275,25 @@ export interface Mensaje {
   story_url_imagen?: string | null
   story_usuario_id?: number | null
   fecha: ISODate
+  /** Mensaje al que responde. null si no responde a nadie o el citado se eliminó. */
+  respuesta_a?: RespuestaMensaje | null
+  /** Marca de "editado". */
+  editado_en?: ISODate | null
+  reacciones?: ReaccionMensaje[]
+  /** Solo en mis mensajes: enviado → recibido (abrieron la bandeja/chat) → leído. */
+  estado?: EstadoMensaje | null
+}
+export type EstadoMensaje = 'enviado' | 'recibido' | 'leido'
+export interface ReaccionMensaje {
+  usuario_id: number
+  emoji: string
+}
+export interface RespuestaMensaje {
+  id: number
+  emisor_id: number
+  texto: string | null
+  tiene_post?: boolean
+  tiene_story?: boolean
 }
 export type EstadoConversacion = 'solicitud' | 'aceptada'
 export interface Conversacion {
@@ -295,6 +314,8 @@ export interface CreateMensajeBody {
   post_id?: number | null
   /** Responder (con texto) o reenviar (sin texto) una story. */
   story_id?: number | null
+  /** Responder a un mensaje de la misma conversación. */
+  respuesta_a_id?: number | null
 }
 
 // ---------- Paginación

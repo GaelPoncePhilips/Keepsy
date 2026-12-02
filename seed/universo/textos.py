@@ -355,3 +355,199 @@ AD_ESTILO = {
     "taller mecánico": "old-school garage flyer, vintage car, wrench icons, hand-painted sign typography",
     "cosmética": "minimal skincare ad, glass serum bottle with water droplets, pastel pink, soft shadows",
 }
+
+# ---------------------------------------------------------------- contenido sin personas (posts y stories)
+# memes: (escena original, texto arriba, texto abajo) — formatos propios, no plantillas conocidas
+MEMES = [
+    ("a dog staring blankly at a laptop", "YO A LAS 9 AM", "LEYENDO EL MAIL DE \"URGENTE\""),
+    ("a cat sitting inside an empty cardboard box looking smug", "GASTÉ 40 LUCAS EN UNA CAMA PARA EL GATO", "EL GATO:"),
+    ("a man in a suit sweating while looking at two doors", "PAGAR LA TARJETA", "COMPRAR ENTRADAS PARA EL RECITAL"),
+    ("a pigeon wearing tiny sunglasses on a Buenos Aires sidewalk", "CUANDO SALE EL SOL EN JULIO", "Y TE CREÉS EN IBIZA"),
+    ("a thermos and mate gourd on a desk next to a crashed computer", "EL SERVIDOR SE CAYÓ", "EL MATE SIGUE EN PIE"),
+    ("a very tired raccoon lying face down on a couch", "LUNES", "OTRA VEZ"),
+    ("a bus packed with people at night in the rain", "\"LLEGO EN 5\"", "EL 5:"),
+    ("a grill with only one tiny sausage", "EL ASADO QUE PROMETISTE", "EL ASADO QUE HICISTE"),
+    ("a goat standing on top of a car", "YO EXPLICANDO", "ALGO QUE APRENDÍ AYER EN TIKTOK"),
+    ("a calendar with every day crossed out in red", "\"ESTE MES AHORRO\"", "DÍA 3:"),
+    ("a capybara relaxing in a hot spring with an orange on its head", "YO CUANDO CANCELAN EL PLAN", "QUE NO QUERÍA HACER"),
+    ("a mountain of dirty dishes in a tiny kitchen sink", "\"DESPUÉS LO LAVO\"", "DESPUÉS:"),
+    ("a duck wearing a little office tie at a desk", "HOME OFFICE", "EXPECTATIVA VS REALIDAD"),
+    ("a broken umbrella turned inside out on a windy street", "EL PRONÓSTICO: 10% DE LLUVIA", "YO:"),
+    ("a small dog holding a huge stick through a narrow door", "YO INTENTANDO", "ENTRAR AL 2027 CON TODOS MIS PROBLEMAS"),
+    ("an empty wallet with a single coin", "COBRÉ AYER", "HOY:"),
+    ("a seal smiling on a rock", "CUANDO EL PROFE DICE", "\"LA CLASE QUE VIENE NO HAY CLASE\""),
+    ("a phone screen with 99+ unread messages from a family group chat", "EL GRUPO DE LA FAMILIA", "A LAS 7 AM UN DOMINGO"),
+]
+TEXTO_POST = ["lunes otra vez", "mate y nada más", "hoy no", "buen finde", "sin filtro", "gracias por todo", "modo avión", "nueva etapa"]  # cortas: Ming deforma las frases largas en castellano
+# (prompt en inglés, captions)
+COMIDA = [("a stack of medialunas and a café con leche on a marble café table", ["desayuno de campeones ☕", "medialunas > todo"]),
+          ("a pizza from a classic Buenos Aires pizzeria, thick mozzarella, fainá on top", ["pizza de molde, religión", "muzza y fainá 🍕"]),
+          ("homemade empanadas fresh out of the oven on a tray", ["empanadas de la abuela", "salteñas vs tucumanas, debatan"]),
+          ("a choripán with chimichurri on a paper napkin at a street stand", ["choripán de cancha 🔥", "el mejor almuerzo"]),
+          ("a bowl of ice cream with dulce de leche granizado and chocolate", ["helado en invierno, sí", "kilo de helado para mí solo"]),
+          ("a plate of milanesa napolitana with fries", ["mila napo, lo que se merece un viernes", "ñam"]),
+          ("a tray of facturas: bolas de fraile, vigilantes, cañoncitos", ["facturas para el mate 🧉", "domingo de facturas"]),
+          ("an alfajor cut in half showing the dulce de leche filling", ["el alfajor perfecto existe", "ranking de alfajores en comentarios"]),
+          ("a homemade ñoquis plate with tuco on the 29th, money under the plate", ["ñoquis del 29 💸", "que no falte"]),
+          ("a messy brunch table with avocado toast, juice and coffee", ["brunch con las chicas", "sábado lento"])]
+LUGAR = [("the Obelisco on Avenida 9 de Julio at blue hour, traffic light trails", ["la ciudad de noche ✨", "BA 💙"]),
+         ("colorful houses of Caminito in La Boca on a sunny day", ["turistear en tu propia ciudad", "colores"]),
+         ("a quiet cobblestone street in San Telmo with old lamps after rain", ["después de la lluvia", "San Telmo siempre"]),
+         ("Perito Moreno glacier with turquoise water", ["no hay palabras", "El Calafate ❄️"]),
+         ("the hills of Quebrada de Humahuaca with colorful layers", ["los colores del norte", "Jujuy te amo"]),
+         ("a rambla in Mar del Plata with gray waves and seagulls", ["el mar en invierno", "la Feliz 🌊"]),
+         ("Lake Nahuel Huapi with snowy mountains, Bariloche", ["vista de hoy 🏔️", "sur"]),
+         ("vineyards in Mendoza with the Andes behind at sunset", ["Mendoza y su vino 🍷", "atardecer en la viña"]),
+         ("a sunset over the Río de la Plata from the Costanera", ["atardecer del río", "nada mejor que esto"]),
+         ("a typical Buenos Aires neighborhood corner with a jacaranda tree in bloom", ["temporada de jacarandás 💜", "mi barrio"]),
+         ("an old bar notable with wooden tables and checkered floor", ["bar notable", "un cortado y a pensar"]),
+         ("a window view of rainy city rooftops with a cup of tea on the sill", ["día de lluvia", "no salgo ni loco"])]
+MASCOTA = [("a golden retriever puppy sleeping on a couch", ["no me dejó levantarme", "mi bebé 🐶"]),
+           ("an orange cat stretched across a laptop keyboard", ["no puedo trabajar, tengo gato encima", "el jefe"]),
+           ("a mixed-breed street dog with a bandana sitting proudly", ["adoptado hace un año 💛", "adopten, no compren"]),
+           ("a black cat with yellow eyes peeking from a plant pot", ["me rompió la maceta y lo amo", "🖤"]),
+           ("a french bulldog wearing a tiny sweater on a winter walk", ["frío pero con estilo", "paseo de las 8"])]
+# objetos por interés (en inglés) para flat lays / fotos de producto
+OBJETOS = {"fotografía analógica": "a vintage 35mm film camera with rolls of film", "vinilos": "a stack of vinyl records and a turntable",
+           "lectura": "a pile of paperback books with a cup of tea and reading glasses", "café de especialidad": "a pour-over coffee setup with a scale and a bag of beans",
+           "videojuegos": "a game controller, headset and energy drink on a desk", "retrogaming": "old game cartridges and a retro console",
+           "plantas": "small potted succulents and cacti on a windowsill", "skincare": "skincare bottles and serums on a bathroom shelf",
+           "maquillaje": "makeup palettes and brushes on a vanity", "tatuajes": "tattoo machine, ink caps and flash sheets",
+           "rol de mesa": "colorful polyhedral dice on a fantasy map", "ajedrez": "a wooden chess board mid-game, close-up",
+           "programación": "a mechanical keyboard and a mate gourd next to a monitor with code", "running": "running shoes, a smartwatch and a race bib",
+           "ciclismo": "a road bike leaning against a café wall", "vino natural": "natural wine bottles with handwritten labels",
+           "cerveza artesanal": "craft beer cans with colorful labels", "ilustración": "ink pens, watercolors and a sketchbook",
+           "moda vintage": "a rack of vintage clothes and leather boots", "pastelería": "freshly baked cookies cooling on a rack",
+           "jardinería": "a basket of freshly picked tomatoes and herbs", "autos clásicos": "a chrome steering wheel and dashboard of a 1970s car"}
+
+# ---------------------------------------------------------------- apariencia v2 (pesos aprox. Argentina; todo en inglés para el prompt)
+# ascendencia: peso, pieles posibles (con pesos), colores de pelo posibles (con pesos), rasgo de la cara típico
+ASCENDENCIA = {
+    "Italian-Argentine": (30, {"fair": 4, "light beige": 5, "medium tan": 2}, {"dark brown": 5, "brown": 4, "black": 2, "light brown": 1}),
+    "Spanish-Argentine": (24, {"fair": 4, "light beige": 5, "medium tan": 2}, {"dark brown": 5, "brown": 4, "black": 2, "light brown": 1, "auburn": 0.3}),
+    "mestizo Argentine (criollo)": (22, {"light beige": 2, "medium tan": 5, "light brown": 4, "brown": 1}, {"black": 6, "dark brown": 4}),
+    "German or Central European-Argentine": (5, {"very fair": 3, "fair": 4}, {"blonde": 3, "light brown": 3, "brown": 2, "red": 0.6}),
+    "Lebanese or Syrian-Argentine": (3, {"light beige": 3, "medium tan": 4}, {"black": 5, "dark brown": 4}),
+    "Ashkenazi Jewish-Argentine": (3, {"fair": 4, "light beige": 3}, {"dark brown": 4, "brown": 3, "black": 1, "auburn": 0.6}),
+    "Irish or British-Argentine": (1.5, {"very fair": 4, "fair": 3}, {"red": 2, "light brown": 3, "blonde": 2, "brown": 2}),
+    "Paraguayan or Bolivian-Argentine": (6, {"medium tan": 3, "light brown": 5, "brown": 3}, {"black": 9, "dark brown": 2}),
+    "Peruvian-Argentine": (2, {"medium tan": 3, "light brown": 5, "brown": 2}, {"black": 9, "dark brown": 2}),
+    "Korean or Japanese-Argentine": (1, {"fair": 3, "light beige": 4}, {"black": 9, "dark brown": 2}),
+    "Afro-Argentine or Afro-Uruguayan": (0.5, {"brown": 4, "dark brown": 4}, {"black": 9}),
+    "Mapuche or Qom descent": (1, {"light brown": 4, "brown": 4}, {"black": 9}),
+}
+PIEL_TXT = {"very fair": "very fair skin", "fair": "fair skin", "light beige": "light beige skin", "medium tan": "medium tan skin",
+            "light brown": "light brown skin", "brown": "warm brown skin", "dark brown": "dark brown skin"}
+OJOS_V2 = {"brown": 45, "dark brown": 20, "hazel": 14, "green": 8, "light blue": 7, "gray": 3, "honey": 3}
+CARA = {"forma": ["oval face", "round face", "square jaw", "long narrow face", "heart-shaped face", "soft rounded jaw", "angular face", "wide cheekbones"],
+        "nariz": ["straight nose", "aquiline nose", "small upturned nose", "wide nose", "slightly crooked nose", "prominent Roman nose", "button nose", "long thin nose"],
+        "cejas": ["thick dark eyebrows", "thin arched eyebrows", "bushy eyebrows", "straight eyebrows", "light sparse eyebrows", "natural full eyebrows"],
+        "ojos": ["deep-set eyes", "almond-shaped eyes", "wide-set eyes", "hooded eyes", "large round eyes", "narrow eyes", "slightly droopy eyes"],
+        "boca": ["thin lips", "full lips", "wide mouth", "small mouth", "a slight overbite", "a gap in the front teeth"]}
+# largo/estilo de pelo por género (peso)
+PELO_M = {"short {c} hair": 20, "short {c} hair with a side part": 10, "{c} hair with a fade": 10, "messy medium-length {c} hair": 6, "curly short {c} hair": 7,
+          "buzz cut": 5, "receding {c} hairline": 6, "slicked back {c} hair": 4, "shoulder-length {c} hair": 3, "{c} hair in a small man bun": 2,
+          "balding with short sides": 4, "wavy {c} hair": 6, "{c} mullet": 1.5, "long {c} hair": 1.5}
+PELO_F = {"long straight {c} hair": 16, "long wavy {c} hair": 14, "shoulder-length {c} hair": 12, "{c} hair in a ponytail": 9, "{c} bob cut": 6,
+          "curly {c} hair": 7, "{c} hair in a messy bun": 7, "{c} hair with curtain bangs": 5, "short pixie {c} hair": 2, "{c} hair with blonde highlights": 7,
+          "{c} hair in a braid": 3, "long layered {c} hair": 6}
+PELO_RARO = {"pastel pink dyed hair": 0.5, "short bleached hair": 0.6, "dreadlocks": 0.3, "dyed copper-red hair": 0.8, "blue-tipped hair": 0.3}
+BARBA = {"": 58, "light stubble": 14, "short trimmed beard": 12, "full beard": 7, "goatee": 3, "mustache and stubble": 2, "thick mustache": 1.5, "patchy beard": 2.5}
+DISTINTIVO_V2 = {"": 40, "glasses with thin metal frames": 7, "thick-framed glasses": 5, "round glasses": 3, "freckles across the nose": 4,
+                 "a small mole on the cheek": 4, "dimples": 4, "laugh lines": 3, "a small nose stud": 2, "small stud earrings": 4,
+                 "a few visible tattoos on the forearm": 3, "a faint scar on the chin": 0.8, "slightly crooked teeth": 2, "braces": 1,
+                 "a wristwatch": 3, "a thin necklace": 3, "a septum ring": 0.5, "rosy cheeks": 3, "sun-tanned skin": 3}
+SOLO_F_DIST = {"small stud earrings", "a thin necklace", "rosy cheeks"}
+EXPRESION = ["gentle smile", "wide genuine smile", "neutral relaxed expression", "slight smirk", "laughing with eyes half closed", "thoughtful look",
+             "closed-mouth smile", "raised eyebrow", "shy smile", "serious but friendly look", "squinting in the sun", "mid-word, talking"]
+# ropa por edad aproximada (descripciones concretas: prenda + color, para variar)
+COLORES = ["navy", "black", "white", "cream", "olive green", "burgundy", "mustard yellow", "sky blue", "charcoal gray", "beige", "rust orange",
+           "forest green", "lavender", "red", "denim blue", "brown", "teal", "pale pink", "heather gray", "camel"]
+ARRIBA_M = ["t-shirt", "polo shirt", "button-up shirt", "flannel shirt", "hoodie", "crewneck sweater", "denim jacket", "bomber jacket",
+            "football jersey", "linen shirt", "puffer vest over a t-shirt", "knit cardigan", "blazer over a t-shirt", "track jacket", "work shirt"]
+ARRIBA_F = ["t-shirt", "blouse", "knit sweater", "crop top", "button-up shirt", "hoodie", "cardigan", "denim jacket", "leather jacket",
+            "sundress", "tank top", "turtleneck", "oversized shirt", "blazer", "floral dress", "sports top", "trench coat"]
+ABAJO = ["jeans", "black jeans", "chinos", "cargo pants", "shorts", "joggers", "wide-leg trousers", "dress pants", "leggings", "a midi skirt", "corduroy pants"]
+CALZADO = ["white sneakers", "running shoes", "leather boots", "loafers", "canvas sneakers", "sandals", "chunky sneakers", "dress shoes", "hiking boots", "Converse-style sneakers"]
+FONDO_PERFIL = ["a brick wall", "a leafy park", "a café interior", "a sunny balcony with plants", "a living room bookshelf", "a beach at sunset",
+                "a city street", "a plain wall", "a kitchen", "an office", "a mountain trail", "a car interior", "a plaza with trees", "a bar terrace at night",
+                "a garden", "a rooftop", "a train window", "a backyard with a grill", "a classroom", "a gym", "a stadium stand", "a library", "a riverside",
+                "a wooden cabin", "a market stall", "a concert crowd", "a snowy street"]
+LUZ = ["soft overcast light", "warm golden hour light", "harsh midday sun", "indoor lamp light", "window light", "flash photo at night", "cloudy daylight", "neon light at night"]
+
+# ---------------------------------------------------------------- álbumes de viaje (lugar base en inglés, título, acciones del grupo)
+VIAJES = [
+    ("a lakeside wooden pier at Lago Gutiérrez near Bariloche, snowy peaks and pine forest", "Bariloche 🏔️", ["sitting on the pier with their feet dangling", "jumping off the pier into the cold lake", "toasting with mate by the shore", "walking along the shore in a line"]),
+    ("a rustic rented cabin deck with a parrilla grill in the Córdoba hills (Sierras), dry grass and stone", "Sierras de Córdoba", ["grilling meat at the parrilla", "playing cards on the wooden deck table", "lying on the grass looking at the sky", "posing on the deck stairs"]),
+    ("a wide sandy beach in Mar de las Pampas with dunes and a beach umbrella, cloudy sky", "Mar de las Pampas 🌊", ["playing beach volleyball", "sitting under the umbrella eating sandwiches", "running toward the waves", "taking a group selfie with the sea behind"]),
+    ("the colorful Cerro de los Siete Colores in Purmamarca, Jujuy, with an adobe village", "Norte 2026", ["hiking up a dirt trail", "posing with ponchos at a craft market", "sitting on a rock looking at the view", "eating empanadas at a small adobe restaurant"]),
+    ("a winery courtyard in Mendoza with vineyard rows and the Andes behind", "Mendoza vinos 🍷", ["doing a wine tasting at a wooden barrel table", "biking between vineyard rows", "toasting with glasses of Malbec", "laughing at a long lunch table"]),
+    ("a mountain campsite by a turquoise river in El Chaltén with Mount Fitz Roy behind", "El Chaltén ⛺", ["setting up tents", "cooking on a camping stove", "hiking with big backpacks", "warming up around a small fire at dusk"]),
+    ("the boardwalk at Iguazú Falls with huge waterfalls and mist", "Cataratas 💦", ["getting soaked in the mist at the railing", "posing in rain ponchos", "walking along the metal walkway", "watching a coati near the path"]),
+    ("a quinta (country house) with a swimming pool and a big tree in the Buenos Aires province countryside", "Quinta de amigos", ["jumping into the pool", "playing truco at an outdoor table", "lying on inflatables in the pool", "doing an asado under the tree"]),
+    ("a cobblestone street in Colonia del Sacramento, Uruguay, with old houses and bougainvillea", "Colonia 🇺🇾", ["walking down the cobblestone street", "eating chivitos at a sidewalk table", "posing next to an old car", "watching the sunset by the river wall"]),
+    ("a snowy ski slope at Cerro Catedral with chairlifts", "Esquí 2026 ⛷️", ["posing with skis and goggles", "having a snowball fight", "riding the chairlift", "drinking hot chocolate at the mountain hut"]),
+    ("a small fishing town harbor in Puerto Madryn with colorful boats", "Madryn 🐋", ["looking at whales from a boat", "eating seafood at the pier", "walking along the coastal path", "taking photos of sea lions"]),
+    ("a music festival field at night with a big lit stage and crowd", "Festival 🎶", ["jumping in the crowd", "posing with glitter on their faces", "sitting on the grass between shows", "singing with arms around each other"]),
+]
+VISTAS = ["wide shot from a few meters away", "close-up group selfie taken by one of them at arm's length", "candid shot from behind and to the side",
+          "low-angle shot", "shot from slightly above", "photo taken by a stranger, everyone looking at the camera", "candid moment, nobody looking at the camera",
+          "medium shot from the left side", "photo through a window or doorway", "candid mid-laugh shot, slightly tilted"]
+VIAJES_TEEN = [
+    ("the snowy base of Cerro Catedral in Bariloche with a crowd of students in matching graduation-trip jackets", "Viaje de egresados ❄️", ["throwing snowballs", "posing in matching group jackets", "dancing at a disco with lights", "eating chocolate at a café on the main street"]),
+    ("a quinta (country house) with a swimming pool and a big tree in the Buenos Aires province countryside", "Cumple en la quinta 🎉", ["jumping into the pool", "dancing with a speaker", "eating pizza by the pool", "taking selfies on the grass"]),
+    ("a music festival field at night with a big lit stage and crowd", "Festival 🎶", ["jumping in the crowd", "posing with glitter on their faces", "sitting on the grass between shows", "singing with arms around each other"]),
+    ("a wide sandy beach in Pinamar with dunes and a beach umbrella, sunny sky", "Pinamar 🌊", ["playing beach volleyball", "lying on towels in the sun", "running toward the waves", "eating ice cream on the boardwalk"]),
+    ("a school courtyard in Buenos Aires with a mural, decorated for the last day of classes (UPD)", "Último día de clases 🎓", ["spraying each other with foam", "posing in school uniforms signed with markers", "hugging in a group", "sitting on the courtyard steps"]),
+]
+
+# ---------------------------------------------------------------- chats de adolescentes (tono de su edad, sin contenido adulto)
+DM_TEEN = {
+    "amigos": [
+        [("A", "che hiciste la tarea de {materia}"), ("B", "qué tarea"), ("A", "la de {materia} pa mañana"), ("B", "nooo me olvidé"), ("A", "pasame la tuya {risa}"), ("B", "ni la empecé"), ("A", "somos un desastre")],
+        [("A", "viste el partido"), ("B", "no me hables, un robo"), ("A", "el árbitro estaba ciego"), ("B", "mañana lo hablamos en el recreo")],
+        [("A", "te paso el link del juego"), ("B", "dale, pasalo"), ("A", "jugamos a las 9?"), ("B", "9 y media, ceno antes"), ("A", "ok no llegues tarde {risa}")],
+        [("A", "mirá este meme {risa}"), ("B", "JAJAJAJA"), ("A", "es literal el profe de {materia}"), ("B", "no puedo, lo guardo")],
+        [("A", "vas a la juntada del sábado?"), ("B", "si me dejan sí"), ("A", "decile a tu vieja que es en lo de {c}"), ("B", "le pregunto, te aviso")],
+        [("A", "pasame los apuntes de {materia} porfa"), ("B", "están en el drive"), ("A", "sos lo más"), ("B", "me debés una")],
+    ],
+    "mejores_amigos": [
+        [("A", "{b} NO SABÉS LO QUE PASÓ"), ("B", "contame"), ("A", "me saludó {c} en el pasillo"), ("B", "NOOO"), ("A", "me puse rojísimo"), ("B", "sos terrible {risa}")],
+        [("A", "estás?"), ("B", "sí qué pasó"), ("A", "tuve un día horrible"), ("B", "llamame"), ("A", "ya te llamo, gracias por existir")],
+        [("A", "mañana prueba de {materia}, ayudame"), ("B", "vení a casa a las 5"), ("A", "llevo mate"), ("B", "yo hago algo de comer"), ("A", "te amo")],
+        [("A", "me peleé con {c}"), ("B", "qué pasó"), ("A", "dijo algo de mí en el grupo"), ("B", "no le hagas caso, mañana lo vemos"), ("A", "gracias, sos mi persona favorita")],
+        [("A", "te mando mi playlist nueva"), ("B", "dale"), ("A", "es toda de {cancion}"), ("B", "es la única que escuchás {risa}")],
+    ],
+    "novios": [
+        [("A", "buen día ☀️"), ("B", "buen día!"), ("A", "nos vemos a la salida?"), ("B", "sí, te espero en la puerta"), ("A", "dale")],
+        [("A", "estás en el cole?"), ("B", "sí, último módulo"), ("A", "salgo y te llamo"), ("B", "ok, besito")],
+        [("A", "qué lindo ayer"), ("B", "sí, lo pasé genial"), ("A", "repetimos el finde?"), ("B", "si mi mamá me deja")],
+    ],
+    "crush": [
+        [("A", "hola, perdón, sos de {materia} con el profe de la mañana?"), ("B", "hola! sí, por qué?"), ("A", "nada, quería preguntarte algo de la tarea"), ("B", "dale, decime")],
+        [("A", "me gustó tu historia"), ("B", "gracias! la saqué ayer"), ("A", "dónde era?"), ("B", "en {lugar}")],
+    ],
+    "hermanos": [
+        [("A", "devolveme el cargador"), ("B", "cuál"), ("A", "el blanco, el que tenés en tu cuarto"), ("B", "ah ese, ya te lo llevo"), ("A", "hace una hora que lo pido")],
+        [("A", "mamá dice que bajes a cenar"), ("B", "ya voy"), ("A", "dijo hace 10 minutos"), ("B", "ya voy {risa}")],
+        [("A", "me prestás plata?"), ("B", "cuánto"), ("A", "500"), ("B", "para qué"), ("A", "para el kiosco"), ("B", "toma")],
+    ],
+    "padre": [
+        [("A", "Hijo/a, ¿a qué hora volvés?"), ("B", "a las 11 pa"), ("A", "Avisame cuando salgas"), ("B", "dale"), ("A", "Cuidate")],
+        [("A", "¿Cómo te fue en la prueba?"), ("B", "más o menos"), ("A", "¿Estudiaste?"), ("B", "un poco"), ("A", "El sábado estudiamos juntos")],
+        [("A", "Te dejé plata para el almuerzo"), ("B", "gracias pa"), ("A", "No te la gastes toda en el kiosco"), ("B", "no prometo nada")],
+    ],
+    "madre": [
+        [("A", "Hijo/a, avisame cuando llegues"), ("B", "llegué ma"), ("A", "¿Comiste algo?"), ("B", "sí"), ("A", "¿Qué comiste?"), ("B", "ma, comí")],
+        [("A", "¿Ya hiciste la tarea?"), ("B", "ahora la hago"), ("A", "Eso dijiste hace dos horas"), ("B", "ya voy {risa}")],
+        [("A", "Mañana hay reunión de padres, ¿hay algo que tenga que saber?"), ("B", "no"), ("A", "¿Seguro?"), ("B", "...seguro")],
+    ],
+}
+GRUPO_TEEN = [
+    ("x", "chicos alguien hizo la tarea de {materia}"), ("x", "no"), ("x", "yo la copié ayer {risa}"), ("x", "pasala"), ("x", "es del grupo anterior, no me acuerdo cuál es"),
+    ("x", "mañana hay prueba?"), ("x", "NO"), ("x", "sí, de {materia}"), ("x", "me quiero morir"), ("x", "estudiemos juntos en la plaza"), ("x", "dale a las 4"),
+    ("x", "mandé un sticker de perro"), ("x", "[sticker de perro llorando]"), ("x", "el finde juntada en lo de alguien?"), ("x", "en mi casa no, mi vieja me mata"),
+    ("x", "en la plaza entonces"), ("x", "llevo el parlante"), ("x", "yo llevo {comida}"), ("x", "ok buenísimo"), ("x", "avisen cuando lleguen"),
+]
+NOMBRES_GRUPO_TEEN = ["4to B 📚", "los del fondo", "egresados 2026 🎓", "fútbol del recreo ⚽", "las chicas 💅", "los pibes", "trabajo de {materia}", "quinta del sábado 🎉"]
+MATERIAS = ["matemática", "lengua", "historia", "biología", "inglés", "física", "geografía", "educación física", "química"]

@@ -1,6 +1,6 @@
 /** Álbumes compartidos y DMs (EXTRA). Mismas reglas que album_service.py y dm_service.py. */
 import type { Album, AlbumItem, Mensaje } from '../../types/api'
-import type { Db, DbAlbum } from '../db'
+import type { Db, DbAlbum, DbMensaje } from '../db'
 import { nextId, nowIso } from '../db'
 import { notificar } from '../notificar'
 import {
@@ -14,6 +14,7 @@ import {
   conversacionDTO,
   forbidden,
   hayBloqueo,
+  mensajeDTO,
   miembro,
   notFound,
   paginar,
@@ -237,6 +238,7 @@ function otros(db: Db, convId: number, yo: number): number[] {
 }
 
 function listar(db: Db, yo: number, estado: 'aceptada' | 'solicitud') {
+  for (const p of db.participantes) if (p.usuario_id === yo) p.ultima_entrega = nowIso() // abrió su bandeja: "recibido"
   return db.participantes
     .filter((p) => p.usuario_id === yo && p.estado === estado)
     .map((p) => {
@@ -284,16 +286,9 @@ route('POST', '/conversaciones', ({ db, yo, body }) => {
   return conversacionDTO(db, c.id, yo)
 })
 
-/** Mensaje con los datos de la story (miniatura y autor) resueltos; null si la story ya no existe. */
-function mensajeDTO(db: Db, m: Mensaje): Mensaje {
-  const sid = m.story_id ?? null
-  const st = sid === null ? undefined : db.stories.find((x) => x.id === sid)
-  return { ...m, story_id: st ? sid : null, story_url_imagen: st?.url_imagen ?? null, story_usuario_id: st?.usuario_id ?? null }
-}
-
 route('GET', '/conversaciones/{id}/mensajes', ({ db, yo, params, query }) => {
   const id = idParam(params, 'id')
-  participante(db, id, yo)
+  participante(db, id, yo).ultima_entrega = nowIso()
   const limit = query.has('limit') ? Number(query.get('limit')) : 30
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw badRequest('limit debe estar entre 1 y 50')
   const antes = query.get('antes_de')
@@ -301,7 +296,7 @@ route('GET', '/conversaciones/{id}/mensajes', ({ db, yo, params, query }) => {
     .filter((m) => m.conversacion_id === id && (antes === null || m.id < Number(antes)))
     .sort((a, b) => b.id - a.id)
     .slice(0, limit)
-    .map((m) => mensajeDTO(db, m))
+    .map((m) => mensajeDTO(db, m, yo))
   return res
 })
 
@@ -323,11 +318,23 @@ route('POST', '/conversaciones/{id}/mensajes', ({ db, yo, params, body }) => {
     const post = postOr404(db, postId)
     assertPuedeVer(db, yo, post.usuario_id)
   }
+  const respuestaId = typeof b.respuesta_a_id === 'number' ? b.respuesta_a_id : null
+  if (respuestaId !== null && !db.mensajes.some((x) => x.id === respuestaId && x.conversacion_id === id))
+    throw notFound('El mensaje al que respondés no existe')
   p.estado = 'aceptada'
-  const m: Mensaje = { id: nextId(db, 'mensajes'), conversacion_id: id, emisor_id: yo, texto, post_id: postId, story_id: storyId, fecha: nowIso() }
+  const m: DbMensaje = {
+    id: nextId(db, 'mensajes'),
+    conversacion_id: id,
+    emisor_id: yo,
+    texto,
+    post_id: postId,
+    story_id: storyId,
+    fecha: nowIso(),
+    respuesta_a_id: respuestaId,
+  }
   db.mensajes.push(m)
   p.ultima_lectura = m.fecha
-  return mensajeDTO(db, m)
+  return mensajeDTO(db, m, yo)
 })
 
 route('POST', '/conversaciones/{id}/aceptar', ({ db, yo, params }) => {
@@ -340,6 +347,42 @@ route('POST', '/conversaciones/{id}/leido', ({ db, yo, params }) => {
   const id = idParam(params, 'id')
   participante(db, id, yo).ultima_lectura = nowIso()
   return undefined
+})
+
+/** El mensaje, si soy parte de su conversación (404 si no). */
+function mensajeVisible(db: Db, yo: number, id: number): DbMensaje {
+  const m = db.mensajes.find((x) => x.id === id)
+  if (!m || !db.participantes.some((p) => p.conversacion_id === m.conversacion_id && p.usuario_id === yo))
+    throw notFound('Mensaje no encontrado')
+  return m
+}
+
+route('PATCH', '/mensajes/{id}', ({ db, yo, params, body }) => {
+  const m = mensajeVisible(db, yo, idParam(params, 'id'))
+  if (m.emisor_id !== yo) throw forbidden('Solo quien lo envió puede editarlo')
+  if (m.texto === null) throw badRequest('Este mensaje no tiene texto para editar')
+  const texto = reqStr(obj(body), 'texto', 1000).trim()
+  if (!texto) throw badRequest('El mensaje no puede quedar vacío')
+  if (texto !== m.texto) {
+    m.texto = texto
+    m.editado_en = nowIso()
+  }
+  return mensajeDTO(db, m, yo)
+})
+
+route('PUT', '/mensajes/{id}/reaccion', ({ db, yo, params, body }) => {
+  const m = mensajeVisible(db, yo, idParam(params, 'id'))
+  const emoji = reqStr(obj(body), 'emoji', 16).trim()
+  if (!emoji) throw badRequest('Elegí un emoji')
+  if (otros(db, m.conversacion_id, yo).some((o) => hayBloqueo(db, o, yo))) throw forbidden('No podés reaccionar en esta conversación')
+  m.reacciones = [...(m.reacciones ?? []).filter((r) => r.usuario_id !== yo), { usuario_id: yo, emoji }]
+  return mensajeDTO(db, m, yo)
+})
+
+route('DELETE', '/mensajes/{id}/reaccion', ({ db, yo, params }) => {
+  const m = mensajeVisible(db, yo, idParam(params, 'id'))
+  m.reacciones = (m.reacciones ?? []).filter((r) => r.usuario_id !== yo)
+  return mensajeDTO(db, m, yo)
 })
 
 route('DELETE', '/mensajes/{id}', ({ db, yo, params }) => {

@@ -106,11 +106,17 @@ export interface DbConversacion {
   nombre: string | null
   fecha: ISODate
 }
+/** Mensaje guardado: además de lo que ve la API, a quién responde (id). */
+export interface DbMensaje extends Mensaje {
+  respuesta_a_id?: number | null
+}
 export interface DbParticipante {
   conversacion_id: number
   usuario_id: number
   estado: EstadoConversacion
   ultima_lectura: ISODate | null
+  /** Última vez que abrió la bandeja o el chat ("recibido"). */
+  ultima_entrega?: ISODate | null
   oculta: boolean
 }
 /** TEMPORAL (hueco 1) */
@@ -152,7 +158,7 @@ export interface Db {
   items: AlbumItem[]
   conversaciones: DbConversacion[]
   participantes: DbParticipante[]
-  mensajes: Mensaje[]
+  mensajes: DbMensaje[]
   notificaciones: DbNotificacion[]
   reposts: DbRepost[]
   seq: Record<string, number>

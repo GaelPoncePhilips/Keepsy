@@ -30,7 +30,7 @@ CLIENT = uuid.uuid4().hex
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--server", default="http://127.0.0.1:8188")
-ap.add_argument("--solo", default="perfiles,posts,stories,publicidades,reels")
+ap.add_argument("--solo", default="bases,perfiles,posts,stories,publicidades,albumes,reels")
 ap.add_argument("--limite", type=int, default=0)
 ap.add_argument("--sin-video", action="store_true")
 args = ap.parse_args()
@@ -87,11 +87,36 @@ def ejecutar(wf: dict, destino: Path, ext_validas: tuple[str, ...]):
     raise RuntimeError("el workflow no devolvió ningún archivo " + "/".join(ext_validas))
 
 
-def imagen(id_: str, prompt: str, neg: str, w: int, h: int, sufijo=""):
+def qwen_wf(prompt: str, refs: list[str], w: int, h: int, seed: int) -> dict:
+    """Qwen-Image-2.1 edit (config de la plantilla oficial: 25 pasos, cfg 1, euler/simple, sin prompt enhancer). refs = ids en output/."""
+    wf = {
+        "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "Image/qwen_image_2.1_int8_convrot.safetensors", "weight_dtype": "default"}},
+        "2": {"class_type": "QwenImage21Cache", "inputs": {"model": ["1", 0], "device": "auto", "dtype": "default"}},
+        "3": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen3vl_8b_int8_convrot.safetensors", "type": "qwen_image", "device": "default"}},
+        "4": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_2.1_vae_bf16.safetensors"}},
+        "5": {"class_type": "TextEncodeQwenImage21", "inputs": {"clip": ["3", 0], "vae": ["4", 0], "prompt": prompt, "negative_prompt": "", "resolution": 1024}},
+        "6": {"class_type": "EmptyLatentImage", "inputs": {"width": w, "height": h, "batch_size": 1}},
+        "7": {"class_type": "KSampler", "inputs": {"model": ["2", 0], "positive": ["5", 0], "negative": ["5", 1], "latent_image": ["6", 0], "seed": seed,
+                                                  "steps": 25, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
+        "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["4", 0]}},
+        "9": {"class_type": "SaveImage", "inputs": {"images": ["8", 0], "filename_prefix": "keepsy"}},
+    }
+    for n, r in enumerate(refs, 1):
+        wf[f"r{n}"] = {"class_type": "LoadImage", "inputs": {"image": subir_imagen(OUT / f"{r}.png")}}
+        wf["5"]["inputs"][f"images.image_{n}"] = [f"r{n}", 0]
+    return wf
+
+
+def imagen(id_: str, prompt: str, w: int, h: int, refs=(), sufijo=""):
     dst = OUT / f"{id_}{sufijo}.png"
     if dst.exists():
         return dst
-    ejecutar(rellenar(MING, dict(PROMPT=prompt, NEGATIVE=neg, WIDTH=w, HEIGHT=h, SEED=random.randint(1, 2**31))), dst, (".png", ".jpg", ".webp"))
+    faltan = [r for r in refs if not (OUT / f"{r}.png").exists()]
+    if faltan:
+        raise RuntimeError(f"faltan referencias {faltan}")
+    seed = random.randint(1, 2**31)
+    wf = qwen_wf(prompt, list(refs), w, h, seed) if refs else rellenar(MING, dict(PROMPT=prompt, NEGATIVE="", WIDTH=w, HEIGHT=h, SEED=seed))
+    ejecutar(wf, dst, (".png", ".jpg", ".webp"))
     return dst
 
 
@@ -104,15 +129,16 @@ def video(item: dict, portada: Path):
         raise RuntimeError("falta workflows/ltx_i2v.json")
     frames = item["duracion_seg"] * item["fps"] + 1  # LTX quiere 8n+1
     frames -= (frames - 1) % 8
-    ejecutar(rellenar(wf, dict(PROMPT=item["prompt_video"], NEGATIVE=item["negative"], WIDTH=item["width"], HEIGHT=item["height"],
+    ejecutar(rellenar(wf, dict(PROMPT=item["prompt_video"], NEGATIVE=item["negative"], WIDTH=item["width"], HEIGHT=item["height"], HALFW=item["width"] // 2, HALFH=item["height"] // 2,
                                SEED=random.randint(1, 2**31), FRAMES=frames, FPS=item["fps"], IMAGE=subir_imagen(portada))), dst, (".mp4", ".webm", ".mov"))
 
 
 MING, LTX, MINIMAX = plantilla("ming_t2i"), plantilla("ltx_i2v"), plantilla("minimax_i2v")
 if not MING:
-    raise SystemExit("Falta workflows/ming_t2i.json (ver README: exportá el workflow y pasalo por preparar_workflow.py)")
+    raise SystemExit("Falta workflows/ming_t2i.json")
 OUT.mkdir(exist_ok=True)
 M = json.loads(MANIFEST.read_text(encoding="utf-8"))
+# orden: bases primero (son referencia de todo lo demás)
 cola = [(cat, it) for cat in args.solo.split(",") for it in M[cat]]
 if args.limite:
     cola = cola[:args.limite]
@@ -120,15 +146,18 @@ errores = 0
 t0 = time.time()
 for i, (cat, it) in enumerate(cola, 1):
     try:
-        if "prompt_video" in it:  # reel (persona o publicidad)
-            portada = imagen(it["id"], it["prompt_portada"], it["negative"], it["width"], it["height"])
+        if cat == "albumes":
+            for foto in it["fotos"]:
+                imagen(foto["id"], foto["prompt"], foto["width"], foto["height"], foto["refs"])
+        elif "prompt_video" in it:  # reel (persona o publicidad)
+            portada = imagen(it["id"], it["prompt_portada"], it["width"], it["height"], it.get("refs", []))
             video(it, portada)
         else:
-            imagen(it["id"], it["prompt"], it["negative"], it["width"], it["height"])
+            imagen(it["id"], it["prompt"], it["width"], it["height"], it.get("refs", []))
             for n, extra in enumerate(it.get("prompts_extra", []), 1):
-                imagen(it["id"], extra, it["negative"], it["width"], it["height"], f"_{n}")
+                imagen(it["id"], extra, it["width"], it["height"], it.get("refs_extra", []), f"_{n}")
         eta = (time.time() - t0) / i * (len(cola) - i) / 60
-        print(f"[{i}/{len(cola)}] {cat} {it['id']} @{it['usuario']} ✓  (~{eta:.0f} min restantes)", flush=True)
+        print(f"[{i}/{len(cola)}] {cat} {it['id']} @{it.get('usuario') or it.get('creador') or '-'} ✓  (~{eta:.0f} min restantes)", flush=True)
     except Exception as e:  # sigue con el resto; al re-ejecutar reintenta lo que falta
         errores += 1
         print(f"[{i}/{len(cola)}] {cat} {it['id']} ✗ {e}", flush=True)

@@ -310,3 +310,82 @@ def test_menciones_en_comentario(usuarios):
     ana.patch(f"/usuarios/{ana.id}", {"es_privada": True})
     beto.post(f"/posts/{pid}/comentarios", {"texto": "@dani"})
     assert dani.get("/notificaciones").json() == []
+
+
+def test_dm_responder_reaccionar_editar_y_estado(usuarios):
+    ana, beto, caro, dani = usuarios
+    beto.seguir(ana)
+    cid = ana.post("/conversaciones", {"participantes": [beto.id]}).json()["id"]
+    url = f"/conversaciones/{cid}/mensajes"
+    m1 = ana.post(url, {"texto": "hola"}).json()
+    # recién enviado: nadie lo abrió
+    assert m1["estado"] == "enviado" and m1["respuesta_a"] is None and m1["reacciones"] == []
+    assert ana.get(url).json()[0]["estado"] == "enviado"
+    # beto abre su bandeja → recibido; lo lee → leído (y solo se informa en mis propios mensajes)
+    beto.get("/conversaciones")
+    assert ana.get(url).json()[0]["estado"] == "recibido"
+    assert beto.get(url).json()[0]["estado"] is None
+    beto.post(f"/conversaciones/{cid}/leido")
+    assert ana.get(url).json()[0]["estado"] == "leido"
+    assert ana.get("/conversaciones").json()[0]["ultimo_mensaje"]["estado"] == "leido"
+    # un mensaje posterior vuelve a empezar en enviado
+    m2 = ana.post(url, {"texto": "¿venís?"}).json()
+    assert m2["estado"] == "enviado"
+
+    # responder: queda la cita; no se puede citar un mensaje de otra conversación ni inexistente
+    r = beto.post(url, {"texto": "sí!", "respuesta_a_id": m1["id"]}).json()
+    assert r["respuesta_a"]["id"] == m1["id"] and r["respuesta_a"]["texto"] == "hola" and r["respuesta_a"]["emisor_id"] == ana.id
+    cid2 = ana.post("/conversaciones", {"participantes": [caro.id]}).json()["id"]
+    otro = ana.post(f"/conversaciones/{cid2}/mensajes", {"texto": "x"}).json()
+    assert beto.post(url, {"texto": "?", "respuesta_a_id": otro["id"]}).status_code == 404
+    assert beto.post(url, {"texto": "?", "respuesta_a_id": 99999}).status_code == 404
+
+    # reaccionar: una por persona; reaccionar otra vez la cambia; se puede quitar
+    con = beto.put(f"/mensajes/{m1['id']}/reaccion", {"emoji": "❤️"}).json()
+    assert con["reacciones"] == [{"usuario_id": beto.id, "emoji": "❤️"}]
+    ana.put(f"/mensajes/{m1['id']}/reaccion", {"emoji": "😂"})
+    con = beto.put(f"/mensajes/{m1['id']}/reaccion", {"emoji": "👍"}).json()
+    assert sorted((x["usuario_id"], x["emoji"]) for x in con["reacciones"]) == sorted([(beto.id, "👍"), (ana.id, "😂")])
+    assert [x["reacciones"] for x in beto.get(url).json() if x["id"] == m1["id"]][0] == con["reacciones"]
+    assert beto.put(f"/mensajes/{m1['id']}/reaccion", {"emoji": "  "}).status_code == 400
+    assert beto.put(f"/mensajes/{m1['id']}/reaccion", {"emoji": ""}).status_code == 422
+    assert caro.put(f"/mensajes/{m1['id']}/reaccion", {"emoji": "👍"}).status_code == 404  # no es de la conversación
+    assert beto.delete(f"/mensajes/{m1['id']}/reaccion").json()["reacciones"] == [{"usuario_id": ana.id, "emoji": "😂"}]
+
+    # editar: solo el autor, solo texto, queda marcado
+    assert beto.patch(f"/mensajes/{m1['id']}", {"texto": "chau"}).status_code == 403
+    assert ana.patch(f"/mensajes/{m1['id']}", {"texto": ""}).status_code == 422
+    assert ana.patch(f"/mensajes/{m1['id']}", {"texto": "   "}).status_code == 400
+    assert dani.patch(f"/mensajes/{m1['id']}", {"texto": "x"}).status_code == 404
+    e = ana.patch(f"/mensajes/{m1['id']}", {"texto": "hola a todos"}).json()
+    assert e["texto"] == "hola a todos" and e["editado_en"] is not None
+    assert ana.patch(f"/mensajes/{m1['id']}", {"texto": "hola a todos"}).json()["editado_en"] == e["editado_en"]  # sin cambios
+    assert r["editado_en"] is None
+    # un post sin texto no se edita
+    publi = caro.publicar("mirá")
+    sp = ana.post(f"/conversaciones/{cid2}/mensajes", {"post_id": publi}).json()
+    assert ana.patch(f"/mensajes/{sp['id']}", {"texto": "x"}).status_code == 400
+
+    # borrar el citado: la respuesta sigue, sin cita; las reacciones se van con el mensaje
+    assert ana.delete(f"/mensajes/{m1['id']}").status_code == 204
+    assert [x for x in beto.get(url).json() if x["id"] == r["id"]][0]["respuesta_a"] is None
+    # con bloqueo no se reacciona
+    beto.post(f"/usuarios/{ana.id}/bloqueo")
+    assert ana.put(f"/mensajes/{m2['id']}/reaccion", {"emoji": "👍"}).status_code == 403
+
+
+def test_dm_estado_en_grupo(usuarios):
+    ana, beto, caro, _ = usuarios
+    beto.seguir(ana)
+    caro.seguir(ana)
+    cid = ana.post("/conversaciones", {"participantes": [beto.id, caro.id], "nombre": "G"}).json()["id"]
+    ana.post(f"/conversaciones/{cid}/mensajes", {"texto": "hola grupo"})
+    url = f"/conversaciones/{cid}/mensajes"
+    beto.get(url)
+    assert ana.get(url).json()[0]["estado"] == "enviado"  # falta caro
+    caro.get("/conversaciones")
+    assert ana.get(url).json()[0]["estado"] == "recibido"
+    beto.post(f"/conversaciones/{cid}/leido")
+    assert ana.get(url).json()[0]["estado"] == "recibido"  # falta caro
+    caro.post(f"/conversaciones/{cid}/leido")
+    assert ana.get(url).json()[0]["estado"] == "leido"

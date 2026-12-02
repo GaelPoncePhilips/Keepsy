@@ -24,7 +24,16 @@ export const aceptarConversacion = (id: number) => api.post<Conversacion>(`/conv
 /** POST /conversaciones/{id}/leido → 204 */
 export const marcarLeido = (id: number) => api.post<void>(`/conversaciones/${id}/leido`)
 
-/** DELETE /mensajes/{id} → 204. Anular envío (solo emisor) */
+/** PATCH /mensajes/{id} — body {texto} → Mensaje con `editado_en`. Solo el autor y solo mensajes de texto. */
+export const editarMensaje = (id: number, texto: string) => api.patch<Mensaje>(`/mensajes/${id}`, { texto })
+
+/** PUT /mensajes/{id}/reaccion — body {emoji} → Mensaje. Una reacción por persona: reaccionar otra vez la cambia. */
+export const reaccionar = (id: number, emoji: string) => api.put<Mensaje>(`/mensajes/${id}/reaccion`, { emoji })
+
+/** DELETE /mensajes/{id}/reaccion → Mensaje sin mi reacción */
+export const quitarReaccion = (id: number) => api.del<Mensaje>(`/mensajes/${id}/reaccion`)
+
+/** DELETE /mensajes/{id} → 204. Eliminar para todos (solo emisor) */
 export const anularMensaje = (id: number) => api.del(`/mensajes/${id}`)
 
 /** DELETE /conversaciones/{id} → 204. Salir / ocultar */

@@ -211,6 +211,7 @@ CREATE TABLE conversacion_participante (
     ultima_lectura  TIMESTAMP,
     fecha_ingreso   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     oculta_hasta    INT,                                   -- mensajes con id <= este no se ven (chat eliminado)
+    ultima_entrega  TIMESTAMP,                             -- última vez que abrió bandeja/chat ("recibido"); ultima_lectura = "leído"
     PRIMARY KEY (conversacion_id, usuario_id)
 );
 CREATE INDEX idx_conv_participante_usuario ON conversacion_participante (usuario_id, estado);
@@ -222,10 +223,20 @@ CREATE TABLE Mensaje (
     texto           VARCHAR(1000),
     post_id         INT REFERENCES Post(id) ON DELETE SET NULL,   -- post compartido
     story_id        INT REFERENCES Story(id) ON DELETE SET NULL,  -- respuesta (con texto) o story reenviada
-    fecha           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    fecha           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    respuesta_a_id  INT REFERENCES Mensaje(id) ON DELETE SET NULL,  -- mensaje al que responde
+    editado_en      TIMESTAMP
     -- texto, post_id o story_id: lo valida la API (un CHECK chocaría con ON DELETE SET NULL)
 );
 CREATE INDEX idx_mensaje_conv_fecha ON Mensaje (conversacion_id, id DESC);
+
+CREATE TABLE mensaje_reaccion (
+    mensaje_id INT NOT NULL REFERENCES Mensaje(id) ON DELETE CASCADE,
+    usuario_id INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
+    emoji      VARCHAR(16) NOT NULL,
+    fecha      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (mensaje_id, usuario_id)  -- una reacción por persona; reaccionar de nuevo la cambia
+);
 
 -- ---------------------------------------------------------------------
 -- EXTRA: búsqueda, notificaciones y refresh tokens

@@ -114,6 +114,25 @@ WHERE NOT EXISTS (SELECT 1 FROM story WHERE url_imagen={q(url)});""")
     for u in it.get("vistas", []):
         sql.append(f"INSERT INTO vistas_story (usuario_id, story_id) SELECT {UID.format(q(u))}, (SELECT id FROM story WHERE url_imagen={q(url)}) WHERE {UID.format(q(u))} IS NOT NULL ON CONFLICT DO NOTHING;")
     listos["stories"] += 1
+listos["albumes"] = 0
+for al in M.get("albumes", []):
+    fotos = [f for f in al["fotos"] if (OUT / f"{f['id']}.png").exists()]
+    if not fotos:
+        continue
+    creado = AHORA - timedelta(days=al["dias_atras"])
+    urls = [publicar(f["usuario"], OUT / f"{f['id']}.png", f"seed_{f['id']}.png") for f in fotos]
+    A = f"(SELECT id FROM album WHERE portada_url={q(urls[0])})"
+    sql.append(f"""INSERT INTO album (creador_id, titulo, descripcion, portada_url, fecha_creacion)
+SELECT {UID.format(q(al['creador']))}, {q(al['titulo'][:60])}, {q(al['descripcion'][:255])}, {q(urls[0])}, {q(creado.strftime('%Y-%m-%d %H:%M:%S'))}
+WHERE NOT EXISTS (SELECT 1 FROM album WHERE portada_url={q(urls[0])});""")
+    for u in al["miembros"]:
+        rol = "admin" if u == al["creador"] else "miembro"
+        sql.append(f"INSERT INTO album_miembro (album_id, usuario_id, rol, estado, fecha) SELECT {A}, {UID.format(q(u))}, {q(rol)}, 'aceptado', {q(creado.strftime('%Y-%m-%d %H:%M:%S'))} ON CONFLICT DO NOTHING;")
+    for n, (f, url) in enumerate(zip(fotos, urls)):
+        sql.append(f"""INSERT INTO album_item (album_id, usuario_id, url_imagen, descripcion, fecha)
+SELECT {A}, {UID.format(q(f['usuario']))}, {q(url)}, {q(f.get('descripcion'))}, {q((creado + timedelta(hours=n * 3)).strftime('%Y-%m-%d %H:%M:%S'))}
+WHERE NOT EXISTS (SELECT 1 FROM album_item WHERE url_imagen={q(url)});""")
+    listos["albumes"] += 1
 sql.append("COMMIT;")
 (AQUI / "subir.sql").write_text("\n".join(sql), encoding="utf-8")
 print("Listos para subir:", listos, "→ subir.sql")

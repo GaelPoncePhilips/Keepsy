@@ -22,6 +22,7 @@ class ConversacionParticipante(Base):
     estado = Column(String(10), nullable=False, server_default="aceptada")  # 'solicitud' | 'aceptada'
     ultima_lectura = Column(DateTime)
     oculta_hasta = Column(Integer)  # mensajes con id <= este no se ven (chat eliminado)
+    ultima_entrega = Column(DateTime)  # abrió bandeja/chat: "recibido" (ultima_lectura = "leído")
     fecha_ingreso = Column(DateTime, nullable=False, server_default=func.now())
 
 
@@ -34,4 +35,15 @@ class Mensaje(Base):
     texto = Column(String(1000))
     post_id = Column(Integer, ForeignKey("post.id", ondelete="SET NULL"))
     story_id = Column(Integer, ForeignKey("story.id", ondelete="SET NULL"))  # respuesta o story reenviada
+    fecha = Column(DateTime, nullable=False, server_default=func.now())
+    respuesta_a_id = Column(Integer, ForeignKey("mensaje.id", ondelete="SET NULL"))
+    editado_en = Column(DateTime)
+
+
+class MensajeReaccion(Base):
+    __tablename__ = "mensaje_reaccion"
+
+    mensaje_id = Column(Integer, ForeignKey("mensaje.id", ondelete="CASCADE"), primary_key=True)
+    usuario_id = Column(Integer, ForeignKey("usuario.id", ondelete="CASCADE"), primary_key=True)
+    emoji = Column(String(16), nullable=False)
     fecha = Column(DateTime, nullable=False, server_default=func.now())

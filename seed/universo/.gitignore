@@ -1,3 +1,6 @@
 comfy/output/
+comfy/output_viejo/
 comfy/stage/
 comfy/subir.sql
+__pycache__/
+*.pyc

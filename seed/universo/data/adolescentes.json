@@ -1,0 +1,5922 @@
+[
+ {
+  "id": 1000,
+  "nombre": "Camila",
+  "apellido": "Nakamura",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-01-08",
+  "ciudad": "Madrid",
+  "intereses": [
+   "skincare",
+   "trap argentino",
+   "gatos"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "camila_11",
+  "email": "camila_11@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🎨🎨 | skincare",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "re",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1001,
+  "nombre": "Octavio",
+  "apellido": "Goldberg",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-11-12",
+  "ciudad": "Lanús",
+  "intereses": [
+   "cumbia",
+   "lectura",
+   "maquillaje"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante",
+  "username": "octavio994",
+  "email": "octavio994@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "bro",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1002,
+  "nombre": "Lucía",
+  "apellido": "Ivanov",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-02-12",
+  "ciudad": "Caballito, CABA",
+  "intereses": [
+   "perros",
+   "ilustración",
+   "maquillaje"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xluciax",
+  "email": "xluciax@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "re",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1003,
+  "nombre": "Joaquín",
+  "apellido": "Muñoz",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-02-07",
+  "ciudad": "Lanús",
+  "intereses": [
+   "cumbia",
+   "teatro",
+   "videojuegos"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "joaquinmun",
+  "email": "joaquinmun@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "cumbia · teatro · videojuegos",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "posta",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1004,
+  "nombre": "Lucía",
+  "apellido": "Luna",
+  "genero": "f",
+  "edad": 13,
+  "fecha_nacimiento": "2013-05-27",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "Minecraft",
+   "gatos",
+   "pádel"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "lucia_13",
+  "email": "lucia_13@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🖤 · Vicente López",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "posta",
+    "literal",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1005,
+  "nombre": "Osvaldo",
+  "apellido": "Martini",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-04-01",
+  "ciudad": "San Isidro",
+  "intereses": [
+   "teatro",
+   "ilustración",
+   "podcasts"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante",
+  "username": "osvaldo404",
+  "email": "osvaldo404@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "📷 18 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "ni idea",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1006,
+  "nombre": "Mariano",
+  "apellido": "Pereyra",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-05-08",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "videojuegos",
+   "podcasts",
+   "lectura"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "pereyra.mariano",
+  "email": "pereyra.mariano@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Bariloche 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "dale",
+    "mal",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1007,
+  "nombre": "Bianca",
+  "apellido": "Barbieri",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-09-06",
+  "ciudad": "Madrid",
+  "intereses": [
+   "anime",
+   "k-pop",
+   "perros"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xbiancax",
+  "email": "xbiancax@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🌙 · Rosario",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "posta",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1008,
+  "nombre": "Carolina",
+  "apellido": "Ortiz",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-09-22",
+  "ciudad": "San Isidro",
+  "intereses": [
+   "trap argentino",
+   "videojuegos",
+   "pádel"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "carolinaortiz",
+  "email": "carolinaortiz@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "📷 15 años y contando",
+  "estilo": {
+   "emojis": false,
+   "minusculas": false,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "re",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1009,
+  "nombre": "Maximiliano",
+  "apellido": "Gallo",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-03-22",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "teatro",
+   "podcasts",
+   "maquillaje"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "maximiliano396",
+  "email": "maximiliano396@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "teatro · podcasts · maquillaje",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "tipo",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1010,
+  "nombre": "Alberto",
+  "apellido": "Leone",
+  "genero": "m",
+  "edad": 14,
+  "fecha_nacimiento": "2012-08-15",
+  "ciudad": "Córdoba",
+  "intereses": [
+   "gatos",
+   "perros",
+   "memes"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "albertoleone",
+  "email": "albertoleone@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🖤🖤 | gatos",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "dale",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1011,
+  "nombre": "Gabriela",
+  "apellido": "Esposito",
+  "genero": "f",
+  "edad": 19,
+  "fecha_nacimiento": "2007-04-02",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "teatro",
+   "fotografía analógica",
+   "thrifting"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "esposito.gabriela",
+  "email": "esposito.gabriela@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fan de teatro hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "boludo",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1012,
+  "nombre": "Maximiliano",
+  "apellido": "Leone",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-06-07",
+  "ciudad": "Miami",
+  "intereses": [
+   "anime",
+   "perros",
+   "Minecraft"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante",
+  "username": "xmaximilianox",
+  "email": "xmaximilianox@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "boludo",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1013,
+  "nombre": "Nicolás",
+  "apellido": "Kim",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-12-05",
+  "ciudad": "Córdoba",
+  "intereses": [
+   "thrifting",
+   "teatro",
+   "rock nacional"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante",
+  "username": "itsnicolas",
+  "email": "itsnicolas@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "Córdoba 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "nada",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1014,
+  "nombre": "Tomás",
+  "apellido": "Colombo",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-10-11",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "lectura",
+   "fotografía analógica",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xtomasx",
+  "email": "xtomasx@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "lectura · fotografía analógica · básquet",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "mal",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1015,
+  "nombre": "Silvia",
+  "apellido": "Saab",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-02-17",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "anime",
+   "esports",
+   "pádel"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "silvia_11",
+  "email": "silvia_11@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "anime · esports · pádel",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "ni idea",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1016,
+  "nombre": "Tobías",
+  "apellido": "Rossi",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-09-02",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "skincare",
+   "tenis",
+   "Fórmula 1"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "rossi.tobias",
+  "email": "rossi.tobias@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Recoleta 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "posta",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1017,
+  "nombre": "Mía",
+  "apellido": "Montenegro",
+  "genero": "f",
+  "edad": 14,
+  "fecha_nacimiento": "2012-05-19",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "perros",
+   "skate",
+   "Fórmula 1"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "miamontenegro",
+  "email": "miamontenegro@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '30 ✨",
+  "estilo": {
+   "emojis": false,
+   "minusculas": false,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "bueno",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1018,
+  "nombre": "Jorge",
+  "apellido": "Gentile",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-03-18",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "cumbia",
+   "maquillaje",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante",
+  "username": "xjorgex",
+  "email": "xjorgex@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "cumbia · maquillaje · running",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "dale",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1019,
+  "nombre": "Felipe",
+  "apellido": "Santos",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-08-12",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "memes",
+   "Fórmula 1",
+   "podcasts"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "felipe.santos",
+  "email": "felipe.santos@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "bio en construcción 🚧",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "obvio",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1020,
+  "nombre": "Abril",
+  "apellido": "Kim",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-08-19",
+  "ciudad": "Miami",
+  "intereses": [
+   "videojuegos",
+   "thrifting",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "kim.abril",
+  "email": "kim.abril@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "fan de videojuegos hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "ni idea",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1021,
+  "nombre": "Octavio",
+  "apellido": "Caruso",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-05-27",
+  "ciudad": "Caballito, CABA",
+  "intereses": [
+   "pádel",
+   "moda vintage",
+   "k-pop"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "octavio766",
+  "email": "octavio766@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '27 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "posta",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1022,
+  "nombre": "Nicolás",
+  "apellido": "Herrera",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-11-27",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "anime",
+   "gatos",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "nicolasherrera",
+  "email": "nicolasherrera@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "anime y gatos 🧉",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "dale",
+    "bueno",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1023,
+  "nombre": "Esteban",
+  "apellido": "Herrera",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-04-24",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "Minecraft",
+   "k-pop",
+   "esports"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "herrera.esteban",
+  "email": "herrera.esteban@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '29 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "bueno",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1024,
+  "nombre": "Vera",
+  "apellido": "Luna",
+  "genero": "f",
+  "edad": 14,
+  "fecha_nacimiento": "2012-08-04",
+  "ciudad": "Tigre",
+  "intereses": [
+   "podcasts",
+   "running",
+   "gatos"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "vera_12",
+  "email": "vera_12@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "podcasts y running 🎧",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "tipo",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1025,
+  "nombre": "Carolina",
+  "apellido": "Greco",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-09-18",
+  "ciudad": "San Isidro",
+  "intereses": [
+   "ilustración",
+   "tenis",
+   "skate"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xcarolinax",
+  "email": "xcarolinax@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "ni idea",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1026,
+  "nombre": "Iván",
+  "apellido": "Torres",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-03-27",
+  "ciudad": "Mendoza",
+  "intereses": [
+   "k-pop",
+   "fotografía analógica",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ivan_11",
+  "email": "ivan_11@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "bro",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1027,
+  "nombre": "Franco",
+  "apellido": "Cardozo",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-03-21",
+  "ciudad": "Mendoza",
+  "intereses": [
+   "fútbol",
+   "perros",
+   "tenis"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante",
+  "username": "cardozo.franco",
+  "email": "cardozo.franco@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fútbol y perros 🔥",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "literal",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1028,
+  "nombre": "Cristian",
+  "apellido": "Vázquez",
+  "genero": "m",
+  "edad": 13,
+  "fecha_nacimiento": "2013-05-09",
+  "ciudad": "Mendoza",
+  "intereses": [
+   "skincare",
+   "thrifting",
+   "rock nacional"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "cristianvaz",
+  "email": "cristianvaz@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '31 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "obvio",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1029,
+  "nombre": "Juana",
+  "apellido": "Santos",
+  "genero": "f",
+  "edad": 13,
+  "fecha_nacimiento": "2013-11-19",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "podcasts",
+   "running",
+   "Minecraft"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "santos.juana",
+  "email": "santos.juana@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "✨ 13 años y contando",
+  "estilo": {
+   "emojis": false,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "nada",
+    "obvio",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1030,
+  "nombre": "Gael",
+  "apellido": "Kowalski",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-02-13",
+  "ciudad": "Miami",
+  "intereses": [
+   "pádel",
+   "moda vintage",
+   "memes"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xgaelx",
+  "email": "xgaelx@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fan de pádel hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "re",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1031,
+  "nombre": "Daniela",
+  "apellido": "Galli",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-08-17",
+  "ciudad": "Lanús",
+  "intereses": [
+   "cumbia",
+   "rock nacional",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante",
+  "username": "danielagalli",
+  "email": "danielagalli@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "obvio",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1032,
+  "nombre": "Raúl",
+  "apellido": "Cáceres",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-12-15",
+  "ciudad": "Villa Crespo, CABA",
+  "intereses": [
+   "teatro",
+   "básquet",
+   "podcasts"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante",
+  "username": "raul.caceres",
+  "email": "raul.caceres@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "teatro y básquet 🧉",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "re",
+    "bro",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1033,
+  "nombre": "Manuel",
+  "apellido": "Greco",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-06-14",
+  "ciudad": "Berlín",
+  "intereses": [
+   "fútbol",
+   "perros",
+   "pádel"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante",
+  "username": "xmanuelx",
+  "email": "xmanuelx@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🖤 18 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "literal",
+    "mal",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1034,
+  "nombre": "Gastón",
+  "apellido": "Lefebvre",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-01-02",
+  "ciudad": "San Telmo, CABA",
+  "intereses": [
+   "gatos",
+   "k-pop",
+   "skate"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsgaston",
+  "email": "itsgaston@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🖤 16 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "re",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1035,
+  "nombre": "Luciano",
+  "apellido": "Benítez",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-09-20",
+  "ciudad": "Madrid",
+  "intereses": [
+   "esports",
+   "perros",
+   "Minecraft"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xlucianox",
+  "email": "xlucianox@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "esports · perros · Minecraft",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "mal",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1036,
+  "nombre": "Patricio",
+  "apellido": "Arias",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-08-06",
+  "ciudad": "Lanús",
+  "intereses": [
+   "pádel",
+   "cumbia",
+   "fotografía analógica"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante",
+  "username": "patricio547",
+  "email": "patricio547@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🎸 · Lanús",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "bro",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1037,
+  "nombre": "Daniela",
+  "apellido": "Juárez",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-09-07",
+  "ciudad": "Núñez, CABA",
+  "intereses": [
+   "ilustración",
+   "perros",
+   "maquillaje"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "daniela140",
+  "email": "daniela140@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "ilustración · perros · maquillaje",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "tipo",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1038,
+  "nombre": "Thiago",
+  "apellido": "Ojeda",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-07-12",
+  "ciudad": "Barcelona",
+  "intereses": [
+   "gatos",
+   "trap argentino",
+   "k-pop"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsthiago",
+  "email": "itsthiago@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "dale",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1039,
+  "nombre": "Verónica",
+  "apellido": "Carrizo",
+  "genero": "f",
+  "edad": 19,
+  "fecha_nacimiento": "2007-03-26",
+  "ciudad": "Berlín",
+  "intereses": [
+   "fútbol",
+   "anime",
+   "plantas"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante",
+  "username": "veronicacarrizo",
+  "email": "veronicacarrizo@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "fútbol y anime 🌸",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "nada",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1040,
+  "nombre": "Mariano",
+  "apellido": "Villalba",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-06-28",
+  "ciudad": "San Isidro",
+  "intereses": [
+   "Fórmula 1",
+   "trap argentino",
+   "plantas"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xmarianox",
+  "email": "xmarianox@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🎮🎮 | Fórmula 1",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "tipo",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1041,
+  "nombre": "Emilia",
+  "apellido": "Cohen",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-07-18",
+  "ciudad": "La Plata",
+  "intereses": [
+   "básquet",
+   "thrifting",
+   "teatro"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "emilia_08",
+  "email": "emilia_08@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "básquet · thrifting · teatro",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "mal",
+    "obvio",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1042,
+  "nombre": "Lorena",
+  "apellido": "Benítez",
+  "genero": "f",
+  "edad": 14,
+  "fecha_nacimiento": "2012-08-27",
+  "ciudad": "Núñez, CABA",
+  "intereses": [
+   "fotografía analógica",
+   "esports",
+   "thrifting"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "lorenaben",
+  "email": "lorenaben@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "bro",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1043,
+  "nombre": "Oscar",
+  "apellido": "López",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-11-15",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "cumbia",
+   "skincare",
+   "esports"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante",
+  "username": "oscarlop",
+  "email": "oscarlop@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "fan de cumbia hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "re",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1044,
+  "nombre": "Ricardo",
+  "apellido": "Popescu",
+  "genero": "m",
+  "edad": 13,
+  "fecha_nacimiento": "2013-04-22",
+  "ciudad": "Lanús",
+  "intereses": [
+   "teatro",
+   "trap argentino",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ricardo.popescu",
+  "email": "ricardo.popescu@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "prom '31 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "posta",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1045,
+  "nombre": "Lola",
+  "apellido": "Vázquez",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-11-26",
+  "ciudad": "Rosario",
+  "intereses": [
+   "skate",
+   "rock nacional",
+   "videojuegos"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "vazquez.lola",
+  "email": "vazquez.lola@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "skate y rock nacional 🌸",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "bueno",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1046,
+  "nombre": "Sergio",
+  "apellido": "Herrera",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-01-21",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "skincare",
+   "memes",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itssergio",
+  "email": "itssergio@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "bio en construcción 🚧",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "literal",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1047,
+  "nombre": "Claudio",
+  "apellido": "Ivanov",
+  "genero": "m",
+  "edad": 14,
+  "fecha_nacimiento": "2012-08-12",
+  "ciudad": "Madrid",
+  "intereses": [
+   "thrifting",
+   "cumbia",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xclaudiox",
+  "email": "xclaudiox@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "💜 · Madrid",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "obvio",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1048,
+  "nombre": "María",
+  "apellido": "Domínguez",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-02-19",
+  "ciudad": "Berlín",
+  "intereses": [
+   "Minecraft",
+   "perros",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "maria.dominguez",
+  "email": "maria.dominguez@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "💫 16 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "bro",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1049,
+  "nombre": "Jeremías",
+  "apellido": "Cohen",
+  "genero": "m",
+  "edad": 13,
+  "fecha_nacimiento": "2013-06-09",
+  "ciudad": "Mendoza",
+  "intereses": [
+   "running",
+   "maquillaje",
+   "k-pop"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xjeremiasx",
+  "email": "xjeremiasx@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "📷📷 | running",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "literal",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1050,
+  "nombre": "María",
+  "apellido": "Popescu",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-06-21",
+  "ciudad": "Lanús",
+  "intereses": [
+   "fútbol",
+   "Fórmula 1",
+   "pádel"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "mariapop",
+  "email": "mariapop@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "posta",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1051,
+  "nombre": "Bruno",
+  "apellido": "Mansilla",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-02-18",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "Fórmula 1",
+   "cumbia",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "bruno823",
+  "email": "bruno823@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "tipo",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1052,
+  "nombre": "Lola",
+  "apellido": "Popescu",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-01-10",
+  "ciudad": "Lanús",
+  "intereses": [
+   "cumbia",
+   "thrifting",
+   "maquillaje"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "lolapopescu",
+  "email": "lolapopescu@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🎧 18 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "ni idea",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1053,
+  "nombre": "Paloma",
+  "apellido": "Acosta",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-06-27",
+  "ciudad": "La Plata",
+  "intereses": [
+   "ilustración",
+   "thrifting",
+   "anime"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "paloma_11",
+  "email": "paloma_11@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "💫💫 | ilustración",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "bueno",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1054,
+  "nombre": "Catalina",
+  "apellido": "Friedman",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-05-09",
+  "ciudad": "Madrid",
+  "intereses": [
+   "básquet",
+   "skate",
+   "esports"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "catalina204",
+  "email": "catalina204@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🐾 · Rosario",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "re",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1055,
+  "nombre": "Antonella",
+  "apellido": "Becker",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-06-23",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "Fórmula 1",
+   "ilustración",
+   "podcasts"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "becker.antonella",
+  "email": "becker.antonella@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🌸🌸 | Fórmula 1",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "ni idea",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1056,
+  "nombre": "Luz",
+  "apellido": "Ramírez",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-11-17",
+  "ciudad": "San Telmo, CABA",
+  "intereses": [
+   "esports",
+   "plantas",
+   "rock nacional"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "luz486",
+  "email": "luz486@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🖤 · Almagro",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "posta",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1057,
+  "nombre": "Julieta",
+  "apellido": "Martini",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-11-27",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "teatro",
+   "fotografía analógica",
+   "skate"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "xjulietax",
+  "email": "xjulietax@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "teatro · fotografía analógica · skate",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "ni idea",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1058,
+  "nombre": "Matías",
+  "apellido": "Nakamura",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-07-08",
+  "ciudad": "Caballito, CABA",
+  "intereses": [
+   "skate",
+   "running",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xmatiasx",
+  "email": "xmatiasx@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🧉🧉 | skate",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "dale",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1059,
+  "nombre": "Marta",
+  "apellido": "Suárez",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-10-11",
+  "ciudad": "Miami",
+  "intereses": [
+   "Fórmula 1",
+   "fútbol",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xmartax",
+  "email": "xmartax@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Fórmula 1 y fútbol 🌙",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "bueno",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1060,
+  "nombre": "Vanesa",
+  "apellido": "Saab",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-02-02",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "rock nacional",
+   "podcasts",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "vanesasaab",
+  "email": "vanesasaab@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "📷 17 años y contando",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "posta",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1061,
+  "nombre": "Milagros",
+  "apellido": "Herrera",
+  "genero": "f",
+  "edad": 14,
+  "fecha_nacimiento": "2012-09-04",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "teatro",
+   "básquet",
+   "perros"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsmilagros",
+  "email": "itsmilagros@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "prom '30 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "re",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1062,
+  "nombre": "Marta",
+  "apellido": "Dubois",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-04-16",
+  "ciudad": "Berlín",
+  "intereses": [
+   "thrifting",
+   "gatos",
+   "esports"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante",
+  "username": "martadubois",
+  "email": "martadubois@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🎧 18 años y contando",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "literal",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1063,
+  "nombre": "Ignacio",
+  "apellido": "Wagner",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-09-23",
+  "ciudad": "Caballito, CABA",
+  "intereses": [
+   "skincare",
+   "maquillaje",
+   "tenis"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ignacio.wagner",
+  "email": "ignacio.wagner@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "re",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1064,
+  "nombre": "Bruno",
+  "apellido": "Navarro",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-01-11",
+  "ciudad": "Lanús",
+  "intereses": [
+   "ilustración",
+   "plantas",
+   "podcasts"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "bruno101",
+  "email": "bruno101@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "literal",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1065,
+  "nombre": "Ámbar",
+  "apellido": "Goldberg",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-10-14",
+  "ciudad": "Tigre",
+  "intereses": [
+   "plantas",
+   "Fórmula 1",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ambar555",
+  "email": "ambar555@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🖤🖤 | plantas",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "mal",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1066,
+  "nombre": "Bruno",
+  "apellido": "Ortiz",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-03-20",
+  "ciudad": "Morón",
+  "intereses": [
+   "anime",
+   "cumbia",
+   "lectura"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante",
+  "username": "itsbruno",
+  "email": "itsbruno@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "anime y cumbia 🎮",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "nada",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1067,
+  "nombre": "Agustín",
+  "apellido": "Acosta",
+  "genero": "m",
+  "edad": 13,
+  "fecha_nacimiento": "2013-11-04",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "Fórmula 1",
+   "cumbia",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsagustin",
+  "email": "itsagustin@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fan de Fórmula 1 hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "bro",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1068,
+  "nombre": "Cristian",
+  "apellido": "Gallo",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-03-22",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "skate",
+   "anime",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "cristian231",
+  "email": "cristian231@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "skate y anime ✨",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "re",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1069,
+  "nombre": "Rocío",
+  "apellido": "Ivanov",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-12-16",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "videojuegos",
+   "Minecraft",
+   "trap argentino"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsrocio",
+  "email": "itsrocio@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "videojuegos y Minecraft 🌙",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "bueno",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1070,
+  "nombre": "Franco",
+  "apellido": "Martini",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-07-02",
+  "ciudad": "Madrid",
+  "intereses": [
+   "moda vintage",
+   "Fórmula 1",
+   "podcasts"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "franco.martini",
+  "email": "franco.martini@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Madrid 📍",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "bro",
+    "mal",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1071,
+  "nombre": "Tamara",
+  "apellido": "Benítez",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-07-01",
+  "ciudad": "La Plata",
+  "intereses": [
+   "running",
+   "ilustración",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "tamaraben",
+  "email": "tamaraben@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🌸🌸 | running",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "bueno",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1072,
+  "nombre": "Luz",
+  "apellido": "O'Connor",
+  "genero": "f",
+  "edad": 13,
+  "fecha_nacimiento": "2013-12-26",
+  "ciudad": "Barcelona",
+  "intereses": [
+   "maquillaje",
+   "esports",
+   "cumbia"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "luzoconnor",
+  "email": "luzoconnor@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "nada",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1073,
+  "nombre": "Carolina",
+  "apellido": "González",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-04-04",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "maquillaje",
+   "anime",
+   "k-pop"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itscarolina",
+  "email": "itscarolina@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "maquillaje · anime · k-pop",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "literal",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1074,
+  "nombre": "Valentín",
+  "apellido": "Walsh",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-08-19",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "anime",
+   "skate",
+   "perros"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xvalentinx",
+  "email": "xvalentinx@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "ni idea",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1075,
+  "nombre": "Elena",
+  "apellido": "Marino",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-01-04",
+  "ciudad": "Villa Crespo, CABA",
+  "intereses": [
+   "tenis",
+   "moda vintage",
+   "pádel"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "elenamarino",
+  "email": "elenamarino@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "bio en construcción 🚧",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "dale",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1076,
+  "nombre": "Emiliano",
+  "apellido": "Caruso",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-08-14",
+  "ciudad": "Bariloche",
+  "intereses": [
+   "lectura",
+   "fotografía analógica",
+   "perros"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "emiliano.caruso",
+  "email": "emiliano.caruso@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "lectura · fotografía analógica · perros",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "tipo",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1077,
+  "nombre": "Bautista",
+  "apellido": "Cabrera",
+  "genero": "m",
+  "edad": 14,
+  "fecha_nacimiento": "2012-10-04",
+  "ciudad": "Mendoza",
+  "intereses": [
+   "maquillaje",
+   "pádel",
+   "thrifting"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "bautista388",
+  "email": "bautista388@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "maquillaje · pádel · thrifting",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "tipo",
+    "mal",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1078,
+  "nombre": "Tamara",
+  "apellido": "Núñez",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-03-14",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "memes",
+   "thrifting",
+   "tenis"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itstamara",
+  "email": "itstamara@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Mar del Plata 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "ni idea",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1079,
+  "nombre": "Claudia",
+  "apellido": "Arias",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-06-11",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "running",
+   "moda vintage",
+   "thrifting"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "claudia_09",
+  "email": "claudia_09@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "bio en construcción 🚧",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "tipo",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1080,
+  "nombre": "Santiago",
+  "apellido": "Costa",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-02-19",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "Fórmula 1",
+   "fotografía analógica",
+   "skincare"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "santiago615",
+  "email": "santiago615@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '27 ✨",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "re",
+    "ni idea",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1081,
+  "nombre": "Vicente",
+  "apellido": "Álvarez",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-02-09",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "skate",
+   "teatro",
+   "lectura"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xvicentex",
+  "email": "xvicentex@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fan de skate hasta la muerte",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "literal",
+    "obvio",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1082,
+  "nombre": "Leandro",
+  "apellido": "Muñoz",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-07-22",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "k-pop",
+   "videojuegos",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "leandro_10",
+  "email": "leandro_10@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "k-pop · videojuegos · moda vintage",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "posta",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1083,
+  "nombre": "Morena",
+  "apellido": "Bianchi",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-07-09",
+  "ciudad": "San Isidro",
+  "intereses": [
+   "maquillaje",
+   "teatro",
+   "gatos"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "bianchi.morena",
+  "email": "bianchi.morena@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "💫💫 | maquillaje",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "literal",
+    "posta",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1084,
+  "nombre": "Ezequiel",
+  "apellido": "Gallo",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-11-03",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "ilustración",
+   "k-pop",
+   "teatro"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ezequiel.gallo",
+  "email": "ezequiel.gallo@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🌸 · Recoleta",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "ni idea",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1085,
+  "nombre": "Beatriz",
+  "apellido": "Caruso",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-11-19",
+  "ciudad": "Tigre",
+  "intereses": [
+   "maquillaje",
+   "Fórmula 1",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "beatriz601",
+  "email": "beatriz601@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "maquillaje y Fórmula 1 ⚽",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "literal",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1086,
+  "nombre": "Rubén",
+  "apellido": "Benítez",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-07-04",
+  "ciudad": "Madrid",
+  "intereses": [
+   "pádel",
+   "básquet",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "rubenbenitez",
+  "email": "rubenbenitez@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🧉 16 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "literal",
+    "mal",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1087,
+  "nombre": "Vicente",
+  "apellido": "Coronel",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-03-16",
+  "ciudad": "San Telmo, CABA",
+  "intereses": [
+   "podcasts",
+   "running",
+   "skincare"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "vicentecoronel",
+  "email": "vicentecoronel@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "fan de podcasts hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "bro",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1088,
+  "nombre": "Malena",
+  "apellido": "Ruiz",
+  "genero": "f",
+  "edad": 13,
+  "fecha_nacimiento": "2013-11-02",
+  "ciudad": "La Plata",
+  "intereses": [
+   "podcasts",
+   "teatro",
+   "lectura"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "malenaruiz",
+  "email": "malenaruiz@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Vicente López 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "literal",
+    "posta",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1089,
+  "nombre": "Valentín",
+  "apellido": "Bruno",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-07-21",
+  "ciudad": "Neuquén",
+  "intereses": [
+   "k-pop",
+   "skate",
+   "rock nacional"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "bruno.valentin",
+  "email": "bruno.valentin@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🌸 17 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "tipo",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1090,
+  "nombre": "Susana",
+  "apellido": "Rinaldi",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-02-22",
+  "ciudad": "Córdoba",
+  "intereses": [
+   "cumbia",
+   "plantas",
+   "esports"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "susanarin",
+  "email": "susanarin@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "📷 15 años y contando",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "dale",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1091,
+  "nombre": "Inés",
+  "apellido": "Chen",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-07-06",
+  "ciudad": "Miami",
+  "intereses": [
+   "pádel",
+   "anime",
+   "videojuegos"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ines_09",
+  "email": "ines_09@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '27 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "obvio",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1092,
+  "nombre": "Luciano",
+  "apellido": "Becker",
+  "genero": "m",
+  "edad": 13,
+  "fecha_nacimiento": "2013-03-15",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "ilustración",
+   "thrifting",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "luciano.becker",
+  "email": "luciano.becker@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "fan de ilustración hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "bueno",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1093,
+  "nombre": "Josefina",
+  "apellido": "Caruso",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-03-01",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "pádel",
+   "perros",
+   "teatro"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "josefina.caruso",
+  "email": "josefina.caruso@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "pádel y perros ✨",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "tipo",
+    "dale",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1094,
+  "nombre": "Julián",
+  "apellido": "Petit",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-12-17",
+  "ciudad": "Caballito, CABA",
+  "intereses": [
+   "fotografía analógica",
+   "lectura",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "petit.julian",
+  "email": "petit.julian@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🌸 · Núñez",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "dale",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1095,
+  "nombre": "Renzo",
+  "apellido": "Díaz",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-09-26",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "podcasts",
+   "plantas",
+   "thrifting"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "renzo385",
+  "email": "renzo385@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": false,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "posta",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1096,
+  "nombre": "Salvador",
+  "apellido": "Benítez",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-06-18",
+  "ciudad": "Núñez, CABA",
+  "intereses": [
+   "fotografía analógica",
+   "tenis",
+   "perros"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itssalvador",
+  "email": "itssalvador@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fan de fotografía analógica hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "re",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1097,
+  "nombre": "Malena",
+  "apellido": "Esposito",
+  "genero": "f",
+  "edad": 19,
+  "fecha_nacimiento": "2007-11-11",
+  "ciudad": "San Isidro",
+  "intereses": [
+   "Minecraft",
+   "básquet",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante",
+  "username": "itsmalena",
+  "email": "itsmalena@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🔥🔥 | Minecraft",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "re",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1098,
+  "nombre": "Norberto",
+  "apellido": "Romano",
+  "genero": "m",
+  "edad": 14,
+  "fecha_nacimiento": "2012-10-26",
+  "ciudad": "Miami",
+  "intereses": [
+   "perros",
+   "teatro",
+   "k-pop"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsnorberto",
+  "email": "itsnorberto@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "literal",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1099,
+  "nombre": "Alejo",
+  "apellido": "Cabrera",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-12-28",
+  "ciudad": "Tigre",
+  "intereses": [
+   "gatos",
+   "anime",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "alejocabrera",
+  "email": "alejocabrera@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "bio en construcción 🚧",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "obvio",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1100,
+  "nombre": "Jeremías",
+  "apellido": "Rossi",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-04-13",
+  "ciudad": "La Plata",
+  "intereses": [
+   "memes",
+   "rock nacional",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "jeremias.rossi",
+  "email": "jeremias.rossi@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "bio en construcción 🚧",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "bueno",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1101,
+  "nombre": "Alberto",
+  "apellido": "Vázquez",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-03-28",
+  "ciudad": "Bariloche",
+  "intereses": [
+   "skate",
+   "teatro",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xalbertox",
+  "email": "xalbertox@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "prom '27 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "literal",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1102,
+  "nombre": "Paula",
+  "apellido": "Galli",
+  "genero": "f",
+  "edad": 14,
+  "fecha_nacimiento": "2012-10-27",
+  "ciudad": "Lanús",
+  "intereses": [
+   "perros",
+   "cumbia",
+   "rock nacional"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xpaulax",
+  "email": "xpaulax@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "prom '30 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "tipo",
+    "bro",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1103,
+  "nombre": "Candela",
+  "apellido": "Gallo",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-07-17",
+  "ciudad": "San Isidro",
+  "intereses": [
+   "anime",
+   "fútbol",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante",
+  "username": "itscandela",
+  "email": "itscandela@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "San Isidro 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": false,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "re",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1104,
+  "nombre": "Ciro",
+  "apellido": "Popescu",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-07-04",
+  "ciudad": "Lanús",
+  "intereses": [
+   "trap argentino",
+   "tenis",
+   "Minecraft"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "popescu.ciro",
+  "email": "popescu.ciro@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🎮🎮 | trap argentino",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "bro",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1105,
+  "nombre": "Maximiliano",
+  "apellido": "Suárez",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-10-23",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "lectura",
+   "trap argentino",
+   "fútbol"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "maximilianosua",
+  "email": "maximilianosua@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "bueno",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1106,
+  "nombre": "Daniela",
+  "apellido": "Benítez",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-07-03",
+  "ciudad": "Madrid",
+  "intereses": [
+   "maquillaje",
+   "ilustración",
+   "anime"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "danielaben",
+  "email": "danielaben@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🎸🎸 | maquillaje",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": false,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "dale",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1107,
+  "nombre": "Hernán",
+  "apellido": "Ibáñez",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-12-13",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "anime",
+   "tenis",
+   "skate"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "hernanibanez",
+  "email": "hernanibanez@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "boludo",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1108,
+  "nombre": "Roberto",
+  "apellido": "Colombo",
+  "genero": "m",
+  "edad": 14,
+  "fecha_nacimiento": "2012-09-27",
+  "ciudad": "Berlín",
+  "intereses": [
+   "esports",
+   "perros",
+   "lectura"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "robertocolombo",
+  "email": "robertocolombo@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "literal",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1109,
+  "nombre": "Jeremías",
+  "apellido": "Giménez",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-08-20",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "videojuegos",
+   "básquet",
+   "trap argentino"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "gimenez.jeremias",
+  "email": "gimenez.jeremias@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "bueno",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1110,
+  "nombre": "Ezequiel",
+  "apellido": "Romero",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-09-23",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "perros",
+   "videojuegos",
+   "maquillaje"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "ezequielrom",
+  "email": "ezequielrom@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "fan de perros hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "obvio",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1111,
+  "nombre": "Lautaro",
+  "apellido": "Colombo",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-07-19",
+  "ciudad": "Caballito, CABA",
+  "intereses": [
+   "perros",
+   "fotografía analógica",
+   "skincare"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante",
+  "username": "colombo.lautaro",
+  "email": "colombo.lautaro@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🎨 · Madrid",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "tipo",
+    "re"
+   ]
+  }
+ },
+ {
+  "id": 1112,
+  "nombre": "Marta",
+  "apellido": "Ivanov",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-07-05",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "pádel",
+   "maquillaje",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "martaivanov",
+  "email": "martaivanov@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "pádel y maquillaje 🐾",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "mal",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1113,
+  "nombre": "Ámbar",
+  "apellido": "Colombo",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-11-24",
+  "ciudad": "La Plata",
+  "intereses": [
+   "skate",
+   "perros",
+   "anime"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ambarcol",
+  "email": "ambarcol@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '27 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "boludo",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1114,
+  "nombre": "Juana",
+  "apellido": "Santos",
+  "genero": "f",
+  "edad": 19,
+  "fecha_nacimiento": "2007-12-17",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "básquet",
+   "cumbia",
+   "plantas"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "juana908",
+  "email": "juana908@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fan de básquet hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "dale",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1115,
+  "nombre": "Raúl",
+  "apellido": "Gentile",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-05-06",
+  "ciudad": "Barcelona",
+  "intereses": [
+   "thrifting",
+   "Fórmula 1",
+   "cumbia"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante",
+  "username": "raul_07",
+  "email": "raul_07@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Belgrano 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "mal",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1116,
+  "nombre": "Tomás",
+  "apellido": "Navarro",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-11-13",
+  "ciudad": "Lanús",
+  "intereses": [
+   "pádel",
+   "moda vintage",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "tomas436",
+  "email": "tomas436@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '27 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "posta",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1117,
+  "nombre": "Mónica",
+  "apellido": "Ferraro",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-01-25",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "moda vintage",
+   "skate",
+   "rock nacional"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsmonica",
+  "email": "itsmonica@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "moda vintage · skate · rock nacional",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "boludo",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1118,
+  "nombre": "Agustina",
+  "apellido": "Chen",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-09-04",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "trap argentino",
+   "perros",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante",
+  "username": "agustinachen",
+  "email": "agustinachen@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🎧 18 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "tipo",
+    "bueno"
+   ]
+  }
+ },
+ {
+  "id": 1119,
+  "nombre": "Emilia",
+  "apellido": "Godoy",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-06-06",
+  "ciudad": "Bariloche",
+  "intereses": [
+   "skate",
+   "básquet",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xemiliax",
+  "email": "xemiliax@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "bro",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1120,
+  "nombre": "Ursula",
+  "apellido": "Gutiérrez",
+  "genero": "f",
+  "edad": 14,
+  "fecha_nacimiento": "2012-09-10",
+  "ciudad": "Lanús",
+  "intereses": [
+   "rock nacional",
+   "fotografía analógica",
+   "anime"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsursula",
+  "email": "itsursula@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fan de rock nacional hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "bro",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1121,
+  "nombre": "Norberto",
+  "apellido": "Cardozo",
+  "genero": "m",
+  "edad": 13,
+  "fecha_nacimiento": "2013-02-03",
+  "ciudad": "Villa Crespo, CABA",
+  "intereses": [
+   "gatos",
+   "moda vintage",
+   "maquillaje"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "norberto.cardozo",
+  "email": "norberto.cardozo@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🌙 · Villa Crespo",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "posta",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1122,
+  "nombre": "Victoria",
+  "apellido": "Dubois",
+  "genero": "f",
+  "edad": 14,
+  "fecha_nacimiento": "2012-08-10",
+  "ciudad": "Berlín",
+  "intereses": [
+   "skincare",
+   "Minecraft",
+   "fútbol"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "victoria541",
+  "email": "victoria541@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "skincare · Minecraft · fútbol",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "posta",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1123,
+  "nombre": "Paula",
+  "apellido": "Kelly",
+  "genero": "f",
+  "edad": 14,
+  "fecha_nacimiento": "2012-12-26",
+  "ciudad": "Caballito, CABA",
+  "intereses": [
+   "k-pop",
+   "podcasts",
+   "rock nacional"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "paulakel",
+  "email": "paulakel@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "fan de k-pop hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "re",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1124,
+  "nombre": "Ciro",
+  "apellido": "O'Connor",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-07-12",
+  "ciudad": "Lanús",
+  "intereses": [
+   "moda vintage",
+   "k-pop",
+   "teatro"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante",
+  "username": "itsciro",
+  "email": "itsciro@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🐾 · Recoleta",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "dale",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1125,
+  "nombre": "Gonzalo",
+  "apellido": "Lombardi",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-10-21",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "trap argentino",
+   "tenis",
+   "skincare"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "gonzalo239",
+  "email": "gonzalo239@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "💫💫 | trap argentino",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "boludo",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1126,
+  "nombre": "Rubén",
+  "apellido": "Martini",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-12-08",
+  "ciudad": "Madrid",
+  "intereses": [
+   "maquillaje",
+   "trap argentino",
+   "skate"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsruben",
+  "email": "itsruben@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "fan de maquillaje hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "tipo",
+    "ni idea",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1127,
+  "nombre": "Julián",
+  "apellido": "Kim",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-06-28",
+  "ciudad": "Núñez, CABA",
+  "intereses": [
+   "k-pop",
+   "rock nacional",
+   "memes"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "juliankim",
+  "email": "juliankim@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "k-pop · rock nacional · memes",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "literal",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1128,
+  "nombre": "Héctor",
+  "apellido": "Gentile",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-06-07",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "skincare",
+   "skate",
+   "memes"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xhectorx",
+  "email": "xhectorx@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🎸🎸 | skincare",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "mal",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1129,
+  "nombre": "Damián",
+  "apellido": "Ramírez",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-07-17",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "lectura",
+   "Minecraft",
+   "fotografía analógica"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante",
+  "username": "damian_07",
+  "email": "damian_07@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "lectura · Minecraft · fotografía analógica",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "nada",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1130,
+  "nombre": "Luz",
+  "apellido": "Kowalski",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-10-05",
+  "ciudad": "Bariloche",
+  "intereses": [
+   "fotografía analógica",
+   "Minecraft",
+   "lectura"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "luz.kowalski",
+  "email": "luz.kowalski@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "💜 17 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "tipo",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1131,
+  "nombre": "Patricia",
+  "apellido": "Vega",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-09-01",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "trap argentino",
+   "lectura",
+   "videojuegos"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante",
+  "username": "itspatricia",
+  "email": "itspatricia@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "San Isidro 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "posta",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1132,
+  "nombre": "Laura",
+  "apellido": "Gutiérrez",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-09-25",
+  "ciudad": "Montevideo",
+  "intereses": [
+   "Fórmula 1",
+   "podcasts",
+   "Minecraft"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "xlaurax",
+  "email": "xlaurax@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "literal",
+    "tipo",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1133,
+  "nombre": "Lucas",
+  "apellido": "Mansilla",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-09-16",
+  "ciudad": "Madrid",
+  "intereses": [
+   "rock nacional",
+   "plantas",
+   "cumbia"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante",
+  "username": "lucas644",
+  "email": "lucas644@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "📷📷 | rock nacional",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "bro",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1134,
+  "nombre": "Salvador",
+  "apellido": "Flores",
+  "genero": "m",
+  "edad": 13,
+  "fecha_nacimiento": "2013-08-06",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "Minecraft",
+   "tenis",
+   "trap argentino"
+  ],
+  "apariencia": {
+   "contextura": "delgado"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "salvadorflores",
+  "email": "salvadorflores@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '31 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "re",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1135,
+  "nombre": "Juan",
+  "apellido": "Gentile",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-07-25",
+  "ciudad": "Recoleta, CABA",
+  "intereses": [
+   "running",
+   "k-pop",
+   "cumbia"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "gentile.juan",
+  "email": "gentile.juan@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "fan de running hasta la muerte",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "obvio",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1136,
+  "nombre": "Iván",
+  "apellido": "Coronel",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-06-28",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "Minecraft",
+   "maquillaje",
+   "skincare"
+  ],
+  "apariencia": {
+   "contextura": "robusto"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ivancoronel",
+  "email": "ivancoronel@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '28 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "obvio",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1137,
+  "nombre": "Hernán",
+  "apellido": "Martini",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-11-17",
+  "ciudad": "Madrid",
+  "intereses": [
+   "tenis",
+   "anime",
+   "teatro"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "martini.hernan",
+  "email": "martini.hernan@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "obvio",
+    "nada",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1138,
+  "nombre": "Tomás",
+  "apellido": "Ponce",
+  "genero": "m",
+  "edad": 16,
+  "fecha_nacimiento": "2010-04-02",
+  "ciudad": "Núñez, CABA",
+  "intereses": [
+   "cumbia",
+   "videojuegos",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ponce.tomas",
+  "email": "ponce.tomas@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "boludo",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1139,
+  "nombre": "Constanza",
+  "apellido": "Colombo",
+  "genero": "f",
+  "edad": 19,
+  "fecha_nacimiento": "2007-05-22",
+  "ciudad": "Palermo, CABA",
+  "intereses": [
+   "ilustración",
+   "pádel",
+   "teatro"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "itsconstanza",
+  "email": "itsconstanza@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Palermo 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "bro",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1140,
+  "nombre": "Patricio",
+  "apellido": "Martini",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-02-12",
+  "ciudad": "Madrid",
+  "intereses": [
+   "plantas",
+   "memes",
+   "cumbia"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "patriciomartini",
+  "email": "patriciomartini@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": false,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "literal",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1141,
+  "nombre": "Magdalena",
+  "apellido": "Benítez",
+  "genero": "f",
+  "edad": 13,
+  "fecha_nacimiento": "2013-08-09",
+  "ciudad": "Madrid",
+  "intereses": [
+   "esports",
+   "gatos",
+   "skincare"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsmagdalena",
+  "email": "itsmagdalena@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "prom '31 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "obvio",
+    "tipo"
+   ]
+  }
+ },
+ {
+  "id": 1142,
+  "nombre": "Valentina",
+  "apellido": "Bustos",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-09-15",
+  "ciudad": "San Isidro",
+  "intereses": [
+   "running",
+   "perros",
+   "básquet"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "valentinabus",
+  "email": "valentinabus@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "🔥 17 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "literal",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1143,
+  "nombre": "Ursula",
+  "apellido": "Rinaldi",
+  "genero": "f",
+  "edad": 19,
+  "fecha_nacimiento": "2007-12-20",
+  "ciudad": "La Plata",
+  "intereses": [
+   "k-pop",
+   "skincare",
+   "podcasts"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante",
+  "username": "ursularin",
+  "email": "ursularin@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "dale",
+    "ni idea"
+   ]
+  }
+ },
+ {
+  "id": 1144,
+  "nombre": "Celeste",
+  "apellido": "Mansilla",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-09-06",
+  "ciudad": "Villa Crespo, CABA",
+  "intereses": [
+   "básquet",
+   "memes",
+   "gatos"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "celeste.mansilla",
+  "email": "celeste.mansilla@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "⚽ 16 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "posta",
+    "bueno",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1145,
+  "nombre": "Esteban",
+  "apellido": "Ponce",
+  "genero": "m",
+  "edad": 15,
+  "fecha_nacimiento": "2011-02-08",
+  "ciudad": "Núñez, CABA",
+  "intereses": [
+   "teatro",
+   "k-pop",
+   "esports"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "estebanpon",
+  "email": "estebanpon@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "Núñez 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "re",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1146,
+  "nombre": "Sergio",
+  "apellido": "Herrera",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-05-25",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "skincare",
+   "fotografía analógica",
+   "perros"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "sergioher",
+  "email": "sergioher@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Almagro 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": true,
+   "audios": false,
+   "tics": [
+    "dale",
+    "literal",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1147,
+  "nombre": "Osvaldo",
+  "apellido": "Sosa",
+  "genero": "m",
+  "edad": 19,
+  "fecha_nacimiento": "2007-12-09",
+  "ciudad": "Almagro, CABA",
+  "intereses": [
+   "plantas",
+   "Fórmula 1",
+   "running"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante",
+  "username": "itsosvaldo",
+  "email": "itsosvaldo@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "plantas y Fórmula 1 🐾",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "tipo",
+    "dale",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1148,
+  "nombre": "Ámbar",
+  "apellido": "Navarro",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-10-11",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "rock nacional",
+   "videojuegos",
+   "ilustración"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "ambar_11",
+  "email": "ambar_11@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "bio en construcción 🚧",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "nada",
+    "bueno",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1149,
+  "nombre": "Micaela",
+  "apellido": "Colombo",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-09-24",
+  "ciudad": "Rosario",
+  "intereses": [
+   "anime",
+   "plantas",
+   "pádel"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "micaela843",
+  "email": "micaela843@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "bio en construcción 🚧",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "mal",
+    "boludo",
+    "dale"
+   ]
+  }
+ },
+ {
+  "id": 1150,
+  "nombre": "Zoe",
+  "apellido": "Navarro",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-03-20",
+  "ciudad": "Belgrano, CABA",
+  "intereses": [
+   "maquillaje",
+   "k-pop",
+   "videojuegos"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "zoe_10",
+  "email": "zoe_10@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "si no contesto es porque me sacaron el celu",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "mal",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1151,
+  "nombre": "Emilia",
+  "apellido": "Vera",
+  "genero": "f",
+  "edad": 17,
+  "fecha_nacimiento": "2009-02-06",
+  "ciudad": "Lanús",
+  "intereses": [
+   "skincare",
+   "trap argentino",
+   "esports"
+  ],
+  "apariencia": {
+   "contextura": "robusta"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "itsemilia",
+  "email": "itsemilia@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "prom '27 ✨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "dale",
+    "bro"
+   ]
+  }
+ },
+ {
+  "id": 1152,
+  "nombre": "Sergio",
+  "apellido": "Katz",
+  "genero": "m",
+  "edad": 17,
+  "fecha_nacimiento": "2009-11-15",
+  "ciudad": "Rosario",
+  "intereses": [
+   "maquillaje",
+   "memes",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "sergio.katz",
+  "email": "sergio.katz@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🔥 17 años y contando",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "ni idea",
+    "tipo",
+    "posta"
+   ]
+  }
+ },
+ {
+  "id": 1153,
+  "nombre": "Catalina",
+  "apellido": "Kim",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-08-08",
+  "ciudad": "Tigre",
+  "intereses": [
+   "gatos",
+   "pádel",
+   "plantas"
+  ],
+  "apariencia": {
+   "contextura": "atlética"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "kim.catalina",
+  "email": "kim.catalina@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "gatos y pádel 🎨",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bueno",
+    "literal",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1154,
+  "nombre": "Malena",
+  "apellido": "Quiroga",
+  "genero": "f",
+  "edad": 16,
+  "fecha_nacimiento": "2010-06-12",
+  "ciudad": "Villa Crespo, CABA",
+  "intereses": [
+   "maquillaje",
+   "podcasts",
+   "teatro"
+  ],
+  "apariencia": {
+   "contextura": "alta y flaca"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "malenaqui",
+  "email": "malenaqui@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "Villa Crespo 📍",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jaja",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "dale",
+    "re",
+    "literal"
+   ]
+  }
+ },
+ {
+  "id": 1155,
+  "nombre": "Mariano",
+  "apellido": "Weber",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-01-11",
+  "ciudad": "Córdoba",
+  "intereses": [
+   "fotografía analógica",
+   "plantas",
+   "thrifting"
+  ],
+  "apariencia": {
+   "contextura": "atlético"
+  },
+  "ocupacion": "estudiante",
+  "username": "weber.mariano",
+  "email": "weber.mariano@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": true,
+   "risa": "jajsjajs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "obvio",
+    "boludo"
+   ]
+  }
+ },
+ {
+  "id": 1156,
+  "nombre": "Patricia",
+  "apellido": "Chen",
+  "genero": "f",
+  "edad": 18,
+  "fecha_nacimiento": "2008-11-14",
+  "ciudad": "Mendoza",
+  "intereses": [
+   "rock nacional",
+   "perros",
+   "moda vintage"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante",
+  "username": "patriciache",
+  "email": "patriciache@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "💜 · Tigre",
+  "estilo": {
+   "emojis": true,
+   "minusculas": false,
+   "abrevia": true,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "re",
+    "dale",
+    "obvio"
+   ]
+  }
+ },
+ {
+  "id": 1157,
+  "nombre": "Jorge",
+  "apellido": "Colombo",
+  "genero": "m",
+  "edad": 14,
+  "fecha_nacimiento": "2012-04-01",
+  "ciudad": "Núñez, CABA",
+  "intereses": [
+   "thrifting",
+   "fútbol",
+   "trap argentino"
+  ],
+  "apariencia": {
+   "contextura": "de contextura media"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "jorge_12",
+  "email": "jorge_12@demo.gaelcloud.org",
+  "es_privada": false,
+  "famoso": null,
+  "bio": "📷📷 | thrifting",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "kjkjkj",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "re",
+    "mal"
+   ]
+  }
+ },
+ {
+  "id": 1158,
+  "nombre": "Vera",
+  "apellido": "Fernández",
+  "genero": "f",
+  "edad": 15,
+  "fecha_nacimiento": "2011-09-02",
+  "ciudad": "Madrid",
+  "intereses": [
+   "anime",
+   "esports",
+   "skate"
+  ],
+  "apariencia": {
+   "contextura": "delgada"
+  },
+  "ocupacion": "estudiante secundario",
+  "username": "vera_11",
+  "email": "vera_11@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "no sé qué poner",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "JAJAJA",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "bro",
+    "bueno",
+    "nada"
+   ]
+  }
+ },
+ {
+  "id": 1159,
+  "nombre": "Gustavo",
+  "apellido": "Kim",
+  "genero": "m",
+  "edad": 18,
+  "fecha_nacimiento": "2008-10-26",
+  "ciudad": "Caballito, CABA",
+  "intereses": [
+   "k-pop",
+   "videojuegos",
+   "teatro"
+  ],
+  "apariencia": {
+   "contextura": "alto y flaco"
+  },
+  "ocupacion": "estudiante",
+  "username": "gustavokim",
+  "email": "gustavokim@demo.gaelcloud.org",
+  "es_privada": true,
+  "famoso": null,
+  "bio": "🧉🧉 | k-pop",
+  "estilo": {
+   "emojis": true,
+   "minusculas": true,
+   "abrevia": false,
+   "risa": "jsjsjs",
+   "formal": false,
+   "mayus": false,
+   "audios": false,
+   "tics": [
+    "boludo",
+    "nada",
+    "re"
+   ]
+  }
+ }
+]

@@ -69,9 +69,18 @@ class CreateMensajeSchema(BaseModel):
     texto: str | None = Field(default=None, min_length=1, max_length=1000)
     post_id: int | None = None
     story_id: int | None = None
+    respuesta_a_id: int | None = None  # mensaje de la misma conversación al que responde
 
     @model_validator(mode="after")
     def algo(self):
         if self.texto is None and self.post_id is None and self.story_id is None:
             raise ValueError("El mensaje necesita texto, post_id o story_id")
         return self
+
+
+class EditMensajeSchema(BaseModel):
+    texto: str = Field(min_length=1, max_length=1000)
+
+
+class ReaccionSchema(BaseModel):
+    emoji: str = Field(min_length=1, max_length=16)

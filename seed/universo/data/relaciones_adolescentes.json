@@ -1,0 +1,3202 @@
+[
+ {
+  "a": 278,
+  "b": 1000,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 315,
+  "b": 1001,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 145,
+  "b": 1002,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 73,
+  "b": 1008,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 69,
+  "b": 1009,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 100,
+  "b": 1011,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 234,
+  "b": 1012,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 435,
+  "b": 1013,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 125,
+  "b": 1014,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 334,
+  "b": 1016,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 5,
+  "b": 1017,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 95,
+  "b": 1018,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 221,
+  "b": 1019,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 97,
+  "b": 1022,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 168,
+  "b": 1023,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 37,
+  "b": 1029,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 51,
+  "b": 1030,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 323,
+  "b": 1031,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 115,
+  "b": 1032,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 131,
+  "b": 1033,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 140,
+  "b": 1035,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 111,
+  "b": 1036,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 136,
+  "b": 1039,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 396,
+  "b": 1042,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 168,
+  "b": 1046,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 276,
+  "b": 1047,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 104,
+  "b": 1050,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 103,
+  "b": 1052,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 159,
+  "b": 1055,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 86,
+  "b": 1057,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 168,
+  "b": 1061,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 130,
+  "b": 1062,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 338,
+  "b": 1064,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 335,
+  "b": 1065,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 389,
+  "b": 1068,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 29,
+  "b": 1069,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 273,
+  "b": 1070,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 263,
+  "b": 1071,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 257,
+  "b": 1073,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 64,
+  "b": 1077,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 60,
+  "b": 1080,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 96,
+  "b": 1081,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 7,
+  "b": 1083,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 389,
+  "b": 1084,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 247,
+  "b": 1085,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 279,
+  "b": 1086,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 396,
+  "b": 1096,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 347,
+  "b": 1097,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 245,
+  "b": 1099,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 323,
+  "b": 1102,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 70,
+  "b": 1103,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 106,
+  "b": 1104,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 32,
+  "b": 1105,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 140,
+  "b": 1106,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 71,
+  "b": 1109,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 366,
+  "b": 1110,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 29,
+  "b": 1112,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 265,
+  "b": 1113,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 220,
+  "b": 1114,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 338,
+  "b": 1116,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 123,
+  "b": 1117,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 190,
+  "b": 1121,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 128,
+  "b": 1122,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 301,
+  "b": 1125,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 275,
+  "b": 1126,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 93,
+  "b": 1128,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 142,
+  "b": 1133,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 274,
+  "b": 1137,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 293,
+  "b": 1138,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 125,
+  "b": 1139,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 274,
+  "b": 1140,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 140,
+  "b": 1141,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 460,
+  "b": 1143,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 117,
+  "b": 1144,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 293,
+  "b": 1145,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 168,
+  "b": 1146,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 56,
+  "b": 1148,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 56,
+  "b": 1150,
+  "tipo": "padre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 185,
+  "b": 1152,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 297,
+  "b": 1157,
+  "tipo": "madre",
+  "dirigido": true,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1137,
+  "b": 1054,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1137,
+  "b": 1000,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1137,
+  "b": 1035,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1137,
+  "b": 1070,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1137,
+  "b": 1140,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1137,
+  "b": 1086,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1137,
+  "b": 1133,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1137,
+  "b": 1126,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1141,
+  "b": 1054,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1141,
+  "b": 1000,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1141,
+  "b": 1158,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1054,
+  "b": 1000,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1054,
+  "b": 1070,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1054,
+  "b": 1086,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1054,
+  "b": 1007,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1000,
+  "b": 1035,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1000,
+  "b": 1070,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1000,
+  "b": 1086,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1000,
+  "b": 1158,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1035,
+  "b": 1070,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1035,
+  "b": 1140,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1035,
+  "b": 1086,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1035,
+  "b": 1007,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1035,
+  "b": 1158,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1070,
+  "b": 1140,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1070,
+  "b": 1158,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1140,
+  "b": 1086,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1086,
+  "b": 1007,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1086,
+  "b": 1158,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1126,
+  "b": 1158,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1054,
+  "b": 1000,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1035,
+  "b": 1070,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1140,
+  "b": 1086,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1007,
+  "b": 1158,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1054,
+  "b": 1000,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1050,
+  "b": 1116,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1050,
+  "b": 1052,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1050,
+  "b": 1001,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1102,
+  "b": 1064,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1102,
+  "b": 1003,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1102,
+  "b": 1120,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1102,
+  "b": 1104,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1151,
+  "b": 1003,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1151,
+  "b": 1116,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1151,
+  "b": 1104,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1064,
+  "b": 1003,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1064,
+  "b": 1116,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1044,
+  "b": 1003,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1003,
+  "b": 1116,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1003,
+  "b": 1120,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1003,
+  "b": 1104,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1124,
+  "b": 1116,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1124,
+  "b": 1001,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1116,
+  "b": 1104,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1052,
+  "b": 1104,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1104,
+  "b": 1001,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1151,
+  "b": 1064,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1044,
+  "b": 1003,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1124,
+  "b": 1116,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1104,
+  "b": 1001,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1031,
+  "b": 1036,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1036,
+  "b": 1031,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1159,
+  "b": 1002,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1159,
+  "b": 1111,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1159,
+  "b": 1021,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1058,
+  "b": 1002,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1058,
+  "b": 1094,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1058,
+  "b": 1063,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1058,
+  "b": 1123,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1058,
+  "b": 1021,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1002,
+  "b": 1094,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1002,
+  "b": 1063,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1002,
+  "b": 1021,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1094,
+  "b": 1063,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1063,
+  "b": 1111,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1063,
+  "b": 1021,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1111,
+  "b": 1021,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1002,
+  "b": 1094,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1063,
+  "b": 1111,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1159,
+  "b": 1058,
+  "tipo": "crush",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1079,
+  "b": 1073,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1079,
+  "b": 1131,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1079,
+  "b": 1055,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1079,
+  "b": 1139,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1079,
+  "b": 1110,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1073,
+  "b": 1043,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1014,
+  "b": 1043,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1014,
+  "b": 1139,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1014,
+  "b": 1110,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1014,
+  "b": 1117,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1004,
+  "b": 1092,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1131,
+  "b": 1043,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1131,
+  "b": 1110,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1131,
+  "b": 1117,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1055,
+  "b": 1139,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1055,
+  "b": 1110,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1055,
+  "b": 1117,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1139,
+  "b": 1110,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1139,
+  "b": 1117,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1110,
+  "b": 1117,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1079,
+  "b": 1073,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1131,
+  "b": 1043,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1055,
+  "b": 1139,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1005,
+  "b": 1083,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1005,
+  "b": 1142,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1005,
+  "b": 1097,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1005,
+  "b": 1103,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1083,
+  "b": 1008,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1083,
+  "b": 1142,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1083,
+  "b": 1025,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1083,
+  "b": 1040,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1008,
+  "b": 1142,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1008,
+  "b": 1025,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1008,
+  "b": 1040,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1142,
+  "b": 1097,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1142,
+  "b": 1103,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1142,
+  "b": 1040,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1103,
+  "b": 1040,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1005,
+  "b": 1083,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1008,
+  "b": 1142,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1097,
+  "b": 1103,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1025,
+  "b": 1040,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1142,
+  "b": 1005,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1118,
+  "b": 1146,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1118,
+  "b": 1011,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1118,
+  "b": 1081,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1118,
+  "b": 1095,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1118,
+  "b": 1018,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1118,
+  "b": 1147,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1118,
+  "b": 1082,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1146,
+  "b": 1011,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1146,
+  "b": 1095,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1146,
+  "b": 1147,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1107,
+  "b": 1023,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1107,
+  "b": 1136,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1107,
+  "b": 1095,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1023,
+  "b": 1136,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1023,
+  "b": 1081,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1023,
+  "b": 1082,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1136,
+  "b": 1095,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1136,
+  "b": 1018,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1136,
+  "b": 1082,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1011,
+  "b": 1095,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1011,
+  "b": 1018,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1081,
+  "b": 1095,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1081,
+  "b": 1018,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1081,
+  "b": 1082,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1095,
+  "b": 1018,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1095,
+  "b": 1082,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1095,
+  "b": 1022,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1018,
+  "b": 1082,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1018,
+  "b": 1022,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1082,
+  "b": 1022,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1118,
+  "b": 1146,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1107,
+  "b": 1023,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1081,
+  "b": 1095,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1018,
+  "b": 1147,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1082,
+  "b": 1022,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1136,
+  "b": 1011,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1128,
+  "b": 1061,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1006,
+  "b": 1128,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1068,
+  "b": 1069,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1068,
+  "b": 1016,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1068,
+  "b": 1109,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1068,
+  "b": 1009,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1068,
+  "b": 1135,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1068,
+  "b": 1051,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1068,
+  "b": 1105,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1069,
+  "b": 1016,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1069,
+  "b": 1017,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1069,
+  "b": 1084,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1069,
+  "b": 1135,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1069,
+  "b": 1051,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1016,
+  "b": 1109,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1016,
+  "b": 1084,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1016,
+  "b": 1015,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1016,
+  "b": 1051,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1134,
+  "b": 1109,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1134,
+  "b": 1017,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1134,
+  "b": 1015,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1109,
+  "b": 1017,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1109,
+  "b": 1009,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1109,
+  "b": 1084,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1109,
+  "b": 1135,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1109,
+  "b": 1051,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1017,
+  "b": 1015,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1009,
+  "b": 1084,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1084,
+  "b": 1135,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1084,
+  "b": 1015,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1084,
+  "b": 1051,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1135,
+  "b": 1015,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1135,
+  "b": 1105,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1015,
+  "b": 1051,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1068,
+  "b": 1069,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1109,
+  "b": 1017,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1009,
+  "b": 1084,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1135,
+  "b": 1015,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1069,
+  "b": 1051,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1060,
+  "b": 1112,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1090,
+  "b": 1010,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1155,
+  "b": 1013,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1090,
+  "b": 1010,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1155,
+  "b": 1013,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1155,
+  "b": 1013,
+  "tipo": "crush",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1098,
+  "b": 1059,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1012,
+  "b": 1020,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1012,
+  "b": 1091,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1012,
+  "b": 1030,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1020,
+  "b": 1091,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1020,
+  "b": 1059,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1091,
+  "b": 1059,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1020,
+  "b": 1091,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1059,
+  "b": 1030,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1059,
+  "b": 1091,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1148,
+  "b": 1080,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1148,
+  "b": 1078,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1148,
+  "b": 1019,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1148,
+  "b": 1093,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1148,
+  "b": 1125,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1114,
+  "b": 1129,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1074,
+  "b": 1078,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1074,
+  "b": 1019,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1074,
+  "b": 1150,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1074,
+  "b": 1093,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1078,
+  "b": 1019,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1078,
+  "b": 1129,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1078,
+  "b": 1150,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1078,
+  "b": 1093,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1019,
+  "b": 1150,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1019,
+  "b": 1093,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1150,
+  "b": 1093,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1150,
+  "b": 1125,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1093,
+  "b": 1125,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1148,
+  "b": 1080,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1078,
+  "b": 1019,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1093,
+  "b": 1125,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1099,
+  "b": 1085,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1099,
+  "b": 1065,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1099,
+  "b": 1024,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1099,
+  "b": 1153,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1085,
+  "b": 1065,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1085,
+  "b": 1024,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1085,
+  "b": 1153,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1065,
+  "b": 1153,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1024,
+  "b": 1153,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1099,
+  "b": 1085,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1065,
+  "b": 1153,
+  "tipo": "crush",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1077,
+  "b": 1028,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1077,
+  "b": 1049,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1028,
+  "b": 1026,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1026,
+  "b": 1049,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1028,
+  "b": 1026,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1032,
+  "b": 1154,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1075,
+  "b": 1144,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1154,
+  "b": 1144,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1075,
+  "b": 1154,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1108,
+  "b": 1122,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1108,
+  "b": 1048,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1062,
+  "b": 1039,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1062,
+  "b": 1048,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1039,
+  "b": 1033,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1048,
+  "b": 1033,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1048,
+  "b": 1033,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1087,
+  "b": 1056,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1034,
+  "b": 1056,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1087,
+  "b": 1034,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1056,
+  "b": 1087,
+  "tipo": "crush",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1037,
+  "b": 1127,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1037,
+  "b": 1138,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1157,
+  "b": 1042,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1157,
+  "b": 1096,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1157,
+  "b": 1145,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1042,
+  "b": 1096,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1042,
+  "b": 1138,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1042,
+  "b": 1145,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1096,
+  "b": 1127,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1096,
+  "b": 1138,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1096,
+  "b": 1145,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1127,
+  "b": 1145,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1042,
+  "b": 1096,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1127,
+  "b": 1138,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1038,
+  "b": 1115,
+  "tipo": "crush",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1113,
+  "b": 1071,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1113,
+  "b": 1143,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1113,
+  "b": 1053,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1113,
+  "b": 1041,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1100,
+  "b": 1071,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1100,
+  "b": 1053,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1100,
+  "b": 1041,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1071,
+  "b": 1041,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1143,
+  "b": 1041,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1113,
+  "b": 1100,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1152,
+  "b": 1045,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1152,
+  "b": 1149,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1045,
+  "b": 1149,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1152,
+  "b": 1045,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1149,
+  "b": 1152,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1076,
+  "b": 1101,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 2,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1076,
+  "b": 1119,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1076,
+  "b": 1130,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1076,
+  "b": 1101,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1119,
+  "b": 1130,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1089,
+  "b": 1132,
+  "tipo": "amigos",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": "van al mismo colegio"
+ },
+ {
+  "a": 1057,
+  "b": 1066,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1089,
+  "b": 1132,
+  "tipo": "mejores_amigos",
+  "dirigido": false,
+  "intensidad": 5,
+  "historia": "inseparables desde primer año"
+ },
+ {
+  "a": 1066,
+  "b": 1132,
+  "tipo": "novios",
+  "dirigido": false,
+  "intensidad": 4,
+  "historia": ""
+ },
+ {
+  "a": 1014,
+  "b": 1139,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1023,
+  "b": 1046,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1046,
+  "b": 1061,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1061,
+  "b": 1146,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1031,
+  "b": 1102,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1035,
+  "b": 1106,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1106,
+  "b": 1141,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1042,
+  "b": 1096,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1064,
+  "b": 1116,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1068,
+  "b": 1084,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1069,
+  "b": 1112,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1137,
+  "b": 1140,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1138,
+  "b": 1145,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ },
+ {
+  "a": 1148,
+  "b": 1150,
+  "tipo": "hermanos",
+  "dirigido": false,
+  "intensidad": 3,
+  "historia": ""
+ }
+]

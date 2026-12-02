@@ -1,5 +1,6 @@
 """DTOs de las features EXTRA: destacadas, álbumes y DMs."""
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -50,6 +51,20 @@ class AlbumItemDTO(BaseModel):
 
 
 # ---------- DMs
+class ReaccionDTO(BaseModel):
+    usuario_id: int
+    emoji: str
+
+
+class RespuestaDTO(BaseModel):
+    """Mensaje citado al responder (para pintar la cita sin otra llamada)."""
+    id: int
+    emisor_id: int
+    texto: str | None
+    tiene_post: bool = False
+    tiene_story: bool = False
+
+
 class MensajeDTO(BaseModel):
     id: int
     conversacion_id: int
@@ -60,6 +75,11 @@ class MensajeDTO(BaseModel):
     story_url_imagen: str | None = None
     story_usuario_id: int | None = None
     fecha: datetime
+    respuesta_a: RespuestaDTO | None = None  # null si no responde a nadie o el citado se eliminó
+    editado_en: datetime | None = None
+    reacciones: list[ReaccionDTO] = []
+    # Solo en mis mensajes: 'enviado' | 'recibido' (todos abrieron su bandeja/chat) | 'leido' (todos lo vieron)
+    estado: Literal["enviado", "recibido", "leido"] | None = None
 
     model_config = {"from_attributes": True}
 

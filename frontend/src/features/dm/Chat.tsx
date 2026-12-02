@@ -14,9 +14,12 @@ import {
   aceptarConversacion,
   anularMensaje,
   conversaciones,
+  editarMensaje,
   enviarMensaje,
   marcarLeido,
   mensajes,
+  quitarReaccion,
+  reaccionar,
   salirDeConversacion,
   solicitudesDeMensaje,
 } from '../../services/dms'
@@ -29,7 +32,8 @@ import type { Conversacion, Mensaje } from '../../types/api'
 import { MediaAdjunta } from '../post/comentarios'
 import { StickerPicker } from '../post/StickerPicker'
 import { Burbuja } from './Burbuja'
-import { esStatus, nombreConversacion, otros } from './util'
+import { MenuMensaje } from './MenuMensaje'
+import { esStatus, nombreConversacion, otros, resumenMensaje, textoEditable, textoVisible } from './util'
 
 const PAGINA = 30
 
@@ -39,7 +43,7 @@ function NoDisponible({ isMobile }: { isMobile: boolean }) {
     <div className="flex h-full flex-col">
       {isMobile && (
         <div className="flex h-12 items-center px-1">
-          <IconButton icon="arrow_back" label="Volver" onClick={() => navigate('/direct')} />
+          <IconButton icon="arrow_back" label="Volver" onClick={() => navigate('/direct', { replace: true })} />
         </div>
       )}
       <div className="flex flex-1 items-center justify-center">
@@ -87,6 +91,9 @@ function ChatView({
   const [enviando, setEnviando] = useState(false)
   const [bloqueado, setBloqueado] = useState(false)
   const [menuMsg, setMenuMsg] = useState<Mensaje | null>(null)
+  const [respondiendo, setRespondiendo] = useState<Mensaje | null>(null)
+  const [editando, setEditando] = useState<Mensaje | null>(null)
+  const [eliminando, setEliminando] = useState<Mensaje | null>(null)
   const [menuConv, setMenuConv] = useState(false)
   const [confirmSalir, setConfirmSalir] = useState(false)
   const [recarga, setRecarga] = useState(0)
@@ -95,6 +102,7 @@ function ChatView({
   const msgsRef = useRef<Mensaje[]>([])
   const cargandoViejos = useRef(false)
   const enviandoRef = useRef(false)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     msgsRef.current = msgs
@@ -107,12 +115,18 @@ function ChatView({
   const porId = new Map(conv.participantes.map((p) => [p.id, p]))
   const solicitud = conv.estado === 'solicitud'
 
+  // onActividad cambia de identidad en cada render del padre: se lee desde un ref para que `leido` (y los efectos
+  // que dependen de él, como la carga inicial que baja el scroll al fondo) no se vuelvan a ejecutar.
+  const onActividadRef = useRef(onActividad)
+  useEffect(() => {
+    onActividadRef.current = onActividad
+  })
   const leido = useCallback(() => {
     void marcarLeido(conv.id)
       .then(() => useBadges.getState().refrescar())
-      .then(onActividad)
+      .then(() => onActividadRef.current())
       .catch(() => undefined)
-  }, [conv.id, onActividad])
+  }, [conv.id])
 
   // Carga inicial
   useEffect(() => {
@@ -162,10 +176,16 @@ function ChatView({
           const nuevos = page.filter((m) => !conocidos.has(m.id))
           // Los más nuevos que la página (enviados mientras llegaba la respuesta) no se descartan.
           const quedan = prev.filter((m) => m.id < minId || m.id > maxId || idsPagina.has(m.id))
-          if (!nuevos.length && quedan.length === prev.length) return
+          // Reacciones, ediciones y estado (recibido/leído) de los que ya estaban.
+          const frescos = new Map(page.map((m) => [m.id, m]))
+          const cambiaron = quedan.filter((m) => {
+            const n = frescos.get(m.id)
+            return !!n && (n.texto !== m.texto || n.editado_en !== m.editado_en || n.estado !== m.estado || JSON.stringify(n.reacciones) !== JSON.stringify(m.reacciones))
+          })
+          if (!nuevos.length && quedan.length === prev.length && !cambiaron.length) return
           const el = scrollRef.current
-          if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 160) pendiente.current = { tipo: 'fondo' }
-          setMsgs([...quedan, ...nuevos].sort((a, b) => a.id - b.id))
+          if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 160 && nuevos.length) pendiente.current = { tipo: 'fondo' }
+          setMsgs([...quedan.map((m) => frescos.get(m.id) ?? m), ...nuevos].sort((a, b) => a.id - b.id))
           if (nuevos.some((m) => m.emisor_id !== yo.id)) leido()
         })
         .catch(() => undefined)
@@ -203,26 +223,76 @@ function ChatView({
     }
   }
 
+  const cancelarAccion = () => {
+    setRespondiendo(null)
+    setEditando(null)
+    setTexto('')
+    setMedia(null)
+  }
+
   const enviar = async () => {
     const t = texto.trim()
     if ((!t && !media) || enviandoRef.current || bloqueado) return
     enviandoRef.current = true
     setEnviando(true)
     try {
-      const m = await enviarMensaje(conv.id, { texto: codificar(t || '\u200b', { media }) })
-      pendiente.current = { tipo: 'fondo' }
-      setMsgs((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]))
-      setTexto('')
-      setMedia(null)
-      vibrar('click')
-      onActividad()
+      if (editando) {
+        const m = await editarMensaje(editando.id, t)
+        setMsgs((prev) => prev.map((x) => (x.id === m.id ? m : x)))
+        cancelarAccion()
+        onActividad()
+      } else {
+        const m = await enviarMensaje(conv.id, { texto: codificar(t || '\u200b', { media }), respuesta_a_id: respondiendo?.id ?? null })
+        pendiente.current = { tipo: 'fondo' }
+        setMsgs((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]))
+        setTexto('')
+        setMedia(null)
+        setRespondiendo(null)
+        vibrar('click')
+        onActividad()
+      }
     } catch (e) {
-      if (esStatus(e, 403, 404)) setBloqueado(true)
+      if (esStatus(e, 403, 404) && !editando) setBloqueado(true)
       else snackbar(mensajeDeError(e))
     } finally {
       enviandoRef.current = false
       setEnviando(false)
     }
+  }
+
+  const responder = (m: Mensaje) => {
+    setEditando(null)
+    setRespondiendo(m)
+    inputRef.current?.focus()
+  }
+
+  const editar = (m: Mensaje) => {
+    setRespondiendo(null)
+    setMedia(null)
+    setEditando(m)
+    setTexto(textoEditable(m))
+    inputRef.current?.focus()
+  }
+
+  /** Reaccionar con el mismo emoji que ya puse la quita (como Instagram). */
+  const reaccionarMsg = async (m: Mensaje, emoji: string) => {
+    const mia = m.reacciones?.find((r) => r.usuario_id === yo.id)?.emoji
+    try {
+      const nuevo = mia === emoji ? await quitarReaccion(m.id) : await reaccionar(m.id, emoji)
+      setMsgs((prev) => prev.map((x) => (x.id === nuevo.id ? nuevo : x)))
+      vibrar('click')
+    } catch (e) {
+      snackbar(mensajeDeError(e))
+    }
+  }
+
+  const irA = (id: number) => {
+    const el = document.getElementById(`msg-${id}`)
+    if (!el) {
+      snackbar('Ese mensaje es más viejo: subí en la conversación para verlo')
+      return
+    }
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' })
   }
 
   const anular = async (m: Mensaje) => {
@@ -237,7 +307,7 @@ function ChatView({
 
   const copiar = async (m: Mensaje) => {
     try {
-      await navigator.clipboard.writeText(m.texto ?? '')
+      await navigator.clipboard.writeText(textoVisible(m.texto))
       snackbar('Copiado')
     } catch {
       snackbar('No se pudo copiar')
@@ -260,7 +330,7 @@ function ChatView({
       await salirDeConversacion(conv.id)
       void useBadges.getState().refrescar()
       onActividad()
-      navigate(destino)
+      navigate(destino, { replace: true })
     } catch (e) {
       snackbar(mensajeDeError(e))
     }
@@ -275,17 +345,10 @@ function ChatView({
     },
   ]
 
-  const accionesMsg = menuMsg
-    ? [
-        { label: 'Anular envío', destructive: true, onClick: () => void anular(menuMsg) },
-        ...(menuMsg.texto ? [{ label: 'Copiar', onClick: () => void copiar(menuMsg) }] : []),
-      ]
-    : []
-
   return (
     <div className="flex h-full min-h-0 flex-col bg-surface">
       <header className="flex h-[calc(4rem+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b border-outline-variant/60 px-2 pt-[env(safe-area-inset-top)] md:h-16 md:pt-0">
-        {isMobile && <IconButton icon="arrow_back" label="Volver" onClick={() => navigate('/direct')} />}
+        {isMobile && <IconButton icon="arrow_back" label="Volver" onClick={() => navigate('/direct', { replace: true })} />}
         {conv.es_grupal && otrosPart.length > 1 ? (
           <span className="relative ml-2 block size-10 shrink-0" aria-hidden="true">
             <Avatar username={otrosPart[0].username} size={26} className="absolute top-0 left-0 ring-2 ring-surface" />
@@ -302,9 +365,15 @@ function ChatView({
         <IconButton icon="more_horiz" label="Opciones de la conversación" onClick={() => setMenuConv(true)} />
       </header>
 
+      <div className="relative min-h-0 flex-1">
+      {viejos && (
+        <div className="pointer-events-none absolute inset-x-0 top-1 z-10 flex justify-center" aria-live="polite">
+          <CenteredLoader className="py-1" />
+        </div>
+      )}
       <div
         ref={scrollRef}
-        className="min-h-0 flex-1 overflow-y-auto px-4 py-3"
+        className="h-full overflow-y-auto px-4 py-3 [overflow-anchor:none]"
         onScroll={(e) => {
           if (e.currentTarget.scrollTop < 80) void cargarViejos()
         }}
@@ -315,7 +384,6 @@ function ChatView({
               setCargando(true)
               setRecarga((r) => r + 1)
             }} />}
-        {viejos && <CenteredLoader className="py-2" />}
         {!cargando && !error && msgs.length === 0 && (
           <EmptyState icon="send" title="Todavía no hay mensajes" text="Escribí el primero." />
         )}
@@ -341,11 +409,16 @@ function ChatView({
                 conPrev={conPrev}
                 conNext={conNext}
                 isMobile={isMobile}
+                yoId={yo.id}
+                porId={porId}
                 onMenu={setMenuMsg}
+                onReaccionar={(msg, emoji) => void reaccionarMsg(msg, emoji)}
+                onIrA={irA}
               />
             </div>
           )
         })}
+      </div>
       </div>
 
       {solicitud ? (
@@ -368,6 +441,24 @@ function ChatView({
         </p>
       ) : (
         <>
+        {(respondiendo || editando) && (
+          <div className="anim-fade-in mx-4 mt-2 flex items-center gap-2 rounded-md bg-surface-container px-3 py-2">
+            <Icon name={editando ? 'edit' : 'reply'} size={18} />
+            <div className="min-w-0 flex-1">
+              <p className="type-label-m emphasized truncate">
+                {editando
+                  ? 'Editando mensaje'
+                  : `Respondiendo a ${respondiendo?.emisor_id === yo.id ? 'vos' : (porId.get(respondiendo?.emisor_id ?? 0)?.username ?? 'mensaje')}`}
+              </p>
+              <p className="type-body-s truncate text-on-surface-variant">
+                {editando
+                  ? resumenMensaje(editando.texto, false, false)
+                  : respondiendo && resumenMensaje(respondiendo.texto, respondiendo.post_id !== null, (respondiendo.story_id ?? null) !== null)}
+              </p>
+            </div>
+            <IconButton icon="close" label={editando ? 'Cancelar edición' : 'Cancelar respuesta'} size={20} onClick={cancelarAccion} />
+          </div>
+        )}
         <form
           className="flex shrink-0 items-center gap-2 px-4 py-3"
           onSubmit={(e) => {
@@ -377,17 +468,21 @@ function ChatView({
         >
           <div className="flex min-h-11 flex-1 items-center rounded-full border border-outline-variant pr-2 pl-4">
             <input
+              ref={inputRef}
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
-              placeholder="Mensaje…"
+              onKeyDown={(e) => {
+                if (e.key === 'Escape' && (editando || respondiendo)) cancelarAccion()
+              }}
+              placeholder={editando ? 'Editá tu mensaje…' : 'Mensaje…'}
               aria-label="Mensaje"
               maxLength={1000}
               className="type-body-l h-11 min-w-0 flex-1 bg-transparent outline-none placeholder:text-on-surface-variant"
             />
-            <IconButton icon="sticker" label="Stickers y GIFs" size={20} onClick={() => setStickers(true)} />
+            {!editando && <IconButton icon="sticker" label="Stickers y GIFs" size={20} onClick={() => setStickers(true)} />}
             {(texto.trim() || media) && (
               <button type="submit" disabled={enviando} className="state rounded-full px-3 py-1 type-label-l emphasized text-primary disabled:opacity-50">
-                Enviar
+                {editando ? 'Guardar' : 'Enviar'}
               </button>
             )}
           </div>
@@ -409,7 +504,29 @@ function ChatView({
         </>
       )}
 
-      <ActionMenu open={menuMsg !== null} onClose={() => setMenuMsg(null)} actions={accionesMsg} />
+      <MenuMensaje
+        m={menuMsg}
+        mio={menuMsg?.emisor_id === yo.id}
+        grupal={conv.es_grupal}
+        yoId={yo.id}
+        onClose={() => setMenuMsg(null)}
+        onReaccionar={(msg, emoji) => void reaccionarMsg(msg, emoji)}
+        onResponder={responder}
+        onCopiar={(msg) => void copiar(msg)}
+        onEditar={editar}
+        onEliminar={setEliminando}
+      />
+      <Confirm
+        open={eliminando !== null}
+        title="¿Eliminar este mensaje?"
+        text="Se elimina para todos en la conversación. No se puede deshacer."
+        confirmLabel="Eliminar"
+        destructive
+        onConfirm={() => {
+          if (eliminando) void anular(eliminando)
+        }}
+        onClose={() => setEliminando(null)}
+      />
       <ActionMenu open={menuConv} onClose={() => setMenuConv(false)} actions={accionesConv} />
       <Confirm
         open={confirmSalir}

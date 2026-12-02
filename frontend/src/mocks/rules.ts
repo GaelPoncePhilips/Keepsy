@@ -7,11 +7,13 @@ import type {
   AlbumMiembro,
   Comentario,
   Conversacion,
+  EstadoMensaje,
+  Mensaje,
   Post,
   Story,
   UsuarioResumen,
 } from '../types/api'
-import type { Db, DbAlbum, DbComentario, DbPost, DbStory, DbUsuario } from './db'
+import type { Db, DbAlbum, DbComentario, DbMensaje, DbParticipante, DbPost, DbStory, DbUsuario } from './db'
 import { nowIso } from './db'
 
 export class MockHttpError extends Error {
@@ -217,6 +219,34 @@ export function albumDTO(db: Db, a: DbAlbum): Album {
 
 // ---------- DMs
 
+/** Mensaje como lo ve `yo`: datos de la story, mensaje citado, reacciones y estado (solo en los míos). */
+export function mensajeDTO(db: Db, m: DbMensaje, yo: number): Mensaje {
+  const { respuesta_a_id: citadoId, ...base } = m
+  const sid = m.story_id ?? null
+  const st = sid === null ? undefined : db.stories.find((x) => x.id === sid)
+  const c = citadoId == null ? undefined : db.mensajes.find((x) => x.id === citadoId)
+  let estado: EstadoMensaje | null = null
+  if (m.emisor_id === yo) {
+    const otros = db.participantes.filter((p) => p.conversacion_id === m.conversacion_id && p.usuario_id !== yo)
+    const visto = (p: DbParticipante) => [p.ultima_entrega ?? null, p.ultima_lectura].filter((x): x is string => x !== null).sort().at(-1) ?? null
+    estado = 'enviado'
+    if (otros.length && otros.every((p) => p.ultima_lectura !== null && p.ultima_lectura >= m.fecha)) estado = 'leido'
+    else if (otros.length && otros.every((p) => (visto(p) ?? '') >= m.fecha && visto(p) !== null)) estado = 'recibido'
+  }
+  return {
+    ...base,
+    story_id: st ? sid : null,
+    story_url_imagen: st?.url_imagen ?? null,
+    story_usuario_id: st?.usuario_id ?? null,
+    respuesta_a: c
+      ? { id: c.id, emisor_id: c.emisor_id, texto: c.texto, tiene_post: c.post_id !== null, tiene_story: (c.story_id ?? null) !== null }
+      : null,
+    editado_en: m.editado_en ?? null,
+    reacciones: m.reacciones ?? [],
+    estado,
+  }
+}
+
 export function conversacionDTO(db: Db, convId: number, yo: number): Conversacion {
   const c = db.conversaciones.find((x) => x.id === convId)
   if (!c) throw notFound('Conversación no encontrada')
@@ -238,11 +268,7 @@ export function conversacionDTO(db: Db, convId: number, yo: number): Conversacio
     participantes: parts
       .filter((p) => p.usuario_id !== yo)
       .map((p) => resumen(usuario(db, p.usuario_id))),
-    ultimo_mensaje: ultimo && {
-      ...ultimo,
-      story_url_imagen: db.stories.find((st) => st.id === ultimo.story_id)?.url_imagen ?? null,
-      story_usuario_id: db.stories.find((st) => st.id === ultimo.story_id)?.usuario_id ?? null,
-    },
+    ultimo_mensaje: ultimo && mensajeDTO(db, ultimo, yo),
     no_leidos: noLeidos,
   }
 }

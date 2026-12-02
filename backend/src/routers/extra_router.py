@@ -9,8 +9,8 @@ from src.middlewares.auth_middleware import get_current_user, verificar_dueno
 from src.routers.deps import Pagina
 from src.schemas.extra_schema import (
     AgregarStorySchema, CreateAlbumItemSchema, CreateAlbumSchema, CreateConversacionSchema,
-    CreateDestacadaSchema, CreateMensajeSchema, InvitarSchema, OrdenDestacadasSchema,
-    OrdenStoriesSchema, UpdateAlbumSchema, UpdateDestacadaSchema,
+    CreateDestacadaSchema, CreateMensajeSchema, EditMensajeSchema, InvitarSchema, OrdenDestacadasSchema,
+    OrdenStoriesSchema, ReaccionSchema, UpdateAlbumSchema, UpdateDestacadaSchema,
 )
 from src.services.album_service import AlbumService
 from src.services.destacada_service import DestacadaService
@@ -170,7 +170,7 @@ def mensajes(conv_id: int, limit: int = Query(30, ge=1, le=100), antes_de: int |
 @router.post("/conversaciones/{conv_id}/mensajes", response_model=MensajeDTO,
              status_code=status.HTTP_201_CREATED, tags=t)
 def enviar(conv_id: int, payload: CreateMensajeSchema, db: Session = DB, actual: Usuario = YO):
-    return DMService(db).enviar(conv_id, actual.id, payload.texto, payload.post_id, payload.story_id)
+    return DMService(db).enviar(conv_id, actual.id, payload.texto, payload.post_id, payload.story_id, payload.respuesta_a_id)
 
 
 @router.post("/conversaciones/{conv_id}/aceptar", response_model=ConversacionDTO, tags=t)
@@ -181,6 +181,21 @@ def aceptar_conversacion(conv_id: int, db: Session = DB, actual: Usuario = YO):
 @router.post("/conversaciones/{conv_id}/leido", **NO_CONTENT, tags=t)
 def marcar_leido(conv_id: int, db: Session = DB, actual: Usuario = YO):
     DMService(db).marcar_leido(conv_id, actual.id)
+
+
+@router.patch("/mensajes/{mensaje_id}", response_model=MensajeDTO, tags=t)
+def editar_mensaje(mensaje_id: int, payload: EditMensajeSchema, db: Session = DB, actual: Usuario = YO):
+    return DMService(db).editar(mensaje_id, actual.id, payload.texto)
+
+
+@router.put("/mensajes/{mensaje_id}/reaccion", response_model=MensajeDTO, tags=t)
+def reaccionar(mensaje_id: int, payload: ReaccionSchema, db: Session = DB, actual: Usuario = YO):
+    return DMService(db).reaccionar(mensaje_id, actual.id, payload.emoji)
+
+
+@router.delete("/mensajes/{mensaje_id}/reaccion", response_model=MensajeDTO, tags=t)
+def quitar_reaccion(mensaje_id: int, db: Session = DB, actual: Usuario = YO):
+    return DMService(db).reaccionar(mensaje_id, actual.id, None)
 
 
 @router.delete("/mensajes/{mensaje_id}", **NO_CONTENT, tags=t)
