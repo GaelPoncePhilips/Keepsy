@@ -19,6 +19,7 @@ CREATE TABLE Usuario (
     bio            VARCHAR(255),
     es_privada     BOOLEAN   NOT NULL DEFAULT FALSE,
     reels_desactivados BOOLEAN NOT NULL DEFAULT FALSE,      -- EXTRA: no ver reels
+    eliminado_en   TIMESTAMP,                              -- EXTRA: borrado lógico (NULL = activa)
     fecha_registro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -32,6 +33,7 @@ CREATE TABLE Post (
     tipo              VARCHAR(5) NOT NULL DEFAULT 'foto' CHECK (tipo IN ('foto', 'reel')), -- EXTRA
     url_video         VARCHAR,                            -- EXTRA: solo reels
     duracion_seg      INT CHECK (duracion_seg > 0),       -- EXTRA: solo reels
+    fecha_edicion     TIMESTAMP,                          -- EXTRA
     CHECK ((tipo = 'reel') = (url_video IS NOT NULL))
 );
 CREATE INDEX idx_post_usuario_fecha ON Post (usuario_id, fecha_publicacion DESC);
@@ -43,7 +45,8 @@ CREATE TABLE Comentario (
     post_id    INT NOT NULL REFERENCES Post(id)    ON DELETE CASCADE,
     usuario_id INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
     texto      VARCHAR(300) NOT NULL CHECK (length(trim(texto)) > 0),
-    fecha      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    fecha      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_edicion TIMESTAMP                                -- EXTRA
 );
 CREATE INDEX idx_comentario_post ON Comentario (post_id, fecha);
 
@@ -215,3 +218,55 @@ CREATE TABLE Mensaje (
     CHECK (texto IS NOT NULL OR post_id IS NOT NULL)
 );
 CREATE INDEX idx_mensaje_conv_fecha ON Mensaje (conversacion_id, id DESC);
+
+-- ---------------------------------------------------------------------
+-- EXTRA: búsqueda, notificaciones y refresh tokens
+-- ---------------------------------------------------------------------
+
+-- Búsqueda por prefijo de username / nombre
+CREATE INDEX idx_usuario_username_prefijo ON Usuario (username text_pattern_ops);
+CREATE INDEX idx_usuario_nombre_prefijo   ON Usuario (lower(nombre) text_pattern_ops);
+
+CREATE TABLE Notificacion (
+    id            SERIAL PRIMARY KEY,
+    usuario_id    INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,   -- destinatario
+    actor_id      INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,   -- quién la generó
+    tipo          VARCHAR(20) NOT NULL CHECK (tipo IN (
+                      'seguidor_nuevo', 'solicitud', 'solicitud_aceptada',
+                      'like', 'comentario', 'invitacion_album')),
+    post_id       INT REFERENCES Post(id)       ON DELETE CASCADE,
+    comentario_id INT REFERENCES Comentario(id) ON DELETE CASCADE,
+    album_id      INT REFERENCES Album(id)      ON DELETE CASCADE,
+    leida         BOOLEAN   NOT NULL DEFAULT FALSE,
+    fecha         TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (usuario_id <> actor_id)
+);
+CREATE INDEX idx_notificacion_usuario ON Notificacion (usuario_id, leida, fecha DESC);
+
+CREATE TABLE refresh_token (
+    id          SERIAL PRIMARY KEY,
+    usuario_id  INT NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
+    token_hash  CHAR(64)  NOT NULL UNIQUE,                 -- sha256 del token, nunca el token
+    familia     UUID      NOT NULL,                        -- cadena de rotación (detecta reuso)
+    expira_en   TIMESTAMP NOT NULL,
+    revocado_en TIMESTAMP,
+    creado_en   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX idx_refresh_token_usuario ON refresh_token (usuario_id);
+
+
+-- ---------------------------------------------------------------------
+-- EXTRA: recomendador (señal colaborativa precalculada)
+-- ---------------------------------------------------------------------
+
+CREATE TABLE afinidad_usuario (
+    usuario_id   INT  NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
+    similar_id   INT  NOT NULL REFERENCES Usuario(id) ON DELETE CASCADE,
+    score        REAL NOT NULL CHECK (score > 0),          -- similitud coseno de likes (0, 1]
+    calculado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (usuario_id, similar_id),
+    CHECK (usuario_id <> similar_id)
+);
+CREATE INDEX idx_afinidad_similar ON afinidad_usuario (similar_id);
+CREATE INDEX idx_likes_usuario_fecha ON likes (usuario_id, fecha);
+

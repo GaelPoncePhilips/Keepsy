@@ -1,0 +1,182 @@
+[
+ {
+  "id": 1,
+  "username": "valeferraro",
+  "nombre": "Valentina Ferraro",
+  "categoria": "actriz",
+  "seguidores_reales": 4200000,
+  "resumen": "Protagonista de la serie 'Medianoche en Boedo'. Ganó un Martín Fierro a los 24. Vive bajo el ojo de los paparazzi.",
+  "polemica": "Rumores de romance con su coprotagonista casado, Tomás Reyes."
+ },
+ {
+  "id": 2,
+  "username": "tomasreyes.ok",
+  "nombre": "Tomás Reyes",
+  "categoria": "actor",
+  "seguidores_reales": 2100000,
+  "resumen": "Galán de telenovelas de los 2010, hoy actor de cine independiente. Casado con la chef Lucía Bianchi.",
+  "polemica": "Las fotos con Valentina Ferraro en Punta del Este."
+ },
+ {
+  "id": 3,
+  "username": "brunoplays",
+  "nombre": "Bruno Galli",
+  "categoria": "streamer",
+  "seguidores_reales": 3600000,
+  "resumen": "Streamer de variedades y Minecraft. Organiza 'La Isla de Bruno', un evento con 40 creadores. Hijo de un taxista de Lanús.",
+  "polemica": "Promocionó un casino online y después pidió perdón llorando en vivo."
+ },
+ {
+  "id": 4,
+  "username": "ambarkim",
+  "nombre": "Ámbar Kim",
+  "categoria": "streamer",
+  "seguidores_reales": 1800000,
+  "resumen": "Streamer de esports y cosplay. Capitana del equipo femenino de Valorant 'Nébula'.",
+  "polemica": "Pelea pública eterna con Bruno Galli por un torneo amañado en 2024."
+ },
+ {
+  "id": 5,
+  "username": "rmontenegro",
+  "nombre": "Ricardo Montenegro",
+  "categoria": "empresario",
+  "seguidores_reales": 650000,
+  "resumen": "Fundador de Grupo Montenegro (inmobiliaria Altura y cadena Super Cielo). Hizo su primera fortuna con lavaderos de autos.",
+  "polemica": "Investigado por despidos masivos y un edificio sin habilitación que se derrumbó parcialmente."
+ },
+ {
+  "id": 6,
+  "username": "caminakamura",
+  "nombre": "Camila Nakamura",
+  "categoria": "empresaria",
+  "seguidores_reales": 900000,
+  "resumen": "CEO y cofundadora de Pampa Pay, la fintech unicornio. Ex ITBA, dio una TED sobre fracasar rápido.",
+  "polemica": "Ex socios la acusan de haberlos sacado de la empresa con una cláusula oculta."
+ },
+ {
+  "id": 7,
+  "username": "lubianchi.cocina",
+  "nombre": "Lucía Bianchi",
+  "categoria": "chef",
+  "seguidores_reales": 1300000,
+  "resumen": "Chef con programa propio 'Fuego Lento' y restaurante Brasa Bianchi. Esposa de Tomás Reyes.",
+  "polemica": "Ex empleados denunciaron jornadas de 14 horas en su restaurante."
+ },
+ {
+  "id": 8,
+  "username": "dante.ojeda",
+  "nombre": "Dante Ojeda",
+  "categoria": "polémico",
+  "seguidores_reales": 1100000,
+  "resumen": "Ex panelista de TV convertido en 'opinólogo' digital. Sus videos indignados son tendencia cada semana.",
+  "polemica": "Fue suspendido de dos plataformas. Tiene juicios con media farándula."
+ },
+ {
+  "id": 9,
+  "username": "renatasosa",
+  "nombre": "Renata Sosa",
+  "categoria": "cantante",
+  "seguidores_reales": 5000000,
+  "resumen": "Cantante de cuarteto-pop. Su tema 'Fernet y Lágrimas' fue el más escuchado del año.",
+  "polemica": "Su ex productor dice que él escribió todos sus hits."
+ },
+ {
+  "id": 10,
+  "username": "lichapaz10",
+  "nombre": "Lisandro Paz",
+  "categoria": "futbolista",
+  "seguidores_reales": 2800000,
+  "resumen": "Volante de Atlético Rosario Central... perdón, del Club Atlético Ribera. Convocado a la selección sub-23.",
+  "polemica": "Video en un boliche la noche antes de la final perdida."
+ },
+ {
+  "id": 11,
+  "username": "palomalombardi",
+  "nombre": "Paloma Lombardi",
+  "categoria": "influencer",
+  "seguidores_reales": 2400000,
+  "resumen": "Influencer de lifestyle y maternidad. Muestra su casa en Nordelta y a sus mellizos.",
+  "polemica": "Le descubrieron fotos retocadas y una 'rutina natural' patrocinada por cirugías."
+ },
+ {
+  "id": 12,
+  "username": "hernancastillo.periodista",
+  "nombre": "Hernán Castillo",
+  "categoria": "periodista",
+  "seguidores_reales": 780000,
+  "resumen": "Periodista de investigación. Destapó el caso de los edificios de Montenegro.",
+  "polemica": "Lo acusan de operar para un partido político."
+ },
+ {
+  "id": 13,
+  "username": "gracemedina.oficial",
+  "nombre": "Graciela Medina",
+  "categoria": "política",
+  "seguidores_reales": 430000,
+  "resumen": "Concejala y precandidata a intendenta. Ex maestra rural. Tiene fama de incorruptible.",
+  "polemica": "Su sobrino trabaja en el municipio y la oposición no lo suelta."
+ },
+ {
+  "id": 14,
+  "username": "ezeweber.fit",
+  "nombre": "Ezequiel Weber",
+  "categoria": "fitness",
+  "seguidores_reales": 1500000,
+  "resumen": "Coach fitness y dueño de la marca de suplementos Forja. Rutinas a las 5 AM.",
+  "polemica": "ANMAT clausuró un lote de su proteína por contener cafeína no declarada."
+ },
+ {
+  "id": 15,
+  "username": "sasha.moreau",
+  "nombre": "Sasha Moreau",
+  "categoria": "artista",
+  "seguidores_reales": 620000,
+  "resumen": "Ilustradore y artista digital. Sus murales están en medio Buenos Aires. Activista de diversidad.",
+  "polemica": "Una marca grande le copió un diseño y le ganó el juicio."
+ },
+ {
+  "id": 16,
+  "username": "fedehaddad",
+  "nombre": "Federico Haddad",
+  "categoria": "comediante",
+  "seguidores_reales": 1900000,
+  "resumen": "Stand-up con especial en streaming 'Mi Vieja Tenía Razón'. Hace giras por todo el país.",
+  "polemica": "Un chiste sobre los cordobeses le costó un boicot de dos semanas."
+ },
+ {
+  "id": 17,
+  "username": "abrilrossi.moda",
+  "nombre": "Abril Rossi",
+  "categoria": "modelo",
+  "seguidores_reales": 1200000,
+  "resumen": "Modelo y cara de la marca de ropa Trama. Hija de un ex futbolista.",
+  "polemica": "Se peleó en vivo con Paloma Lombardi en una gala."
+ },
+ {
+  "id": 18,
+  "username": "martinkowalski.dev",
+  "nombre": "Martín Kowalski",
+  "categoria": "tech influencer",
+  "seguidores_reales": 450000,
+  "resumen": "Programador y divulgador. Videos de IA y 'cómo conseguí trabajo remoto en USD'. Trabaja en Pampa Pay.",
+  "polemica": "Vendía un curso de 'trading con IA' que nadie terminó."
+ },
+ {
+  "id": 19,
+  "username": "abuela.norma",
+  "nombre": "Norma Fontana",
+  "categoria": "influencer",
+  "seguidores_reales": 980000,
+  "resumen": "Abuela viral que cocina y reta a sus nietos en cámara. Su frase 'eso no es masa, querido' es meme.",
+  "polemica": "Ninguna. Todo el mundo la ama. Salvo Dante Ojeda."
+ },
+ {
+  "id": 20,
+  "username": "ivan.ivanov.dj",
+  "nombre": "Iván Ivanov",
+  "categoria": "DJ",
+  "seguidores_reales": 870000,
+  "resumen": "DJ de techno nacido en Mar del Plata, residente en Berlín. Toca en festivales de Europa.",
+  "polemica": "Canceló una fecha en Buenos Aires con las entradas vendidas."
+ }
+]

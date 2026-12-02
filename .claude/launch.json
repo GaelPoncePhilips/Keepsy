@@ -1,0 +1,58 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "keepsy-frontend",
+      "runtimeExecutable": "C:\\Users\\User\\.bun\\bin\\bun.exe",
+      "runtimeArgs": [
+        "run",
+        "--cwd",
+        "frontend",
+        "dev",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "keepsy-pwa",
+      "runtimeExecutable": "C:\\Users\\User\\.bun\\bin\\bun.exe",
+      "runtimeArgs": [
+        "run",
+        "--cwd",
+        "frontend",
+        "preview",
+        "--port",
+        "4173",
+        "--strictPort"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "keepsy-frontend-node",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "frontend/node_modules/vite/bin/vite.js",
+        "frontend",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "keepsy-build-linux",
+      "runtimeExecutable": "/home/gaelp/.bun/bin/bunx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "/home/gaelp/.cache/keepsy-build",
+        "--port",
+        "4180",
+        "--strictPort"
+      ],
+      "port": 4180
+    }
+  ]
+}
