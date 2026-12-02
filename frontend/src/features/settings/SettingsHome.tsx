@@ -13,6 +13,7 @@ import { mensajeDeError } from '../../services/client'
 import * as usuariosApi from '../../services/usuarios'
 import { useSession, useYo } from '../../stores/session'
 import { snackbar, useUi } from '../../stores/ui'
+import { SelectorPaleta } from './SelectorPaleta'
 import type { UpdateUsuarioBody } from '../../types/api'
 import { esIOS, usePwa } from '../../pwa'
 import { env } from '../../config/env'
@@ -147,6 +148,9 @@ export function SettingsPage() {
           <FilterChip label="Oscuro" icon="dark_mode" selected={tema === 'oscuro'} onClick={() => setTema('oscuro')} />
           <FilterChip label="Sistema" icon="contrast" selected={tema === 'sistema'} onClick={() => setTema('sistema')} />
         </div>
+      </Seccion>
+      <Seccion titulo="Paleta de colores">
+        <SelectorPaleta />
       </Seccion>
       {env.devMode && !env.useMock && (
         <Seccion titulo="Entorno de pruebas">

@@ -45,7 +45,7 @@ const onda = (a: number, t: number, k: number) => Math.sin(a * 0.021 * k + t * 0
 /** Puntos del contorno. p (0→1) = expansión desde la gota; s = estiramiento por velocidad. */
 function contorno(g: Geo, xc: number, t: number, p: number, s: number): [number, number][] {
   const { y0, iconoY, fondoGota } = bordes(g)
-  const base = y0 - 14 // deja el hueco (--keepsy-fondo-blob) entre blob y barra
+  const base = y0 - 14 // deja el hueco (--keepsy-hueco) entre blob y barra
   const pts: [number, number][] = []
   const izq = (y: number) => 3 + onda(y, t, 0.6) * 0.8
   const der = (y: number) => g.w - 3 - onda(y + 300, t, 0.6) * 0.8
@@ -196,7 +196,7 @@ function suavizar(pts: [number, number][]): string {
 
 const centro = (g: Geo, i: number, n: number) => ((i + 0.5) * g.w) / n
 
-const TINTE = 'var(--blob-tinte)'
+const TINTE = 'var(--keepsy-lamina)'
 
 /**
  * Borde del vidrio, por ENCIMA del contenido: el contenido se funde con el tinte hacia el borde (no hay
@@ -358,7 +358,7 @@ export function NavBlob({ index, count, lamina = true, solido = false }: { index
       {lamina && (
         // Tapa lo que queda fuera del blob. Es fija (no un clip-path sobre el contenido que scrollea), así no se desfasa al scrollear.
         <svg aria-hidden="true" className="pointer-events-none fixed inset-0 z-[11] h-full w-full md:hidden">
-          <path ref={registrar} data-blob="fuera" fillRule="evenodd" style={{ fill: 'var(--keepsy-fondo-blob)' }} />
+          <path ref={registrar} data-blob="fuera" fillRule="evenodd" style={{ fill: 'var(--keepsy-hueco)' }} />
         </svg>
       )}
       {lamina && (

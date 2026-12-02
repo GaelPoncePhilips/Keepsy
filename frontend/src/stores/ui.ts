@@ -1,6 +1,7 @@
 /** Estado de UI global: snackbars, selector "Crear", paneles laterales y tema. */
 import { create } from 'zustand'
-import { aplicarTema, type Tema } from '../theme/color'
+import { aplicarPaleta, aplicarTema, type Tema } from '../theme/color'
+import { PALETA_DEF, esPaletaId, type PaletaId } from '../theme/paletas'
 
 export interface Snack {
   id: number
@@ -20,6 +21,8 @@ interface UiState {
   setCrear: (v: boolean) => void
   setPanel: (p: Panel) => void
   setTema: (t: Tema) => void
+  paleta: PaletaId
+  setPaleta: (p: PaletaId) => void
   estilo: Estilo
   setEstilo: (e: Partial<Estilo>) => void
 }
@@ -55,6 +58,16 @@ function temaInicial(): Tema {
   }
 }
 
+const PALETA_KEY = 'keepsy.paleta'
+function paletaInicial(): PaletaId {
+  try {
+    const p = localStorage.getItem(PALETA_KEY)
+    return esPaletaId(p) ? p : PALETA_DEF
+  } catch {
+    return PALETA_DEF
+  }
+}
+
 let snackSeq = 0
 
 export const useUi = create<UiState>((set, get) => ({
@@ -62,6 +75,16 @@ export const useUi = create<UiState>((set, get) => ({
   crearAbierto: false,
   panel: null,
   tema: temaInicial(),
+  paleta: paletaInicial(),
+  setPaleta(p) {
+    try {
+      localStorage.setItem(PALETA_KEY, p)
+    } catch {
+      /* sin almacenamiento */
+    }
+    aplicarPaleta(p)
+    set({ paleta: p })
+  },
   estilo: estiloInicial(),
   setEstilo(parcial) {
     const e = { ...get().estilo, ...parcial }

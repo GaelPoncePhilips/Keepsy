@@ -9,7 +9,7 @@ import { aplicarTema, instalarEsquema, vigilarEsquemaSistema } from './theme/col
 import { instalarHaptica } from './lib/haptics'
 import { instalarMovimiento } from './theme/motion'
 
-instalarEsquema()
+instalarEsquema(useUi.getState().paleta)
 instalarMovimiento()
 aplicarTema(useUi.getState().tema)
 instalarRipple()
